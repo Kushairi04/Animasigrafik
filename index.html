@@ -6,6 +6,13 @@
 <title>Studio Animasi 9:16 Visual</title>
 <meta name="claude:search" content="Studio untuk menukar transkrip atau SRT kepada animasi SVG menegak 9:16. Kesan kenderaan seperti lori, kereta, motosikal, van dan bas serta situasi jalan raya seperti hujan, malam, kemalangan, brek, lampu merah. Pembuka kata pelbagai gaya: berita terkini, soalan, klaper filem, sapaan. Objek orbit, radar, kapsyen karaoke dan konfeti. Serupa CapCut atau Submagic." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1224'/%3E%3Cpolygon points='26,20 46,32 26,44' fill='%23f97316'/%3E%3C/svg%3E" />
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23060913'/%3E%3Crect x='36' y='36' width='440' height='440' rx='88' fill='%230f172a' stroke='%23f97316' stroke-width='16'/%3E%3Cpolygon points='205,156 368,256 205,356' fill='%23f97316'/%3E%3C/svg%3E" />
+<meta name="theme-color" content="#060913" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Studio 9:16" />
+<link id="pwaManifest" rel="manifest" href="manifest.webmanifest" />
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
 <style>
@@ -152,6 +159,22 @@ input[type=range]{accent-color:var(--accent);width:100%}
 .sticky-paper{background:linear-gradient(180deg,#fef08a 0%,#fde047 100%);color:#1e293b;box-shadow:0 10px 24px rgba(0,0,0,.42)}
 .sticky-paper.warn{background:linear-gradient(180deg,#fecaca 0%,#fca5a5 100%);color:#450a0a}
 .sticky-paper.tip{background:linear-gradient(180deg,#bbf7d0 0%,#86efac 100%);color:#052e16}
+.app-mock{position:relative;border-radius:14px;overflow:hidden;border:1px solid rgba(148,163,184,.32);background:rgba(10,16,30,.94);box-shadow:0 12px 26px rgba(0,0,0,.48)}
+@keyframes playhead{0%{left:8%}100%{left:92%}}
+.playhead{position:absolute;top:0;bottom:0;width:2px;background:var(--a2);box-shadow:0 0 8px var(--a2);animation:playhead 3.2s linear infinite}
+@keyframes eq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+.eq-bar{width:4px;height:18px;border-radius:99px;transform-origin:bottom;animation:eq .85s ease-in-out infinite}
+@keyframes tdot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-2px)}}
+.tdot{width:4px;height:4px;border-radius:50%;display:inline-block;animation:tdot 1.1s infinite}
+@keyframes progRun{0%{width:18%}60%,85%{width:82%}100%{width:18%}}
+.prog-run{animation:progRun 3.4s ease-in-out infinite}
+.dico{display:inline-block;vertical-align:middle;flex-shrink:0}
+#stageWrap{height:41.5%;transition:height .25s ease}
+body.no-actor #stageWrap{height:auto;flex:1 1 auto}
+body.no-actor #actor,body.no-actor #guide{display:none!important}
+body.no-actor #confettiLayer{height:100%}
+body.no-actor #viewport .app-mock,body.no-actor #viewport .click-card,body.no-actor #viewport .card-anim,body.no-actor #viewport .card-tilt{transform:scale(1.06);transform-origin:center}
+#noActorBtn.active{border-color:var(--accent)!important;background:var(--soft)!important;color:#fff!important}
 
 </style>
 </head>
@@ -171,6 +194,8 @@ input[type=range]{accent-color:var(--accent);width:100%}
       <button class="bg-btn px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-900" data-bg="stage-green">Green</button>
       <button class="bg-btn px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-900" data-bg="stage-blue">Blue</button>
       <button id="videoBgBtn" class="bg-btn hidden px-2.5 py-1.5 rounded-lg border border-violet-400/50 bg-violet-600/25 text-violet-100 font-semibold" data-bg="stage-video">Video</button>
+      <button id="noActorBtn" class="px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-900 font-semibold">Tanpa Aktor</button>
+      <button id="installPwa" class="px-2.5 py-1.5 rounded-lg border border-emerald-400/50 bg-emerald-500/15 text-emerald-200 font-bold">Pasang App</button>
     </div>
   </header>
 
@@ -180,7 +205,7 @@ input[type=range]{accent-color:var(--accent);width:100%}
         <video id="video" class="absolute inset-0 w-full h-full object-cover hidden z-0" playsinline></video>
         <div id="confettiLayer" class="pointer-events-none absolute inset-x-0 top-0 h-[42%] overflow-hidden z-30"></div>
         <div id="guide" class="pointer-events-none absolute left-0 right-0 top-[42%] border-t border-dashed z-20 flex justify-end px-2 pt-1" style="border-color:var(--accent)"><span class="text-[8px] mono bg-slate-950/85 px-1.5 py-0.5 rounded" style="color:var(--a2)">HAD OVERLAY 40%</span></div>
-        <div class="relative z-10 h-[41.5%] flex flex-col min-h-0">
+        <div id="stageWrap" class="relative z-10 flex flex-col min-h-0">
           <div id="hud" class="flex justify-between items-center text-[9px] mono mb-1 shrink-0"><div id="pill">● <span id="pillText">VISUAL</span></div><span id="clock" class="rounded-full bg-slate-950/80 px-2 py-0.5 border border-slate-700" style="color:var(--a2)">00:00</span></div>
           <div id="viewport" class="flex-1 min-h-0 w-full overflow-hidden"></div>
           <div id="brands" class="shrink-0 flex flex-wrap justify-center gap-1 min-h-[22px] pt-1"></div>
@@ -195,7 +220,7 @@ input[type=range]{accent-color:var(--accent);width:100%}
           <button id="replay" class="rounded-xl bg-slate-800 px-3 text-xs" style="color:var(--a2)">Efek</button>
         </div>
         <input id="scrub" type="range" min="0" max="40" value="0" step="0.1" aria-label="Garis masa" />
-        <div class="flex justify-between text-[10px] mono text-slate-400"><span id="now">00:00</span><label class="inline-flex items-center gap-1.5 text-slate-300 font-sans"><input id="showCaption" type="checkbox" checked /> Kapsyen</label><span id="durationLabel">00:00</span></div>
+        <div class="flex justify-between text-[10px] mono text-slate-400"><span id="now">00:00</span><div class="inline-flex items-center gap-3 font-sans"><label class="inline-flex items-center gap-1.5 text-slate-300"><input id="showCaption" type="checkbox" checked /> Kapsyen</label><label class="inline-flex items-center gap-1.5 text-slate-300"><input id="noActor" type="checkbox" /> Tanpa Aktor</label></div><span id="durationLabel">00:00</span></div>
       </div>
     </section>
 
@@ -221,11 +246,16 @@ input[type=range]{accent-color:var(--accent);width:100%}
         <div id="videoTab" class="hidden space-y-3">
           <label class="block border border-dashed border-slate-600 rounded-xl p-4 text-center cursor-pointer"><span class="font-bold text-sm" style="color:var(--a2)">Pilih video MP4 / MOV / WebM</span><p id="videoName" class="text-xs text-slate-400 mt-1">Menjadi latar pratonton &amp; sumber audio transkrip.</p><input id="videoFile" type="file" accept="video/*" class="hidden" /></label>
           <div class="flex flex-wrap items-center gap-2">
-            <select id="lang" class="bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-2 text-xs"><option value="ms-MY">Bahasa Melayu</option><option value="en-US">English</option></select>
-            <select id="whisperModel" class="bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-2 text-xs"><option value="Xenova/whisper-tiny">Whisper Tiny (Pantas)</option><option value="Xenova/whisper-small">Whisper Small (Tepat)</option></select>
-            <button id="extractAudio" class="rounded-lg px-3 py-2 text-xs text-slate-950 font-black" style="background:linear-gradient(90deg,var(--accent),var(--a2))">✨ Ekstrak Suara dari Video</button>
+            <select id="lang" class="bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-2 text-xs"><option value="ms-MY">Bahasa Melayu</option><option value="auto">Auto (Campur BM/EN)</option><option value="en-US">English</option></select>
+            <button id="importSrtQuick" class="rounded-lg px-3 py-2 text-xs text-slate-950 font-black" style="background:linear-gradient(90deg,var(--accent),var(--a2))">📄 Import .SRT / .VTT (Paling Stabil)</button>
             <button id="trace" class="bg-rose-500/20 border border-rose-400/40 rounded-lg px-3 py-2 text-xs text-rose-200 font-bold">● Trace Mikrofon</button>
             <button id="exportSrt" class="bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-xs text-slate-200">Muat Turun .SRT</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-800">
+            <span class="text-[10px] text-slate-400">Eksperimen (video &lt; 60 MB, Desktop Chrome):</span>
+            <select id="whisperModel" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-[11px]"><option value="Xenova/whisper-tiny" selected>Whisper Tiny (Paling Ringan)</option><option value="Xenova/whisper-base">Whisper Base (Sederhana RAM)</option></select>
+            <button id="extractAudio" class="rounded-lg px-2.5 py-1.5 text-[11px] bg-slate-800 border border-slate-600 text-slate-100 font-semibold">✨ Ekstrak AI Whisper</button>
+            <button id="cancelExtract" class="hidden rounded-lg px-2.5 py-1.5 text-[11px] bg-rose-500/25 border border-rose-400/50 text-rose-100 font-bold">■ Batal</button>
           </div>
           <label class="inline-flex items-center gap-1.5 text-[11px] text-slate-300 cursor-pointer"><input id="clearOnTrace" type="checkbox" checked /> Ganti transkrip lama apabila ekstrak / trace</label>
           <div id="speechBox" class="rounded-xl bg-slate-950/75 border border-slate-700/80 px-3 py-2.5 space-y-1.5">
@@ -233,7 +263,7 @@ input[type=range]{accent-color:var(--accent);width:100%}
             <div id="progressWrap" class="hidden w-full h-1.5 rounded-full bg-slate-800 overflow-hidden"><div id="progressBar" class="h-full rounded-full transition-all duration-200" style="width:0%;background:linear-gradient(90deg,var(--accent),var(--a2))"></div></div>
             <p id="liveInterim" class="text-[11px] text-slate-400 italic min-h-[16px]">Pilih video &amp; tekan <b>Ekstrak Suara dari Video</b> untuk baca audio terus tanpa mikrofon.</p>
           </div>
-          <p class="text-[11px] text-cyan-200/85 bg-cyan-500/10 border border-cyan-400/25 rounded-lg px-3 py-2"><b>Ekstrak Suara dari Video</b> guna model AI <b>Whisper</b> dalam pelayar (tanpa mikrofon, tanpa hantar video ke server). Kali pertama sahaja akan muat turun model dari internet; selepas itu ia disimpan dalam cache pelayar.</p>
+          <p class="text-[11px] text-cyan-200/85 bg-cyan-500/10 border border-cyan-400/25 rounded-lg px-3 py-2"><b>Cara paling stabil &amp; tepat (0% crash):</b> Jana sari kata automatik dalam <b>CapCut</b> (BM &amp; rojak sangat tepat), eksport sebagai <b>.SRT</b>, kemudian tekan <b>Import .SRT / .VTT</b> di atas. AI Whisper dalam pelayar memerlukan RAM tinggi dan boleh menyebabkan tab <i>crash</i> pada fail besar atau telefon.</p>
         </div>
       </section>
 
@@ -259,6 +289,9 @@ input[type=range]{accent-color:var(--accent);width:100%}
           <div id="cardOpts" class="hidden grid grid-cols-2 gap-2 pt-1">
             <label class="field flex items-center gap-1.5"><span class="text-slate-400 shrink-0">Jenis Kad</span><select id="cardMood" class="w-full bg-transparent outline-none"><option value="auto">Auto</option><option value="peringatan">Peringatan</option><option value="amaran">Amaran</option><option value="nasihat">Nasihat</option></select></label>
             <label class="field flex items-center gap-1.5"><span class="text-slate-400 shrink-0">Gaya Kad</span><select id="cardStyle" class="w-full bg-transparent outline-none"><option value="auto">Auto (Pelbagai)</option><option value="toast">Notifikasi / Toast</option><option value="sticky">Nota Lekat</option><option value="hazard">Amaran Berjalur</option><option value="banner">Poster Ribbon</option><option value="checklist">Senarai Semak</option></select></label>
+          </div>
+          <div id="appOpts" class="hidden grid grid-cols-1 gap-2 pt-1">
+            <label class="field flex items-center gap-1.5"><span class="text-slate-400 shrink-0">Layout Aplikasi</span><select id="appLayout" class="w-full bg-transparent outline-none"><option value="auto">Auto (Ikut Aplikasi &amp; Transkrip)</option><option value="flow">Ikon Aliran Sahaja</option><option value="ai">Chat AI (Claude, ChatGPT, Gemini…)</option><option value="editor">Editor / Studio (CapCut, Canva, Figma)</option><option value="social">Sosial / Feed (TikTok, IG, YT, FB…)</option><option value="chat">Mesej (WhatsApp, Telegram, Discord…)</option><option value="delivery">Penghantaran (Shopee, SPX, Grab, Lalamove…)</option><option value="map">Peta / Navigasi (Waze, Google Maps)</option><option value="media">Muzik / Video (Spotify, Netflix)</option><option value="wallet">Dompet / Bank (TnG, Maybank)</option><option value="workspace">Dokumen / Carian (Notion, Google, Apple)</option></select></label>
           </div>
         </div>
       </section>
@@ -352,6 +385,49 @@ const G={
 };
 const VB=['SPX','Shopee','Grab','foodpanda','Lalamove','J&T','Pos Laju','Ninja Van','DHL','GDEX','Flash Express'];
 let uid=0;
+/* ---------- Ikon Vektor Gaya Desktop (Lucide/Fluent crisp 24x24, tiada emoji arrow) ---------- */
+const DI={
+  'folder':'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>',
+  'file':'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
+  'arrow-right':'<path d="M5 12h14M13 6l6 6-6 6"/>',
+  'arrow-up':'<path d="M12 19V5M6 11l6-6 6 6"/>',
+  'arrow-down':'<path d="M12 5v14M6 13l6 6 6-6"/>',
+  'arrow-up-right':'<path d="M7 17L17 7M8 7h9v9"/>',
+  'download':'<path d="M12 3v12M7 10l5 5 5-5M5 20h14"/>',
+  'upload':'<path d="M12 15V3M7 8l5-5 5 5M5 20h14"/>',
+  'save':'<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/>',
+  'settings':'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+  'search':'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/>',
+  'share':'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/>',
+  'heart':'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/>',
+  'bell':'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/>',
+  'comment':'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  'cart':'<circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/>',
+  'link':'<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+  'play':'<polygon points="6 4 20 12 6 20 6 4"/>',
+  'mail':'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/>',
+  'calendar':'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  'lock':'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  'cursor':'<path d="M4 3l14 9-6 1.5L10.5 20 4 3z"/>',
+  'warning':'<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/>',
+  'pin':'<path d="M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>',
+  'bulb':'<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.7.5 1 1.2 1 2h6c0-.8.3-1.5 1-2A7 7 0 0 0 12 2z"/>',
+  'check':'<path d="M20 6L9 17l-5-5"/>',
+  'thumb-up':'<path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/>',
+  'package':'<path d="M16.5 9.4l-9-5.19M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/>',
+  'map-pin':'<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+  'film':'<rect x="2" y="2" width="20" height="20" rx="2.18"/><path d="M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5"/>',
+  'eye':'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
+  'shield':'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+  'clock':'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  'star':'<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+  'zap':'<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+  'sparkles':'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 17l.9 2.1L22 20l-2.1.9L19 23l-.9-2.1L16 20l2.1-.9L19 17z"/>'
+};
+const dIcon=(n,s=14,c='currentColor',sw=2.2,cls='')=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="${c}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" class="dico ${cls}">${DI[n]||DI.sparkles}</svg>`;
+const dSym=(n,x=0,y=0,s=24,c='#fff',sw=2.2)=>`<g transform="translate(${x-s/2},${y-s/2}) scale(${(s/24).toFixed(3)})" fill="none" stroke="${c}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${DI[n]||DI.sparkles}</g>`;
+const CLICK_DI={folder:'folder',file:'file',download:'download',upload:'upload',save:'save',settings:'settings',search:'search',share:'arrow-up-right',like:'heart',subscribe:'bell',comment:'comment',cart:'cart',link:'link',video:'play',mail:'mail',calendar:'calendar',lock:'lock',button:'cursor'};
+const MOOD_DI={amaran:'warning',peringatan:'pin',nasihat:'bulb'};
 function icon(name,s){
   const u=++uid,g=G[name]?G[name](u):['','#334155',`<text x="24" y="30" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">${esc(name[0])}</text>`];
   return`<svg viewBox="0 0 48 48" width="${s}" height="${s}" class="appico"><defs>${g[0]}<clipPath id="c${u}"><rect width="48" height="48" rx="11"/></clipPath></defs><g clip-path="url(#c${u})"><rect width="48" height="48" fill="${g[1]}"/>${g[2]}<g transform="rotate(20 24 24)"><rect class="shine" x="-30" y="-10" width="12" height="70" fill="#fff" opacity=".35"/></g></g><rect x=".7" y=".7" width="46.6" height="46.6" rx="10.5" fill="none" stroke="rgba(255,255,255,.18)"/></svg>`;
@@ -586,14 +662,15 @@ function clickVisual(sc,P){
     art=`
       <g class="ck-press">
         <rect x="44" y="28" width="212" height="46" rx="13" fill="${P.a}"/>
-        <text x="150" y="56" text-anchor="middle" font-size="13.5" font-weight="900" fill="#0b1224">${esc(sc.emoji||'👆')} ${T.slice(0,22)}</text>
+        ${dSym(CLICK_DI[ck.kind]||'cursor',68,51,18,'#0b1224',2.5)}<text x="156" y="56" text-anchor="middle" font-size="13.5" font-weight="900" fill="#0b1224">${T.slice(0,20)}</text>
       </g>`;
   }else{
     hx=160;hy=56;
+    const diName=CLICK_DI[ck.kind]||'cursor';
     art=`
       <g class="ck-press">
         <rect x="112" y="16" width="76" height="66" rx="18" fill="${P.bg}" stroke="${P.a}" stroke-width="2.6"/>
-        <text x="150" y="61" text-anchor="middle" font-size="34">${ck.emoji}</text>
+        ${dSym(diName,150,49,34,P.b,2.1)}
       </g>`;
   }
 
@@ -605,8 +682,8 @@ function clickVisual(sc,P){
   return`<div class="w-full h-full flex items-center justify-center p-2">
     <div class="click-card w-full max-w-[282px] px-3 py-2.5 flex flex-col gap-1.5">
       <div class="relative z-10 flex items-center justify-between gap-2">
-        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[8.5px] font-black tracking-wider uppercase" style="background:${P.bg};border:1px solid ${P.a};color:${P.b}">${ck.emoji} ${ck.label}</span>
-        <span class="ck-badge inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[8.5px] font-black tracking-wider uppercase bg-emerald-500/20 border border-emerald-400 text-emerald-300">✓ ${done}</span>
+        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[8.5px] font-black tracking-wider uppercase" style="background:${P.bg};border:1px solid ${P.a};color:${P.b}">${dIcon(CLICK_DI[ck.kind]||'cursor',11,P.b,2.4)} ${ck.label}</span>
+        <span class="ck-badge inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[8.5px] font-black tracking-wider uppercase bg-emerald-500/20 border border-emerald-400 text-emerald-300">${dIcon('check',10,'#6ee7b7',3)} ${done}</span>
       </div>
       <div class="relative z-10 h-[92px] w-full flex items-center justify-center">
         <svg viewBox="0 0 300 94" class="w-full h-full overflow-visible">${art}${cursorLayer}</svg>
@@ -631,14 +708,15 @@ function cardHTML(sc){
   const style=(sc.cardStyle&&sc.cardStyle!=='auto')?sc.cardStyle:(sc.resolvedCardStyle||m.styles[0]||'toast');
   const body=esc(cleanCardBody(sc));
   const heading=esc((sc.title||'').replace(/^(Amaran|Peringatan|Nasihat):\s*/i,'').replace(/^(amaran(\s+keras)?|peringatan(\s+penting)?|nasihat(\s+aku)?)\s*[:!,-]?\s*/i,'').trim()||m.label);
-  const badge=`<span style="background:${m.accent};color:${m.mood==='peringatan'?'#0f172a':'#fff'}" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black tracking-wider uppercase">${m.emoji} ${m.label}</span>`;
+  const mDi=MOOD_DI[m.mood]||'pin',mInk=m.mood==='peringatan'?'#0f172a':'#fff';
+  const badge=`<span style="background:${m.accent};color:${mInk}" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black tracking-wider uppercase">${dIcon(mDi,11,mInk,2.5)} ${m.label}</span>`;
 
   if(style==='hazard'){
     const stripeCls=m.mood==='amaran'?'red':m.mood==='nasihat'?'teal':'';
     return`<div class="w-full h-full flex items-center justify-center p-2">
       <div class="card-anim w-full max-w-[276px] rounded-2xl overflow-hidden border-2 shadow-2xl" style="border-color:${m.accent};background:#0b1224">
         <div class="hazard-stripe ${stripeCls} px-3 py-2 flex items-center justify-between">
-          ${badge}<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-slate-950/90 text-white">${m.emoji} PENTING</span>
+          ${badge}<span class="inline-flex items-center gap-1 text-[9.5px] font-black px-1.5 py-0.5 rounded bg-slate-950/90 text-white">${dIcon('warning',10,m.accent2,2.4)} PENTING</span>
         </div>
         <div class="px-3.5 py-3 space-y-1.5">
           <div class="text-[13px] font-black leading-tight text-white">${heading}</div>
@@ -653,7 +731,7 @@ function cardHTML(sc){
       <div class="card-tilt relative w-full max-w-[258px] rounded-xl px-4 pt-4 pb-3.5 sticky-paper ${cls}">
         <div class="absolute -top-2.5 left-1/2 -translate-x-1/2 w-16 h-4 rounded-sm bg-white/55 shadow-sm border border-black/10"></div>
         <div class="flex items-center justify-between mb-1.5">
-          <span class="text-[9px] font-black tracking-wider uppercase opacity-80">${m.emoji} ${m.label}</span>
+          <span class="inline-flex items-center gap-1 text-[9px] font-black tracking-wider uppercase opacity-85">${dIcon(mDi,11,'currentColor',2.4)} ${m.label}</span>
           <span class="text-[10px] font-black opacity-60">NOTA</span>
         </div>
         <div class="text-[12.5px] font-black leading-tight mb-1">${heading}</div>
@@ -665,7 +743,7 @@ function cardHTML(sc){
     return`<div class="w-full h-full flex items-center justify-center p-2">
       <div class="card-anim w-full max-w-[278px] rounded-2xl overflow-hidden flex shadow-2xl border border-slate-600/70" style="background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%)">
         <div class="w-12 shrink-0 flex flex-col items-center justify-center gap-1" style="background:${m.accent}">
-          <span class="text-xl">${m.emoji}</span>
+          ${dIcon(mDi,22,mInk,2.3)}
         </div>
         <div class="flex-1 p-3 min-w-0 space-y-1">
           <div class="text-[9px] font-black tracking-widest uppercase" style="color:${m.accent2}">${m.label} • FOKUS</div>
@@ -681,7 +759,7 @@ function cardHTML(sc){
     return`<div class="w-full h-full flex items-center justify-center p-2">
       <div class="card-anim w-full max-w-[274px] rounded-2xl p-3 border shadow-2xl space-y-2" style="background:rgba(15,23,42,.94);border-color:${m.accent}">
         <div class="flex items-center justify-between">${badge}<span class="text-[9px] font-bold text-slate-400">SEMAK</span></div>
-        <ul class="space-y-1.5">${pts.map(p=>`<li class="flex items-start gap-2 text-[10.5px] leading-snug text-slate-100 font-semibold"><span class="shrink-0 mt-0.5 w-3.5 h-3.5 rounded flex items-center justify-center text-[8px] font-black" style="background:${m.accent};color:${m.mood==='peringatan'?'#0f172a':'#fff'}">✓</span><span>${esc(p)}</span></li>`).join('')}</ul>
+        <ul class="space-y-1.5">${pts.map(p=>`<li class="flex items-start gap-2 text-[10.5px] leading-snug text-slate-100 font-semibold"><span class="shrink-0 mt-0.5 w-3.5 h-3.5 rounded flex items-center justify-center text-[8px] font-black" style="background:${m.accent};color:${mInk}">${dIcon('check',9,mInk,3)}</span><span>${esc(p)}</span></li>`).join('')}</ul>
       </div>
     </div>`;
   }
@@ -696,6 +774,119 @@ function cardHTML(sc){
       <p class="text-[11px] text-slate-200 leading-snug font-medium">${body}</p>
     </div>
   </div>`;
+}
+
+/* ---------- Peta Kategori & Layout UI Aplikasi Selari Transkrip ---------- */
+const APP_CAT={
+  'Claude AI':'ai','ChatGPT':'ai','Gemini':'ai','DeepSeek':'ai','Perplexity':'ai','Copilot':'ai',
+  'CapCut':'editor','Canva':'editor','Figma':'editor',
+  'TikTok':'social','Instagram':'social','YouTube':'social','Facebook':'social','X':'social','Snapchat':'social','Pinterest':'social','LinkedIn':'social',
+  'WhatsApp':'chat','Telegram':'chat','Discord':'chat','Zoom':'chat',
+  'SPX':'delivery','Shopee':'delivery','Lazada':'delivery','Grab':'delivery','foodpanda':'delivery','Lalamove':'delivery','J&T':'delivery','Pos Laju':'delivery','Ninja Van':'delivery','DHL':'delivery','GDEX':'delivery','Flash Express':'delivery',
+  'Waze':'map','Google Maps':'map',
+  'Spotify':'media','Netflix':'media',
+  'TnG':'wallet','Maybank':'wallet',
+  'Notion':'workspace','Google':'workspace','Apple':'workspace'
+};
+function appMockupHTML(sc,a,P){
+  const bs=a.b.slice(0,4);
+  if(!bs.length)return'';
+  const main=bs[0],name=main[0],col=main[2];
+  const lay=(sc.appLayout&&sc.appLayout!=='auto')?sc.appLayout:(APP_CAT[name]||'flow');
+  const txt=String(sc.caption||'').trim();
+  const shortTxt=esc(txt.length>68?txt.slice(0,65).trim()+'…':txt);
+  const titleTxt=esc(short(txt));
+  const flowBar=bs.length>1
+    ?`<div class="flex items-center justify-center gap-1 mb-1">${bs.map((b,i)=>`${i?dIcon('arrow-right',12,P.a,2.6):''}<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-slate-900/90 border text-[8.5px] font-bold text-white" style="border-color:${b[2]}">${icon(b[0],12)}${b[0]}</span>`).join('')}</div>`
+    :'';
+
+  if(lay==='flow'){
+    const big=bs.length===1?78:bs.length===2?64:48;
+    return`<div class="enter w-full h-full relative flex flex-col items-center justify-center gap-2 overflow-hidden"><div class="absolute rounded-full" style="width:120px;height:120px;border:2px solid ${col};animation:ring 1.8s ease-out infinite"></div><div class="absolute rounded-full" style="width:120px;height:120px;border:2px solid ${col};animation:ring 1.8s .9s ease-out infinite"></div><div class="relative flex items-center justify-center gap-1">${bs.map((b,i)=>`${i?`<svg width="24" height="14" viewBox="0 0 26 14" class="shrink-0"><path d="M0 7H20M15 2L22 7L15 12" fill="none" stroke="${P.a}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4" class="dash"/></svg>`:''}<div class="flex flex-col items-center gap-1 ipop" style="animation-delay:${i*.2}s"><div class="ifl" style="animation-delay:${i*.35}s">${icon(b[0],big)}</div><span class="text-[10px] font-black text-white">${b[0]}</span></div>`).join('')}</div></div>`;
+  }
+
+  const hdr=`<div class="flex items-center justify-between gap-2 px-2.5 py-1.5 border-b border-slate-700/70" style="background:linear-gradient(90deg,${col}28,rgba(15,23,42,.95))">
+    <div class="flex items-center gap-1.5 min-w-0">${icon(name,18)}<span class="text-[10.5px] font-black text-white truncate">${esc(name)}</span></div>
+    <span class="inline-flex items-center gap-1 text-[8px] font-bold px-1.5 py-0.5 rounded-full bg-slate-950/80 border border-slate-700 text-slate-200"><span class="w-1.5 h-1.5 rounded-full blink" style="background:${col}"></span>AKTIF</span>
+  </div>`;
+
+  let body='';
+  if(lay==='ai'){
+    const tags=['Idea','Tulis','Teknikal'].map(t=>`<span class="px-1.5 py-0.5 rounded bg-slate-800/90 border border-slate-700 text-[8px] font-bold text-slate-200">${t}</span>`).join('');
+    body=`<div class="p-2.5 space-y-1.5">
+      <div class="ml-auto max-w-[85%] rounded-xl rounded-tr-sm px-2.5 py-1.5 text-[9.5px] font-semibold text-white" style="background:${col}44;border:1px solid ${col}88">${titleTxt}</div>
+      <div class="max-w-[94%] rounded-xl rounded-tl-sm px-2.5 py-1.5 bg-slate-800/95 border border-slate-700 text-[9.5px] leading-snug text-slate-100 font-medium">${shortTxt} <span class="inline-flex gap-0.5 ml-1 align-middle"><i class="tdot" style="background:${col}"></i><i class="tdot" style="background:${col};animation-delay:.2s"></i><i class="tdot" style="background:${col};animation-delay:.4s"></i></span></div>
+      <div class="flex items-center gap-1 pt-0.5">${tags}<span class="ml-auto text-[8px] font-bold" style="color:${col}">AI SIAP</span></div>
+    </div>`;
+  }else if(lay==='editor'){
+    body=`<div class="p-2.5 space-y-2">
+      <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700/80">
+        <span class="inline-flex items-center gap-1 text-[9.5px] font-black text-white truncate">${dIcon('film',11,col,2.2)} ${titleTxt}</span>
+        <span class="px-1.5 py-0.5 rounded text-[8px] font-black text-slate-950" style="background:${col}">9:16</span>
+      </div>
+      <div class="relative rounded-lg bg-slate-950 border border-slate-700/80 p-1.5 space-y-1 overflow-hidden">
+        <div class="playhead"></div>
+        <div class="flex gap-1 h-3.5"><div class="rounded w-[38%]" style="background:${col}"></div><div class="rounded w-[42%] bg-sky-500/80"></div><div class="rounded flex-1 bg-indigo-500/70"></div></div>
+        <div class="flex gap-1 h-2.5"><div class="rounded w-[55%] bg-emerald-500/75"></div><div class="rounded flex-1 bg-teal-400/70"></div></div>
+        <div class="flex gap-1 h-2.5"><div class="rounded w-[72%] bg-amber-400/85"></div></div>
+      </div>
+      <div class="text-[8.5px] text-slate-300 truncate text-center font-semibold">${shortTxt}</div>
+    </div>`;
+  }else if(lay==='social'){
+    body=`<div class="p-2.5 flex gap-2 items-center">
+      <div class="flex-1 min-w-0 rounded-xl p-2 border border-slate-700/80 space-y-1" style="background:linear-gradient(145deg,${col}26,#0f172a)">
+        <div class="text-[8px] font-black uppercase tracking-wider" style="color:${col}">● TRENDING FEED</div>
+        <div class="text-[11px] font-black text-white leading-tight">${titleTxt}</div>
+        <div class="text-[9px] text-slate-200 leading-snug line-clamp-2">${shortTxt}</div>
+      </div>
+      <div class="shrink-0 flex flex-col items-center gap-1.5 text-[8.5px] font-bold text-slate-200">
+        <span class="itw">${dIcon('heart',13,'#fb7185',2.2)}</span><span class="ibob">${dIcon('comment',13,'#cbd5e1',2.2)}</span><span>${dIcon('arrow-up-right',13,'#38bdf8',2.4)}</span>
+      </div>
+    </div>`;
+  }else if(lay==='chat'){
+    body=`<div class="p-2.5 space-y-1.5">
+      <div class="max-w-[88%] rounded-xl rounded-tl-sm bg-slate-800 border border-slate-700 px-2.5 py-1.5 text-[9.5px] text-slate-100 leading-snug">${shortTxt}</div>
+      <div class="ml-auto flex items-center gap-1.5 max-w-[78%] rounded-xl rounded-tr-sm px-2.5 py-1 text-[9px] font-bold text-white" style="background:${col}55;border:1px solid ${col}"><span>✓✓</span><span class="truncate">${titleTxt}</span></div>
+    </div>`;
+  }else if(lay==='delivery'){
+    body=`<div class="p-2.5 space-y-2">
+      <div class="flex items-center justify-between text-[9px] font-black text-white"><span class="inline-flex items-center gap-1">${dIcon('package',11,col,2.2)} ${titleTxt}</span><span style="color:${col}">DALAM PROSES</span></div>
+      <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden"><div class="h-full rounded-full prog-run" style="background:${col}"></div></div>
+      <div class="flex justify-between text-[8px] font-bold text-slate-300"><span>Order</span><span>Bungkus</span><span>Hantar</span><span>Sampai</span></div>
+      <div class="text-[9px] text-slate-200 truncate border-t border-slate-800 pt-1">${shortTxt}</div>
+    </div>`;
+  }else if(lay==='map'){
+    body=`<div class="relative p-2.5 space-y-1.5" style="background:linear-gradient(rgba(148,163,184,.08) 1px,transparent 1px) 0 0/14px 14px,linear-gradient(90deg,rgba(148,163,184,.08) 1px,transparent 1px) 0 0/14px 14px,#0b1224">
+      <div class="flex items-center justify-between"><span class="inline-flex items-center gap-1 text-[9.5px] font-black text-white">${dIcon('map-pin',11,col,2.3)} ${titleTxt}</span><span class="px-1.5 py-0.5 rounded-full text-[8px] font-black text-slate-950" style="background:${col}">LIVE ETA</span></div>
+      <svg viewBox="0 0 220 34" class="w-full h-8"><path d="M10 26C60 26 70 8 125 14S180 24 206 10" fill="none" stroke="${col}" stroke-width="3" stroke-dasharray="7 5" class="dash"/><circle cx="10" cy="26" r="4" fill="#34d399"/><circle cx="206" cy="10" r="5" fill="${col}"/></svg>
+      <div class="text-[8.5px] text-slate-200 truncate font-semibold">${shortTxt}</div>
+    </div>`;
+  }else if(lay==='media'){
+    body=`<div class="p-2.5 flex items-center gap-2.5">
+      <div class="shrink-0">${icon(name,38)}</div>
+      <div class="flex-1 min-w-0 space-y-1">
+        <div class="text-[10.5px] font-black text-white truncate">${titleTxt}</div>
+        <div class="text-[8.5px] text-slate-300 truncate">${shortTxt}</div>
+        <div class="flex items-end gap-1 h-5 pt-0.5">${[0,.2,.4,.1,.3,.5,.15].map(d=>`<span class="eq-bar" style="background:${col};animation-delay:${d}s"></span>`).join('')}<span class="ml-auto text-[8px] font-black" style="color:${col}">${dIcon('play',9,col,2.6)} PLAY</span></div>
+      </div>
+    </div>`;
+  }else if(lay==='wallet'){
+    body=`<div class="p-2.5 space-y-2">
+      <div class="rounded-xl p-2.5 border text-white space-y-1" style="background:linear-gradient(135deg,${col}44,#0f172a);border-color:${col}99">
+        <div class="flex justify-between items-center text-[8px] font-black tracking-wider uppercase opacity-90"><span>AKAUN SELAMAT</span>${dIcon('lock',11,'#e2e8f0',2.3)}</div>
+        <div class="text-[11px] font-black truncate">${titleTxt}</div>
+        <div class="text-[8.5px] text-slate-200 truncate">${shortTxt}</div>
+      </div>
+      <div class="grid grid-cols-3 gap-1 text-center text-[8px] font-black text-slate-200"><div class="rounded bg-slate-800 py-1">Imbas QR</div><div class="rounded bg-slate-800 py-1">Hantar</div><div class="rounded bg-slate-800 py-1">Bayar</div></div>
+    </div>`;
+  }else{
+    body=`<div class="p-2.5 space-y-1.5">
+      <div class="flex items-center gap-1.5 rounded-lg bg-slate-950 border border-slate-700 px-2 py-1 text-[9.5px] text-slate-200">${dIcon('search',11,'#94a3b8',2.3)}<span class="truncate font-semibold">${titleTxt}</span></div>
+      <div class="rounded-lg bg-slate-900/90 border border-slate-800 p-2 text-[9px] text-slate-200 leading-snug font-medium">${shortTxt}</div>
+    </div>`;
+  }
+
+  return`<div class="enter w-full h-full flex flex-col items-center justify-center p-1.5">${flowBar}<div class="app-mock w-full max-w-[280px]">${hdr}${body}</div></div>`;
 }
 
 function sceneHTML(sc){
@@ -721,27 +912,25 @@ function sceneHTML(sc){
     <g class="clap"><rect x="50" y="34" width="200" height="20" fill="#e2e8f0"/>${st(34)}</g>
     <text x="64" y="100" font-size="9" font-weight="700" fill="${P.a}">PRODUKSI</text><text x="64" y="124" font-size="19" font-weight="900" fill="#fff">${T}</text><text x="64" y="148" font-size="10" font-weight="700" fill="${P.c}">BABAK 1 • TAKE 1 🎬</text>`);}
   case'road':return W(`<svg viewBox="0 0 300 180" class="enter w-full h-full" preserveAspectRatio="xMidYMid slice">${roadSVG(a,P)}</svg>`,a);
-  case'apps':{
-    const bs=a.b.slice(0,4),big=bs.length===1?84:bs.length===2?68:52,col=bs[0][2];
-    return W(`<div class="enter w-full h-full relative flex flex-col items-center justify-center gap-2 overflow-hidden"><div class="absolute rounded-full" style="width:120px;height:120px;border:2px solid ${col};animation:ring 1.8s ease-out infinite"></div><div class="absolute rounded-full" style="width:120px;height:120px;border:2px solid ${col};animation:ring 1.8s .9s ease-out infinite"></div><div class="relative flex items-center justify-center gap-1">${bs.map((b,i)=>`${i?`<svg width="26" height="14" viewBox="0 0 26 14" class="shrink-0"><path d="M0 7H20M15 2L22 7L15 12" fill="none" stroke="${P.a}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4" class="dash"/></svg>`:''}<div class="flex flex-col items-center gap-1 ipop" style="animation-delay:${i*.2}s"><div class="ifl" style="animation-delay:${i*.35}s">${icon(b[0],big)}</div><span class="text-[10px] font-black text-white">${b[0]}</span></div>`).join('')}</div></div>`,a);}
+  case'apps':return W(appMockupHTML(sc,a,P)||`<div class="enter w-full h-full flex items-center justify-center text-xs text-slate-300 font-bold">Sebut nama aplikasi dalam transkrip</div>`,a);
   case'objects':{
     const it=[...a.o.map(x=>`<text font-size="26" text-anchor="middle" y="9">${x[1]}</text>`),...a.b.map(b=>`<rect x="-14" y="-14" width="28" height="28" rx="8" fill="${b[2]}"/><text y="6" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">${esc(b[0][0])}</text>`),...a.v.map(k=>`<text font-size="26" text-anchor="middle" y="9">${VE[k]}</text>`)].slice(1,6);
     const n=it.length||1;
     return W(S(`<circle cx="150" cy="90" r="62" fill="none" stroke="${P.a}" stroke-opacity=".35" stroke-dasharray="4 6"/><circle class="ring" cx="150" cy="90" r="32" fill="none" stroke="${P.b}" stroke-width="2"/><circle cx="150" cy="90" r="32" fill="${P.bg}" stroke="${P.b}" stroke-width="3"/><text x="150" y="104" text-anchor="middle" font-size="38" class="bob">${E}</text>
     <g class="orbit">${it.map((s,i)=>{const t=i/n*Math.PI*2-1.3;return`<g transform="translate(${(150+62*Math.cos(t)).toFixed(1)},${(90+62*Math.sin(t)).toFixed(1)})"><g class="rev"><circle r="19" fill="${P.bg}" stroke="${P.c}" stroke-width="1.8"/>${s}</g></g>`}).join('')}</g>`),a);}
   case'radar':return W(S(`${[24,44,64].map(r=>`<circle cx="150" cy="90" r="${r}" fill="none" stroke="${P.a}" stroke-opacity=".45"/>`).join('')}<path d="M150 20V160M80 90H220" stroke="${P.a}" stroke-opacity=".25"/><g class="sweep"><path d="M150 90L150 26A64 64 0 0 1 195 45Z" fill="${P.a}" opacity=".4"/></g>
-    ${[[192,70],[116,112],[168,132]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="4" fill="${P.c}"/><circle class="ring" cx="${x}" cy="${y}" r="5" fill="none" stroke="${P.c}" style="animation-delay:${i*.5}s"/>`).join('')}<text x="150" y="98" text-anchor="middle" font-size="22">👀</text>
+    ${[[192,70],[116,112],[168,132]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="4" fill="${P.c}"/><circle class="ring" cx="${x}" cy="${y}" r="5" fill="none" stroke="${P.c}" style="animation-delay:${i*.5}s"/>`).join('')}${dSym('eye',150,90,26,P.c,2.2)}
     <rect x="10" y="78" width="50" height="20" rx="10" fill="${P.bg}" stroke="${P.a}"/><text x="35" y="92" text-anchor="middle" font-size="9" font-weight="800" fill="${P.a}">KIRI</text><rect x="240" y="78" width="50" height="20" rx="10" fill="${P.bg}" stroke="${P.c}"/><text x="265" y="92" text-anchor="middle" font-size="9" font-weight="800" fill="${P.c}">KANAN</text>`),a);
   case'card':return cardHTML(sc);
   case'click':return clickVisual(sc,P);
   case'location':return S(`<rect x="10" y="10" width="280" height="160" rx="14" fill="${P.bg}" stroke="#334155"/>${[...Array(6)].map((_,i)=>`<path d="M${10+i*56} 10V170M10 ${10+i*32}H290" stroke="#1e293b"/>`).join('')}
     <path class="draw" style="--l:300" d="M36 150C80 150 70 90 130 96S200 70 224 66" fill="none" stroke="${P.a}" stroke-width="3.5" stroke-dasharray="8 6" stroke-linecap="round"/><circle cx="36" cy="150" r="6" fill="${P.c}"/>
     <g transform="translate(224,66)"><circle class="ring" r="12" fill="none" stroke="${P.a}" stroke-width="2"/><g class="drop"><path d="M0 0C-14 -14 -16 -34 0 -38C16 -34 14 -14 0 0Z" fill="${P.a}" stroke="#fff" stroke-width="2"/><circle cy="-24" r="5" fill="#0f172a"/></g></g>
-    <rect x="30" y="20" width="150" height="24" rx="12" fill="${P.bg}" stroke="${P.a}"/><text x="105" y="36" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">📍 ${T}</text>`);
+    <rect x="30" y="20" width="150" height="24" rx="12" fill="${P.bg}" stroke="${P.a}"/>${dSym('map-pin',46,32,12,P.a,2.4)}<text x="111" y="36" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">${T.slice(0,18)}</text>`);
   case'count':{const n=String(cnum(sc.caption.toLowerCase())||1).padStart(2,'0');return S(`<circle cx="100" cy="90" r="44" fill="none" stroke="#1e293b" stroke-width="10"/><circle class="draw" style="--l:277" cx="100" cy="90" r="44" fill="none" stroke="${P.a}" stroke-width="10" stroke-linecap="round" transform="rotate(-90 100 90)"/><text class="bob" x="100" y="106" text-anchor="middle" font-size="46" font-weight="900" fill="#fff">${n}</text>
     <text x="168" y="80" font-size="9" font-weight="800" fill="${P.c}">${E} PERKARA</text><text x="168" y="104" font-size="15" font-weight="900" fill="#fff">${T}</text>`);}
   case'outro':return S(`<circle class="ring" cx="150" cy="70" r="34" fill="none" stroke="#34d399" stroke-width="2"/><circle cx="150" cy="70" r="34" fill="rgba(52,211,153,.18)" stroke="#34d399" stroke-width="3"/><path class="draw" style="--l:60" d="M133 71L146 84L169 58" fill="none" stroke="#34d399" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="150" y="132" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">${T}</text>${[['👍','LIKE'],['💬','KOMEN'],['↗️','KONGSI']].map(([e,l],i)=>`<g class="pop" style="animation-delay:${.3+i*.15}s" transform="translate(${70+i*80},158)"><text text-anchor="middle" font-size="15">${e}</text><text y="12" text-anchor="middle" font-size="7.5" font-weight="800" fill="${P.c}">${l}</text></g>`).join('')}`);
+    <text x="150" y="132" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">${T}</text>${[['thumb-up','LIKE'],['comment','KOMEN'],['arrow-up-right','KONGSI']].map(([ic,l],i)=>`<g class="pop" style="animation-delay:${.3+i*.15}s" transform="translate(${70+i*80},152)">${dSym(ic,0,-6,17,P.c,2.1)}<text y="14" text-anchor="middle" font-size="7.5" font-weight="800" fill="${P.c}">${l}</text></g>`).join('')}`);
   default:{
     const w=sc.title.toUpperCase().split(/\s+/).filter(Boolean).slice(0,3),y0=90-(w.length-1)*22+12;
     return W(S(`<circle class="drift" cx="34" cy="38" r="16" fill="none" stroke="${P.a}" stroke-width="3"/><path class="drift" d="M262 28l16 28h-32z" fill="${P.c}" opacity=".85"/><path class="drift" d="M34 140h20M44 130v20" stroke="${P.b}" stroke-width="4" stroke-linecap="round"/><rect class="drift" x="248" y="130" width="26" height="26" rx="5" fill="none" stroke="${P.a}" stroke-width="3"/>
@@ -767,10 +956,10 @@ function applyScene(sc){
   $('pillText').textContent=(sc.title||'VISUAL').toUpperCase();
   if(sc.type==='outro')fireConfetti();else $('confettiLayer').innerHTML='';
 }
-function syncEditor(){const s=scenes[idx];if(!s)return;$('title').value=s.title;$('type').value=s.type;$('emoji').value=s.emoji;$('cap').value=s.caption;$('start').value=s.start;$('end').value=s.end;$('cardMood').value=s.cardMood||'auto';$('cardStyle').value=s.cardStyle||'auto';$('cardOpts').classList.toggle('hidden',s.type!=='card')}
+function syncEditor(){const s=scenes[idx];if(!s)return;$('title').value=s.title;$('type').value=s.type;$('emoji').value=s.emoji;$('cap').value=s.caption;$('start').value=s.start;$('end').value=s.end;$('cardMood').value=s.cardMood||'auto';$('cardStyle').value=s.cardStyle||'auto';$('cardOpts').classList.toggle('hidden',s.type!=='card');$('appLayout').value=s.appLayout||'auto';$('appOpts').classList.toggle('hidden',s.type!=='apps')}
 function renderList(){
   $('count').textContent=scenes.length;
-  $('sceneList').innerHTML=scenes.map((s,i)=>`<button data-i="${i}" class="scene-row ${i===idx?'active':''} text-left p-2.5 rounded-xl border border-slate-700 bg-slate-950/60"><div class="flex justify-between gap-2"><b class="text-xs text-white truncate">${esc(s.emoji)} ${esc(s.title)}</b><span class="mono text-[9px] shrink-0" style="color:var(--a2)">${fmt(s.start)}–${fmt(s.end)}</span></div><p class="text-[10px] text-slate-400 truncate mt-0.5">${esc(s.caption)}</p><span class="text-[8.5px] mono text-slate-500">${s.type==='card'?`card • ${CARD_STYLE_LABELS[(s.cardStyle&&s.cardStyle!=='auto')?s.cardStyle:s.resolvedCardStyle]||'toast'}`:s.type==='click'?`click • ${detectClickTarget(s.caption+' '+s.title).label.toLowerCase()}`:s.type}</span></button>`).join('');
+  $('sceneList').innerHTML=scenes.map((s,i)=>`<button data-i="${i}" class="scene-row ${i===idx?'active':''} text-left p-2.5 rounded-xl border border-slate-700 bg-slate-950/60"><div class="flex justify-between gap-2"><b class="text-xs text-white truncate">${esc(s.emoji)} ${esc(s.title)}</b><span class="mono text-[9px] shrink-0" style="color:var(--a2)">${fmt(s.start)}–${fmt(s.end)}</span></div><p class="text-[10px] text-slate-400 truncate mt-0.5">${esc(s.caption)}</p><span class="text-[8.5px] mono text-slate-500">${s.type==='card'?`card • ${CARD_STYLE_LABELS[(s.cardStyle&&s.cardStyle!=='auto')?s.cardStyle:s.resolvedCardStyle]||'toast'}`:s.type==='click'?`click • ${detectClickTarget(s.caption+' '+s.title).label.toLowerCase()}`:s.type==='apps'?`app • ${((s.appLayout&&s.appLayout!=='auto')?s.appLayout:(APP_CAT[(analyze(s.caption).b[0]||[])[0]]||'flow'))}`:s.type}</span></button>`).join('');
 }
 $('sceneList').onclick=e=>{const b=e.target.closest('.scene-row');if(!b)return;idx=+b.dataset.i;time=scenes[idx].start;if(hasVid())video.currentTime=time;last=-1;syncEditor();frame()};
 function recalc(){const vd=hasVid()&&Number.isFinite(video.duration)?video.duration:0;total=Math.max(5,...scenes.map(s=>s.end),vd);$('scrub').max=total;$('durationLabel').textContent=fmt(total)}
@@ -802,6 +991,14 @@ $('reset').onclick=()=>{time=scenes.length?scenes[0].start:0;if(hasVid())video.c
 $('replay').onclick=()=>{last=-1;frame()};
 $('scrub').oninput=e=>{time=Number(e.target.value)||0;if(hasVid())video.currentTime=time;frame()};
 $('showCaption').onchange=e=>{$('captionBox').style.visibility=e.target.checked?'visible':'hidden'};
+const setNoActor=on=>{
+  document.body.classList.toggle('no-actor',on);
+  $('noActor').checked=on;
+  $('noActorBtn').classList.toggle('active',on);
+  $('noActorBtn').textContent=on?'Tanpa Aktor ✓':'Tanpa Aktor';
+};
+$('noActor').onchange=e=>setNoActor(e.target.checked);
+$('noActorBtn').onclick=()=>setNoActor(!document.body.classList.contains('no-actor'));
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');['textTab','videoTab'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.tab))});
 document.querySelectorAll('.bg-btn').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.bg-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');
@@ -811,25 +1008,49 @@ document.querySelectorAll('.bg-btn').forEach(b=>b.onclick=()=>{
   $('guide').style.opacity=$('actor').style.opacity=(ch||vv)?0:1;$('hud').style.opacity=(ch||vv)?0:1;
 });
 $('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('transcript').value=String(r.result||'');load($('transcript').value)};r.readAsText(f)};
-let manualStopTrace=false,phraseStart=0,uploadedVideoFile=null,whisperPipe=null,whisperModelLoaded='';
+let manualStopTrace=false,phraseStart=0,uploadedVideoFile=null,whisperWorker=null,whisperWorkerUrl='',whisperCancelled=false;
+
+/* Resampler linear terus ke 16 kHz mono — jimat RAM & elak crash */
 async function decodeVideoToMono16k(file){
-  const buf=await file.arrayBuffer();
+  let buf=await file.arrayBuffer();
   const AC=window.AudioContext||window.webkitAudioContext;
   if(!AC)throw new Error('Pelayar tidak menyokong Web Audio API.');
   const ctx=new AC();
   let audioBuf;
-  try{audioBuf=await ctx.decodeAudioData(buf.slice(0))}
-  finally{try{await ctx.close()}catch(_){}}
+  try{
+    audioBuf=await ctx.decodeAudioData(buf);
+    buf=null;
+  }finally{
+    try{await ctx.close()}catch(_){}
+  }
+  const srcRate=audioBuf.sampleRate,chCount=Math.max(1,audioBuf.numberOfChannels);
+  const srcLen=audioBuf.length,duration=audioBuf.duration;
   const targetRate=16000;
-  const totalFrames=Math.max(1,Math.ceil(audioBuf.duration*targetRate));
-  const off=new OfflineAudioContext(1,totalFrames,targetRate);
-  const src=off.createBufferSource();
-  src.buffer=audioBuf;
-  src.connect(off.destination);
-  src.start(0);
-  const rendered=await off.startRendering();
-  return{audio:rendered.getChannelData(0),duration:audioBuf.duration};
+  const outLen=Math.max(1,Math.floor(duration*targetRate));
+  const out=new Float32Array(outLen);
+  const channels=[];
+  for(let c=0;c<chCount;c++)channels.push(audioBuf.getChannelData(c));
+  const ratio=srcRate/targetRate;
+  for(let i=0;i<outLen;i++){
+    const pos=i*ratio,idx0=pos|0,idx1=idx0+1<srcLen?idx0+1:idx0,frac=pos-idx0;
+    let sum=0;
+    for(let c=0;c<chCount;c++){
+      const d=channels[c];
+      sum+=d[idx0]+(d[idx1]-d[idx0])*frac;
+    }
+    out[i]=sum/chCount;
+  }
+  // Buang DC offset & normalkan paras bunyi (peak -> 0.9) supaya suara perlahan lebih jelas
+  let mean=0;
+  for(let i=0;i<outLen;i++)mean+=out[i];
+  mean/=outLen;
+  let peak=0;
+  for(let i=0;i<outLen;i++){const v=out[i]-mean;out[i]=v;const av=v<0?-v:v;if(av>peak)peak=av}
+  if(peak>0.005){const gain=0.9/peak;for(let i=0;i<outLen;i++)out[i]*=gain}
+  audioBuf=null;
+  return{audio:out,duration};
 }
+
 function setProgress(pct,show=true){
   $('progressWrap').classList.toggle('hidden',!show);
   $('progressBar').style.width=Math.max(0,Math.min(100,pct))+'%';
@@ -843,91 +1064,193 @@ function stopTrace(){
   $('trace').textContent='● Trace Mikrofon';
   $('liveInterim').textContent='Trace dihentikan.';
 }
+function stopWhisperWorker(){
+  whisperCancelled=true;
+  if(whisperWorker){try{whisperWorker.terminate()}catch(_){}whisperWorker=null}
+  if(whisperWorkerUrl){try{URL.revokeObjectURL(whisperWorkerUrl)}catch(_){}whisperWorkerUrl=''}
+  $('extractAudio').disabled=false;$('extractAudio').style.opacity='1';
+  $('cancelExtract').classList.add('hidden');
+}
+
+/* Bina Web Worker terasing supaya tab HTML tidak pernah beku atau crash */
+function createWhisperWorker(){
+  const workerCode=`
+    let pipe=null,loadedModel='';
+    self.onmessage=async(e)=>{
+      const {type,modelId,audio,duration,langName,chunkSec}=e.data||{};
+      if(type!=='transcribe')return;
+      try{
+        const {pipeline,env}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2');
+        if(env){
+          env.allowLocalModels=false;
+          if(env.backends&&env.backends.onnx&&env.backends.onnx.wasm){
+            env.backends.onnx.wasm.numThreads=1;
+            env.backends.onnx.wasm.proxy=false;
+          }
+        }
+        if(!pipe||loadedModel!==modelId){
+          self.postMessage({type:'status',msg:'2/3 Memuatkan AI Whisper ('+modelId.split('/')[1]+')…',pct:16});
+          pipe=await pipeline('automatic-speech-recognition',modelId,{
+            device:'wasm',
+            dtype:'q8',
+            progress_callback:(p)=>{
+              if(p&&typeof p.progress==='number'){
+                self.postMessage({type:'progress',pct:16+Math.round(p.progress*0.32),msg:(p.file?p.file+' • ':'')+Math.round(p.progress)+'%'});
+              }
+            }
+          });
+          loadedModel=modelId;
+        }
+        const sr=16000;
+        const win=Math.max(15,chunkSec||25)*sr;
+        const overlap=3*sr;
+        const stride=Math.max(sr*10,win-overlap);
+        const total=Math.max(1,Math.ceil(Math.max(0,audio.length-overlap)/stride));
+        const opts={task:'transcribe',return_timestamps:true,temperature:0,condition_on_previous_text:false,no_repeat_ngram_size:3};
+        if(langName&&langName!=='auto')opts.language=langName;
+        let lastNorm='';
+        for(let i=0;i<total;i++){
+          const sIdx=i*stride,eIdx=Math.min(audio.length,sIdx+win);
+          if(eIdx-sIdx<sr*0.5)break;
+          const slice=audio.subarray(sIdx,eIdx);
+          const tStart=sIdx/sr,tEnd=Math.min(duration||eIdx/sr,eIdx/sr);
+          self.postMessage({type:'progress',pct:50+Math.round((i/total)*48),msg:'Memproses segmen '+(i+1)+'/'+total+' ('+Math.floor(tStart)+'s–'+Math.floor(tEnd)+'s)…'});
+          const out=await pipe(slice,opts);
+          const raw=(out&&Array.isArray(out.chunks)&&out.chunks.length)
+            ?out.chunks.filter(c=>c&&String(c.text||'').trim()).map(c=>({
+              start:tStart+(Array.isArray(c.timestamp)&&Number.isFinite(c.timestamp[0])?c.timestamp[0]:0),
+              end:tStart+(Array.isArray(c.timestamp)&&Number.isFinite(c.timestamp[1])?c.timestamp[1]:(tEnd-tStart)),
+              text:String(c.text).trim()
+            }))
+            :((out&&String(out.text||'').trim())?[{start:tStart,end:tEnd,text:String(out.text).trim()}]:[]);
+          const chunks=raw.filter(c=>{
+            const t=c.text.replace(/\s+/g,' ').trim();
+            if(!t||/^(\[.*\]|\(.*\)|[.,!?…]+)$/.test(t))return false;
+            const norm=t.toLowerCase();
+            if(norm===lastNorm)return false;
+            lastNorm=norm;
+            return true;
+          });
+          if(chunks.length)self.postMessage({type:'chunk',chunks,idx:i+1,total});
+        }
+        self.postMessage({type:'done'});
+      }catch(err){
+        self.postMessage({type:'error',message:(err&&err.message)?err.message:String(err)});
+      }
+    };
+  `;
+  const blob=new Blob([workerCode],{type:'text/javascript'});
+  whisperWorkerUrl=URL.createObjectURL(blob);
+  return new Worker(whisperWorkerUrl,{type:'module'});
+}
+
 $('videoFile').onchange=e=>{
   const f=e.target.files[0];if(!f)return;
   uploadedVideoFile=f;
   if(videoUrl)URL.revokeObjectURL(videoUrl);
   videoUrl=URL.createObjectURL(f);video.src=videoUrl;video.muted=false;
-  $('videoName').textContent=f.name+' (sedia diekstrak)';
+  const mb=(f.size/1048576).toFixed(1);
+  $('videoName').textContent=`${f.name} (${mb} MB — sedia diekstrak)`;
   $('videoBgBtn').classList.remove('hidden');$('videoBgBtn').click();
   $('speechStatus').textContent='Video dimuatkan — klik “Ekstrak Suara dari Video”.';
-  $('liveInterim').textContent='Audio akan dibaca terus daripada fail '+f.name+' (tanpa mikrofon).';
+  $('liveInterim').textContent='Pemprosesan dijalankan dalam Web Worker terasing supaya HTML tidak crash.';
   video.onloadedmetadata=()=>{time=0;recalc();frame()};
   video.onended=()=>{if(tracing)stopTrace();$('speechStatus').textContent='Video tamat — trace selesai.'};
 };
+
+$('cancelExtract').onclick=()=>{
+  stopWhisperWorker();
+  setProgress(0,false);
+  $('speechStatus').textContent='Ekstrakan dibatalkan. Baris yang sudah ditangkap dikekalkan.';
+  $('liveInterim').textContent='Anda boleh terus Mainkan atau sambung semakan.';
+};
+
+$('importSrtQuick').onclick=()=>$('file').click();
 $('extractAudio').onclick=async()=>{
   if(!uploadedVideoFile){$('speechStatus').textContent='Sila muat naik fail video dahulu (MP4 / MOV / WebM).';return}
+  const mb=uploadedVideoFile.size/1048576;
+  if(mb>60){
+    setProgress(0,false);
+    $('speechStatus').textContent=`Fail terlalu besar (${mb.toFixed(1)} MB) untuk Whisper dalam pelayar.`;
+    $('liveInterim').textContent='Bagi mengelak tab HTML crash, guna Import .SRT / .VTT daripada CapCut atau pendekkan video (< 60 MB).';
+    return;
+  }
   const btn=$('extractAudio');
   const modelId=$('whisperModel').value;
-  const langName=$('lang').value==='ms-MY'?'malay':'english';
+  const lv=$('lang').value;const langName=lv==='auto'?'auto':lv==='ms-MY'?'malay':'english';
+  stopWhisperWorker();
+  whisperCancelled=false;
   btn.disabled=true;btn.style.opacity='.6';
+  $('cancelExtract').classList.remove('hidden');
+  let capturedCount=0;
   try{
-    setProgress(8,true);
-    $('speechStatus').textContent='1/3 Membaca trek audio daripada fail video…';
-    $('liveInterim').textContent='Menyahkod & menukar audio ke 16 kHz mono…';
+    setProgress(5,true);
+    $('speechStatus').textContent='1/3 Membaca & menukar trek audio video…';
+    $('liveInterim').textContent='Menyahkod ke 16 kHz mono (tanpa membeku paparan)…';
     const {audio,duration}=await decodeVideoToMono16k(uploadedVideoFile);
     $('speechTime').textContent=fmt(duration);
-    setProgress(22,true);
+    if(whisperCancelled)return;
 
-    if(!whisperPipe||whisperModelLoaded!==modelId){
-      $('speechStatus').textContent='2/3 Memuatkan AI Whisper ('+modelId.split('/')[1]+')…';
-      const mod=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2');
-      whisperPipe=await mod.pipeline('automatic-speech-recognition',modelId,{
-        dtype:'q8',
-        progress_callback:p=>{
-          if(p&&typeof p.progress==='number'){
-            const pct=22+Math.round(p.progress*0.48);
-            setProgress(pct,true);
-            $('liveInterim').textContent=(p.file?p.file+' • ':'')+Math.round(p.progress)+'%';
-          }
-        }
-      });
-      whisperModelLoaded=modelId;
-    }
-
-    setProgress(75,true);
-    $('speechStatus').textContent='3/3 Mengecam kata-kata dalam video…';
-    $('liveInterim').textContent='Sedang memproses transkrip '+fmt(duration)+' (sila tunggu sebentar)…';
-    const out=await whisperPipe(audio,{
-      language:langName,
-      task:'transcribe',
-      chunk_length_s:30,
-      stride_length_s:5,
-      return_timestamps:true
-    });
-
-    const chunks=(out&&Array.isArray(out.chunks)&&out.chunks.length)
-      ?out.chunks.filter(c=>c&&String(c.text||'').trim())
-      :[{timestamp:[0,Math.max(2,duration)],text:(out&&out.text||'').trim()}].filter(c=>c.text);
-
-    if(!chunks.length){
-      setProgress(0,false);
-      $('speechStatus').textContent='Tiada pertuturan dikesan dalam audio video ini.';
-      return;
-    }
-
-    const lines=chunks.map((c,idx)=>{
-      const st=Array.isArray(c.timestamp)&&Number.isFinite(c.timestamp[0])?c.timestamp[0]:idx*4;
-      const en=Array.isArray(c.timestamp)&&Number.isFinite(c.timestamp[1])?Math.max(st+1,c.timestamp[1]):Math.min(duration||st+4,st+4);
-      return `${fmt(st)} - ${fmt(en)} ${String(c.text).trim()}`;
-    });
     if($('clearOnTrace').checked||!$('transcript').value.trim()){
-      $('transcript').value=lines.join('\n');
-    }else{
-      $('transcript').value+='\n'+lines.join('\n');
+      $('transcript').value='';
     }
-    load($('transcript').value);
-    setProgress(100,true);
-    $('speechStatus').textContent=`✓ Siap! ${lines.length} baris transkrip berjaya diekstrak dari video.`;
-    $('liveInterim').textContent='Babak animasi sudah dijana. Tekan Mainkan atau Muat Turun .SRT.';
+
+    setProgress(12,true);
+    $('speechStatus').textContent='2/3 Memulakan enjin AI Whisper terasing (Web Worker)…';
+    whisperWorker=createWhisperWorker();
+
+    whisperWorker.onmessage=(ev)=>{
+      const d=ev.data||{};
+      if(whisperCancelled)return;
+      if(d.type==='status'){
+        setProgress(d.pct||16,true);
+        $('speechStatus').textContent=d.msg||'Sedang memuatkan…';
+      }else if(d.type==='progress'){
+        setProgress(d.pct||50,true);
+        $('liveInterim').textContent=d.msg||'Sedang memproses…';
+      }else if(d.type==='chunk'){
+        const lines=(d.chunks||[]).map(c=>{
+          const st=Math.max(0,c.start||0),en=Math.max(st+1,Math.min(duration||st+4,c.end||st+4));
+          return `${fmt(st)} - ${fmt(en)} ${c.text}`;
+        }).filter(Boolean);
+        if(lines.length){
+          capturedCount+=lines.length;
+          $('transcript').value+=($('transcript').value.trim()?'\n':'')+lines.join('\n');
+          load($('transcript').value);
+          $('speechStatus').textContent=`3/3 Berjaya tangkap ${capturedCount} baris (segmen ${d.idx}/${d.total})…`;
+        }
+      }else if(d.type==='done'){
+        setProgress(100,true);
+        $('speechStatus').textContent=capturedCount
+          ?`✓ Siap! ${capturedCount} baris transkrip berjaya diekstrak dari video.`
+          :'Tiada pertuturan jelas dikesan dalam audio video ini.';
+        $('liveInterim').textContent='Babak animasi sudah dijana. Tekan Mainkan atau Muat Turun .SRT.';
+        stopWhisperWorker();
+      }else if(d.type==='error'){
+        setProgress(0,false);
+        $('speechStatus').textContent='Ralat Whisper: '+d.message;
+        $('liveInterim').textContent='Cuba pilih “Whisper Tiny (Pantas & Ringan)” atau buka fail HTML terus dalam Chrome/Edge dengan internet aktif.';
+        stopWhisperWorker();
+      }
+    };
+    whisperWorker.onerror=(err)=>{
+      if(whisperCancelled)return;
+      setProgress(0,false);
+      $('speechStatus').textContent='Worker tersekat: '+(err&&err.message?err.message:'Ralat memori/CDN');
+      $('liveInterim').textContent='Cuba guna Whisper Tiny atau buka fail HTML terus di Chrome/Edge.';
+      stopWhisperWorker();
+    };
+
+    const copyBuf=audio.slice(0);
+    whisperWorker.postMessage({type:'transcribe',modelId,audio:copyBuf,duration,langName,chunkSec:25},[copyBuf.buffer]);
   }catch(err){
     setProgress(0,false);
-    $('speechStatus').textContent='Gagal ekstrak suara: '+(err&&err.message?err.message:err);
-    $('liveInterim').textContent='Tip: Buka fail HTML ini terus di Chrome/Edge dengan internet aktif untuk muat turun model Whisper, atau guna Trace Mikrofon / import .SRT.';
-  }finally{
-    btn.disabled=false;btn.style.opacity='1';
+    $('speechStatus').textContent='Gagal baca audio video: '+(err&&err.message?err.message:err);
+    $('liveInterim').textContent='Pastikan fail video ada trek audio yang disokong (MP4/WebM) atau guna import .SRT.';
+    stopWhisperWorker();
   }
 };
+
 $('trace').onclick=()=>{
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){$('speechStatus').textContent='Pelayar ini tidak menyokong Speech Recognition. Guna Google Chrome atau Edge.';return}
@@ -996,14 +1319,67 @@ function applyEdit(timeChange){
   s.start=Math.max(0,Number($('start').value)||0);s.end=Math.max(s.start+1,Number($('end').value)||s.start+4);
   s.cardMood=$('cardMood').value||'auto';s.cardStyle=$('cardStyle').value||'auto';
   if(s.type==='card'&&s.cardStyle==='auto'&&!s.resolvedCardStyle)s.resolvedCardStyle=classifyCard(s.caption,s.cardMood==='auto'?null:s.cardMood).styles[0];
+  s.appLayout=$('appLayout').value||'auto';
   $('cardOpts').classList.toggle('hidden',s.type!=='card');
+  $('appOpts').classList.toggle('hidden',s.type!=='apps');
   if(timeChange){scenes.sort((x,y)=>x.start-y.start);idx=Math.max(0,scenes.indexOf(s))}
   recalc();capKey='';applyScene(s);renderKaraoke(s,time);renderList();
 }
-['title','type','emoji','cap','cardMood','cardStyle'].forEach(id=>{$(id).oninput=()=>applyEdit(false);$(id).onchange=()=>applyEdit(false)});
+['title','type','emoji','cap','cardMood','cardStyle','appLayout'].forEach(id=>{$(id).oninput=()=>applyEdit(false);$(id).onchange=()=>applyEdit(false)});
 ['start','end'].forEach(id=>$(id).onchange=()=>applyEdit(true));
 $('add').onclick=()=>{const st=scenes.length?Math.max(...scenes.map(s=>s.end)):0;scenes.push({start:st,end:st+6,type:'kinetic',emoji:'✨',title:'Babak Baharu',caption:'Masukkan teks anda di sini.'});idx=scenes.length-1;time=st;last=-1;recalc();renderList();syncEditor();frame()};
 $('delete').onclick=()=>{if(scenes.length<=1)return;scenes.splice(idx,1);idx=Math.max(0,idx-1);time=scenes[idx].start;last=-1;recalc();renderList();syncEditor();frame()};
+
+/* ---------- Sokongan PWA (Manifest, Service Worker & Pasang App) ---------- */
+let deferredInstallPrompt=null;
+function showPwaNote(msg){
+  let el=document.getElementById('pwaToast');
+  if(!el){
+    el=document.createElement('div');el.id='pwaToast';
+    el.style.cssText='position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:90;background:rgba(15,23,42,.96);border:1px solid #34d399;color:#f8fafc;padding:9px 14px;border-radius:12px;font-size:11px;font-weight:700;max-width:90vw;text-align:center;box-shadow:0 12px 28px rgba(0,0,0,.55)';
+    document.body.appendChild(el);
+  }
+  el.textContent=msg;el.style.opacity='1';
+  clearTimeout(showPwaNote._t);showPwaNote._t=setTimeout(()=>{el.style.opacity='0'},4200);
+}
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();deferredInstallPrompt=e;
+  const b=$('installPwa');if(b){b.textContent='Pasang App';b.classList.remove('hidden')}
+});
+window.addEventListener('appinstalled',()=>{
+  deferredInstallPrompt=null;
+  const b=$('installPwa');if(b)b.textContent='Terpasang';
+  showPwaNote('Studio Animasi 9:16 Visual berjaya dipasang!');
+});
+$('installPwa').onclick=async()=>{
+  if(deferredInstallPrompt){
+    deferredInstallPrompt.prompt();
+    const res=await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt=null;
+    if(res&&res.outcome==='accepted')showPwaNote('Terima kasih! Sedang memasang aplikasi…');
+    return;
+  }
+  const isIos=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  showPwaNote(isIos
+    ?'iPhone/iPad: tekan Kongsi (Share) → Tambah ke Skrin Utama.'
+    :'Untuk pasang PWA: hoskan folder ZIP pada HTTPS / localhost (Chrome → Menu → Install App).');
+};
+(function initPwa(){
+  const okHost=location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1';
+  if(!okHost){
+    // Fallback manifest blob supaya metadata PWA sah walaupun di luar HTTPS
+    const iconSvg="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23060913'/%3E%3Cpolygon points='205,156 368,256 205,356' fill='%23f97316'/%3E%3C/svg%3E";
+    const mf={name:'Studio Animasi 9:16 Visual',short_name:'Studio 9:16',display:'standalone',background_color:'#060913',theme_color:'#060913',start_url:'.',icons:[{src:iconSvg,sizes:'512x512',type:'image/svg+xml'}]};
+    try{
+      const url=URL.createObjectURL(new Blob([JSON.stringify(mf)],{type:'application/manifest+json'}));
+      const ln=$('pwaManifest');if(ln)ln.href=url;
+    }catch(_){}
+    return;
+  }
+  if('serviceWorker' in navigator){
+    navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  }
+})();
 
 $('transcript').value=PRESETS.tips;load(PRESETS.tips);requestAnimationFrame(loop);
 })();
