@@ -445,9 +445,7 @@
           <div class="flex flex-wrap gap-2 mb-4">
             <button type="button" class="tab active px-3 py-2 rounded-lg border border-slate-700 text-xs transition" data-tab="text">1. Transkrip / SRT</button>
             <button type="button" class="tab px-3 py-2 rounded-lg border border-slate-700 text-xs transition" data-tab="videoTab">2. Video &amp; Trace Suara</button>
-            <span class="flex-1"></span>
-            <button type="button" id="presetDrive" class="rounded-lg px-3 py-2 bg-orange-500/15 hover:bg-orange-500/25 border border-orange-400/40 text-orange-200 text-xs transition">Defensive Driving</button>
-            <button type="button" id="presetClaude" class="rounded-lg px-3 py-2 bg-violet-500/15 hover:bg-violet-500/25 border border-violet-400/35 text-violet-200 text-xs transition">Claude AI</button>
+
           </div>
 
           <div id="textTab" class="space-y-3">
@@ -538,18 +536,7 @@
       'use strict';
       const $ = id => document.getElementById(id);
 
-      const presetDrive = `00:00 - 00:08 Hai geng, assalamualaikum. Baru-baru ni kita dikejutkan satu insiden.
-00:08 - 00:16 Ada lori SPX memandu secara berbahaya dan melibatkan orang awam.
-00:16 - 00:23 Dengar khabarnya pemandu tersebut diberhentikan secara serta merta.
-00:23 - 00:40 Pentingnya defensive driving training sebab dia ajar cara memandu betul.
-00:40 - 00:56 Tengok pandangan depan, kiri kanan kita supaya elak kecelakaan.
-00:56 - 01:20 Sentiasa berhati-hati, tahun depan nak raya dah. Take care geng!`;
 
-      const presetClaude = `00:00 - 00:09 Hai geng, assalamualaikum. Sekarang ni aku tengah buat video guna Claude AI.
-00:09 - 00:18 Claude AI ni dapat membantu ke tidak? Bagi aku sangat membantu!
-00:18 - 00:29 Claude AI boleh generate idea dan generate teknikal dengan laju.
-00:29 - 00:43 Dia membantu dari sudut intelligent yang kadang-kadang kita tak terfikir.
-00:43 - 00:52 Video ni aku generate guna Claude AI. So, okey tak video ni?`;
 
       // Offline-safe inline SVG Brand Catalog
       const catalog = [
@@ -581,16 +568,24 @@
       };
       const detectBrands = text => catalog.filter(b => b.re.test(text || ''));
 
+      function shortTitle(text, fallback) {
+        const clean = (text || '').replace(/["'“”!?.,;:()]/g, ' ').trim();
+        const words = clean.split(/\s+/).filter(Boolean);
+        if (!words.length) return fallback;
+        return words.slice(0, Math.min(4, words.length)).join(' ');
+      }
+
       function detect(text, i, n) {
         const t = text.toLowerCase();
-        if (i === 0 || /hai geng|salam|hello|selamat pagi|selamat siang/.test(t)) return ['intro', '👋', 'Hai Geng!'];
-        if (i === n - 1 || /raya|terima kasih|komen|take care|jumpa lagi|okey tak/.test(t)) return ['outro', '🎉', 'Selamat Balik Raya!'];
-        if (/bahaya|amaran|risiko|kemalangan|insiden|lori/.test(t)) return ['road', '🚨', 'Pemanduan Berbahaya'];
-        if (/fokus|pandangan|kiri|kanan|radar|intelligent|otak|fikir/.test(t)) return ['radar', '👀', 'Fokus 360°'];
-        if (/klik|tekan|ikuti|follow|like|beli|bantu ke|membantu|berhenti|pecat/.test(t)) return ['click', '👆', 'Tindakan / Status'];
-        if (/3d|produk|objek|model/.test(t)) return ['three', '🧊', 'Visual 3D'];
-        if (/tiktok|instagram|youtube|facebook|whatsapp|capcut|platform/.test(t)) return ['social', '📱', 'Platform Digital'];
-        return ['flow', '🛡️', 'Defensive Driving'];
+        const dyn = shortTitle(text, `Babak ${i + 1}`);
+        if (/bahaya|amaran|risiko|kemalangan|insiden|lori|jalan|kereta|motor|brek/.test(t)) return ['road', '🚨', dyn];
+        if (/fokus|pandangan|kiri|kanan|radar|intelligent|otak|fikir|analisis/.test(t)) return ['radar', '👀', dyn];
+        if (/klik|tekan|ikuti|follow|like|beli|bantu|berhenti|pecat|daftar|pilih/.test(t)) return ['click', '👆', dyn];
+        if (/3d|produk|objek|model|review/.test(t)) return ['three', '🧊', dyn];
+        if (/tiktok|instagram|youtube|facebook|whatsapp|capcut|claude|chatgpt|gemini|platform/.test(t)) return ['social', '📱', dyn];
+        if (i === 0 || /hai |salam|hello|selamat pagi|selamat siang/.test(t)) return ['intro', '👋', dyn];
+        if (i === n - 1 || /raya|terima kasih|komen|take care|jumpa lagi|okey tak|selamat/.test(t)) return ['outro', '🎉', dyn];
+        return ['flow', '💡', dyn];
       }
 
       function parse(raw) {
@@ -938,11 +933,33 @@
 
       function load(raw) {
         const p = parse(raw);
-        if (!p.length) { $('status').textContent = 'Masukkan transkrip atau subtitle yang sah.'; return; }
-        scenes = p; idx = 0; time = 0; last = -1;
-        recalc(); renderList(); syncEditor(); frame();
+        if (!p.length) {
+          $('status').textContent = 'Masukkan sekurang-kurangnya satu baris transkrip.';
+          return;
+        }
+        cancelAnimationFrame(cursorAnim);
+        setPlaying(false);
+        scenes = p;
+        idx = 0;
+        time = scenes[0].start || 0;
+        last = -1;
+        if (!video.classList.contains('hidden')) {
+          try { video.currentTime = time; } catch (err) {}
+        }
+        recalc();
+        renderList();
+        syncEditor();
+        // Force immediate top-area refresh even if user re-clicked Generate
+        $('viewport').innerHTML = sceneHTML(scenes[0]);
+        renderBrands(scenes[0].caption);
+        triggerSceneEffect(scenes[0]);
+        renderKaraoke(scenes[0], time);
+        last = 0;
+        $('now').textContent = fmt(time);
+        $('clock').textContent = `${fmt(time)} / ${fmt(total)}`;
+        $('scrub').value = time.toFixed(1);
         const b = [...new Set(scenes.flatMap(s => detectBrands(s.caption).map(x => x.name)))];
-        $('status').textContent = `Berjaya jana ${scenes.length} babak${b.length ? ' • Ikon dikesan: ' + b.join(', ') : ''}.`;
+        $('status').textContent = `✓ Berjaya jana ${scenes.length} babak baharu${b.length ? ' • Ikon: ' + b.join(', ') : ''}.`;
       }
 
       function setPlaying(v) {
@@ -979,9 +996,8 @@
       };
 
       // Controls
-      $('generate').onclick = () => $('transcript').value.trim() && load($('transcript').value);
-      $('presetDrive').onclick = () => { $('themeOrange').click(); $('transcript').value = presetDrive; load(presetDrive); };
-      $('presetClaude').onclick = () => { $('themeAi').click(); $('transcript').value = presetClaude; load(presetClaude); };
+      $('generate').onclick = () => load($('transcript').value);
+
       $('testConfetti').onclick = fireConfetti;
 
       $('play').onclick = () => { if (time >= total) time = 0; setPlaying(!playing); };
@@ -1085,9 +1101,12 @@
         recalc(); renderList(); syncEditor(); frame();
       };
 
-      // Init with Defensive Driving orange theme
-      $('transcript').value = presetDrive;
-      load(presetDrive);
+      // Init with neutral sample showing varied templates
+      const defaultDemo = `00:00 - 00:06 Hai semua, jom mula video hari ini!
+00:06 - 00:12 Hati-hati dengan risiko bahaya di jalan raya.
+00:12 - 00:18 Edit pantas dalam CapCut dan kongsi ke TikTok.`;
+      $('transcript').value = defaultDemo;
+      load(defaultDemo);
       requestAnimationFrame(loop);
     })();
   </script>
