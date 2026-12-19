@@ -508,6 +508,8 @@
                 <option value="click">Klik Anak Panah (CTA)</option>
                 <option value="flow">Kad Info (.cd + .cn)</option>
                 <option value="radar">Radar 360° (.cd + .cn)</option>
+                <option value="location">Pin Lokasi GPS</option>
+                <option value="count">Kiraan / Nombor Order</option>
                 <option value="three">Animasi 3D CSS</option>
                 <option value="social">Ekosistem Jenama</option>
                 <option value="outro">Outro (.ck + Konfeti .f)</option>
@@ -549,7 +551,10 @@
         { id: 'gemini', name: 'Gemini', re: /\bgemini\b/i, color: '#8e75ff', svg: '<svg viewBox="0 0 24 24" class="w-4 h-4"><path d="M12 2C12.8 7.6 16.4 11.2 22 12C16.4 12.8 12.8 16.4 12 22C11.2 16.4 7.6 12.8 2 12C7.6 11.2 11.2 7.6 12 2Z" fill="#8e75ff"/></svg>' },
         { id: 'whatsapp', name: 'WhatsApp', re: /\b(whatsapp|wasap)\b/i, color: '#25d366', svg: '<svg viewBox="0 0 24 24" class="w-4 h-4"><path d="M12 3a9 9 0 0 0-7.7 13.7L3 21l4.4-1.2A9 9 0 1 0 12 3z" fill="#25d366"/><path d="M9.5 8.5c.3-.3.8-.3 1.1 0l1 1.2c.2.2.2.6 0 .8l-.5.6c.5.9 1.2 1.6 2.1 2.1l.6-.5c.2-.2.6-.2.8 0l1.2 1c.3.3.3.8 0 1.1l-.7.7c-.5.5-1.3.7-2 .4-2-.8-4.2-3-5-5-.3-.7-.1-1.5.4-2l1-.9z" fill="#ffffff"/></svg>' },
         { id: 'facebook', name: 'Facebook', re: /\b(facebook|fb)\b/i, color: '#3b82f6', svg: '<svg viewBox="0 0 24 24" class="w-4 h-4"><circle cx="12" cy="12" r="9.5" fill="#1877f2"/><path d="M13.2 19v-6h2l.3-2.3h-2.3V9.2c0-.7.2-1.1 1.2-1.1h1.2V6c-.2 0-1-.1-1.8-.1-1.8 0-3 1.1-3 3.1v1.7H8.8V13h2v6h2.4z" fill="#ffffff"/></svg>' },
-        { id: 'shopee', name: 'SPX Express', re: /\b(spx|shopee)\b/i, color: '#f97316', svg: '<svg viewBox="0 0 24 24" class="w-4 h-4"><path d="M5 8h14l-1.2 12H6.2L5 8z" fill="#f97316"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8" fill="none" stroke="#fed7aa" stroke-width="2"/><text x="12" y="17" text-anchor="middle" font-size="8" font-weight="800" fill="#ffffff">S</text></svg>' }
+        { id: 'shopee', name: 'SPX Express', re: /\b(spx|shopee)\b/i, color: '#f97316', svg: '<svg viewBox="0 0 24 24" class="w-4 h-4"><path d="M5 8h14l-1.2 12H6.2L5 8z" fill="#f97316"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8" fill="none" stroke="#fed7aa" stroke-width="2"/><text x="12" y="17" text-anchor="middle" font-size="8" font-weight="800" fill="#ffffff">S</text></svg>' },
+        { id: 'grab', name: 'Grab', re: /\bgrab\b/i, color: '#00b14f', svg: '<svg viewBox="0 0 24 24" class="w-4 h-4"><rect x="2" y="2" width="20" height="20" rx="6" fill="#00b14f"/><text x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="900" fill="#ffffff">G</text></svg>' },
+        { id: 'foodpanda', name: 'foodpanda', re: /\bfoodpanda\b/i, color: '#e21b70', svg: '<svg viewBox="0 0 24 24" class="w-4 h-4"><circle cx="12" cy="12" r="9.5" fill="#e21b70"/><circle cx="9" cy="10.5" r="1.6" fill="#ffffff"/><circle cx="15" cy="10.5" r="1.6" fill="#ffffff"/><ellipse cx="12" cy="14.5" rx="2.2" ry="1.5" fill="#ffffff"/></svg>' },
+        { id: 'lalamove', name: 'Lalamove', re: /\blalamove\b/i, color: '#f97316', svg: '<svg viewBox="0 0 24 24" class="w-4 h-4"><rect x="2" y="2" width="20" height="20" rx="6" fill="#f97316"/><path d="M7 16V8h2.5v5.5H16V16H7z" fill="#ffffff"/></svg>' }
       ];
 
       let scenes = [], idx = 0, time = 0, total = 80, playing = false, last = -1;
@@ -575,12 +580,24 @@
         return words.slice(0, Math.min(4, words.length)).join(' ');
       }
 
+      function detectCount(text) {
+        const t = text.toLowerCase();
+        if (/\b(tiga|3)\b/.test(t)) return '03';
+        if (/\b(dua|2)\b/.test(t)) return '02';
+        if (/\b(satu|1)\b/.test(t)) return '01';
+        if (/\b(empat|4)\b/.test(t)) return '04';
+        if (/\b(lima|5)\b/.test(t)) return '05';
+        return '';
+      }
+
       function detect(text, i, n) {
         const t = text.toLowerCase();
         const dyn = shortTitle(text, `Babak ${i + 1}`);
-        if (/bahaya|amaran|risiko|kemalangan|insiden|lori|jalan|kereta|motor|brek/.test(t)) return ['road', '🚨', dyn];
+        if (/bahaya|amaran|risiko|kemalangan|insiden|lori|hantar|order|grab|foodpanda|lalamove|parcel|jalan|kereta|motor|brek/.test(t)) return ['road', '🛵', dyn];
+        if (/\b(kat |di |intermark|klcc|lokasi|sampai|kedai|mall|masuk|bangunan|area)\b/.test(t)) return ['location', '📍', dyn];
+        if (detectCount(t)) return ['count', '🔢', dyn];
         if (/fokus|pandangan|kiri|kanan|radar|intelligent|otak|fikir|analisis/.test(t)) return ['radar', '👀', dyn];
-        if (/klik|tekan|ikuti|follow|like|beli|bantu|berhenti|pecat|daftar|pilih/.test(t)) return ['click', '👆', dyn];
+        if (/jom|gerak|klik|tekan|ikuti|follow|like|beli|bantu|berhenti|pecat|daftar|pilih/.test(t)) return ['click', '🚀', dyn];
         if (/3d|produk|objek|model|review/.test(t)) return ['three', '🧊', dyn];
         if (/tiktok|instagram|youtube|facebook|whatsapp|capcut|claude|chatgpt|gemini|platform/.test(t)) return ['social', '📱', dyn];
         if (i === 0 || /hai |salam|hello|selamat pagi|selamat siang/.test(t)) return ['intro', '👋', dyn];
@@ -599,18 +616,20 @@
             if (k < 0) return;
             const [s, e] = lines[k].split('-->');
             const cap = lines.slice(k + 1).join(' ').replace(/<[^>]*>/g, '').trim();
-            if (cap) out.push({ start: parseT(s), end: Math.max(parseT(s) + 1, parseT(e)), caption: cap });
+            if (cap) out.push({ start: parseT(s), end: Math.max(parseT(s) + 0.8, parseT(e)), caption: cap });
           });
         } else {
           let cur = 0;
+          // Supports: 00:00.00-00:01.60 — text  |  00:00 - 00:08 text  |  00:00:00,000 - 00:00:04,200 : text
+          const tsRe = /^(\d{1,2}:\d{2}(?::\d{2})?(?:[.,]\d{1,3})?)\s*[-–—]\s*(\d{1,2}:\d{2}(?::\d{2})?(?:[.,]\d{1,3})?)\s*(?:[—–\-:|]+\s*)?(.+)$/;
           text.split('\n').map(x => x.trim()).filter(Boolean).forEach(line => {
-            const m = line.match(/^(\d{1,2}:\d{2}(?::\d{2})?)\s*[-–]\s*(\d{1,2}:\d{2}(?::\d{2})?)\s+(.+)$/);
+            const m = line.match(tsRe);
             if (m) {
               const s = parseT(m[1]), e = parseT(m[2]);
-              out.push({ start: s, end: Math.max(s + 1, e), caption: m[3].trim() });
+              out.push({ start: s, end: Math.max(s + 0.8, e), caption: m[3].trim() });
               cur = Math.max(cur, e);
             } else {
-              const d = Math.max(3, Math.round(line.split(/\s+/).length / 2.2));
+              const d = Math.max(2.5, Math.round(line.split(/\s+/).length / 2.2));
               out.push({ start: cur, end: cur + d, caption: line });
               cur += d;
             }
@@ -731,6 +750,44 @@
                   </g>
                   <text x="140" y="106" text-anchor="middle" font-size="9" fill="#cbd5e1">${sub}</text>
                 </svg>
+              </div>
+            </div>`;
+        }
+
+        if (s.type === 'location') {
+          return `
+            <div class="w-full px-1 scene-enter">
+              <div class="cd flex items-center gap-3">
+                <div class="relative w-16 h-16 shrink-0 rounded-2xl grid place-items-center bg-orange-500/15 border border-orange-400/60 overflow-hidden cn">
+                  <div class="absolute inset-0 rounded-full border-2 border-orange-400/70 pulse"></div>
+                  <svg viewBox="0 0 36 36" class="w-10 h-10 bounce">
+                    <path d="M18 4 C11.4 4 6 9.3 6 15.8 C6 24.2 18 33 18 33 C18 33 30 24.2 30 15.8 C30 9.3 24.6 4 18 4 Z" fill="#f97316" stroke="#fed7aa" stroke-width="1.6"/>
+                    <circle cx="18" cy="15.5" r="4.8" fill="#0f172a"/>
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <span class="bd">LOKASI DIKESAN</span>
+                  <h2 class="ti text-base mt-1 truncate">${title}</h2>
+                  <p class="ti-sub truncate mt-0.5">${sub}</p>
+                </div>
+              </div>
+            </div>`;
+        }
+
+        if (s.type === 'count') {
+          const num = detectCount(s.caption) || '01';
+          return `
+            <div class="w-full px-1 scene-enter">
+              <div class="cd flex items-center gap-3">
+                <div class="relative w-16 h-16 shrink-0 rounded-2xl grid place-items-center bg-amber-500/15 border-2 border-amber-400 cn">
+                  <div class="absolute inset-0 rounded-2xl border border-amber-300/60 pulse"></div>
+                  <span class="text-2xl font-black text-amber-300 mono bounce">${num}</span>
+                </div>
+                <div class="min-w-0">
+                  <span class="bd">KIRAAN / ORDER</span>
+                  <h2 class="ti text-base mt-1 truncate">${title}</h2>
+                  <p class="ti-sub truncate mt-0.5">${sub}</p>
+                </div>
               </div>
             </div>`;
         }
