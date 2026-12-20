@@ -174,7 +174,60 @@ body.no-actor #stageWrap{height:auto;flex:1 1 auto}
 body.no-actor #actor,body.no-actor #guide{display:none!important}
 body.no-actor #confettiLayer{height:100%}
 body.no-actor #viewport .app-mock,body.no-actor #viewport .click-card,body.no-actor #viewport .card-anim,body.no-actor #viewport .card-tilt{transform:scale(1.06);transform-origin:center}
-#noActorBtn.active{border-color:var(--accent)!important;background:var(--soft)!important;color:#fff!important}
+#noActorBtn.active,#fsBtn.active,#fsBtnBar.active{border-color:var(--accent)!important;background:var(--soft)!important;color:#fff!important}
+/* Mod Paparan Skrin Penuh 9:16 (Berfungsi pada iPhone Safari, Android & Desktop) */
+#fsBackdrop,#fsBar,#fsExitTop{display:none}
+body.fs-stage{overflow:hidden!important}
+body.fs-stage #fsBackdrop{display:block;position:fixed;inset:0;z-index:9980;background:#020617}
+body.fs-stage #phone{
+  position:fixed!important;
+  inset:0!important;
+  z-index:9990!important;
+  margin:auto!important;
+  height:100vh!important;
+  height:100dvh!important;
+  width:auto!important;
+  max-width:100vw!important;
+  max-height:100dvh!important;
+  aspect-ratio:9/16!important;
+  border-radius:0!important;
+  border:none!important;
+  padding:max(12px,env(safe-area-inset-top,12px)) 14px max(74px,calc(env(safe-area-inset-bottom,12px) + 64px))!important;
+  box-shadow:0 0 60px rgba(0,0,0,.85)!important;
+}
+body.fs-stage #fsExitTop{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  position:fixed;
+  top:max(12px,env(safe-area-inset-top,12px));
+  right:max(12px,env(safe-area-inset-right,12px));
+  z-index:9999;
+  padding:7px 11px;
+  border-radius:999px;
+  border:1px solid rgba(148,163,184,.35);
+  background:rgba(2,6,23,.78);
+  color:#f8fafc;
+  font-size:11px;
+  font-weight:700;
+  backdrop-filter:blur(8px);
+}
+body.fs-stage #fsBar{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  position:fixed;
+  left:50%;
+  transform:translateX(-50%);
+  bottom:max(14px,env(safe-area-inset-bottom,14px));
+  z-index:9999;
+  padding:6px 8px;
+  border-radius:999px;
+  border:1px solid rgba(148,163,184,.28);
+  background:rgba(15,23,42,.86);
+  backdrop-filter:blur(10px);
+  box-shadow:0 10px 30px rgba(0,0,0,.55);
+}
 /* Teks Kinetik Bertenaga & 3D */
 .kin-stage{perspective:680px;transform-style:preserve-3d}
 .font-anton{font-family:'Anton','Inter',Impact,sans-serif;letter-spacing:.03em}
@@ -328,6 +381,7 @@ body.clean-paper #stageWrap{padding-left:18px}
       <button class="bg-btn px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-900" data-bg="stage-blue">Blue</button>
       <button id="videoBgBtn" class="bg-btn hidden px-2.5 py-1.5 rounded-lg border border-violet-400/50 bg-violet-600/25 text-violet-100 font-semibold" data-bg="stage-video">Video</button>
       <button id="noActorBtn" type="button" class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-900 font-semibold" aria-pressed="false"><span>Tanpa Aktor</span><span id="switchTrack" class="relative inline-flex items-center w-9 h-5 rounded-full bg-slate-700 border border-slate-600 p-0.5 transition-colors"><span id="switchThumb" class="block w-3.5 h-3.5 rounded-full bg-white shadow"></span></span></button>
+      <button id="fsBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-900 font-semibold" title="Paparan Skrin Penuh (Esc untuk keluar)" aria-pressed="false"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg><span>Skrin Penuh</span></button>
       <button id="installPwa" class="px-2.5 py-1.5 rounded-lg border border-emerald-400/50 bg-emerald-500/15 text-emerald-200 font-bold">Pasang App</button>
     </div>
   </header>
@@ -352,6 +406,7 @@ body.clean-paper #stageWrap{padding-left:18px}
           <button id="play" class="flex-1 rounded-xl text-slate-950 font-extrabold text-xs py-2" style="background:var(--accent)">▶ Mainkan</button>
           <button id="reset" class="rounded-xl bg-slate-800 px-3 text-xs">Ulang</button>
           <button id="replay" class="rounded-xl bg-slate-800 px-3 text-xs" style="color:var(--a2)">Efek</button>
+          <button id="fsBtnBar" type="button" class="rounded-xl bg-slate-800 border border-slate-700 px-2.5 text-xs inline-flex items-center justify-center" title="Paparan Skrin Penuh" aria-label="Paparan Skrin Penuh"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button>
         </div>
         <input id="scrub" type="range" min="0" max="40" value="0" step="0.1" aria-label="Garis masa" />
         <div class="flex justify-between text-[10px] mono text-slate-400"><span id="now">00:00</span><div class="inline-flex items-center gap-3 font-sans"><label class="inline-flex items-center gap-1.5 text-slate-300"><input id="showCaption" type="checkbox" checked /> Kapsyen</label><label class="inline-flex items-center gap-1.5 text-slate-300"><input id="noActor" type="checkbox" /> Tanpa Aktor</label></div><span id="durationLabel">00:00</span></div>
@@ -477,6 +532,14 @@ body.clean-paper #stageWrap{padding-left:18px}
   </div>
 </div>
 
+<div id="fsBackdrop" aria-hidden="true"></div>
+<button id="fsExitTop" type="button" aria-label="Keluar Skrin Penuh">✕ Keluar</button>
+<div id="fsBar" role="toolbar" aria-label="Kawalan skrin penuh">
+  <button id="fsPlay" type="button" class="px-3.5 py-1.5 rounded-full text-slate-950 font-extrabold text-[11px]" style="background:var(--accent)">▶ Mainkan</button>
+  <button id="fsReset" type="button" class="px-2.5 py-1.5 rounded-full bg-slate-800 text-slate-100 text-[11px] font-semibold">Ulang</button>
+  <button id="fsReplay" type="button" class="px-2.5 py-1.5 rounded-full bg-slate-800 text-[11px] font-semibold" style="color:var(--a2)">Efek</button>
+  <button id="fsExit" type="button" class="px-2.5 py-1.5 rounded-full bg-slate-800 border border-slate-600 text-slate-100 text-[11px] font-semibold">Keluar</button>
+</div>
 <script>
 (()=>{
 'use strict';
@@ -1614,6 +1677,31 @@ const setNoActor=on=>{
 };
 $('noActor').onchange=e=>setNoActor(e.target.checked);
 $('noActorBtn').onclick=()=>setNoActor(!document.body.classList.contains('no-actor'));
+const syncFsPlay=()=>{if($('fsPlay'))$('fsPlay').textContent=$('play').textContent};
+const setFullscreen=on=>{
+  document.body.classList.toggle('fs-stage',on);
+  ['fsBtn','fsBtnBar'].forEach(id=>{const el=$(id);if(el){el.classList.toggle('active',on);el.setAttribute('aria-pressed',String(on))}});
+  syncFsPlay();
+  try{
+    if(on && document.documentElement.requestFullscreen && !document.fullscreenElement){
+      document.documentElement.requestFullscreen().catch(()=>{});
+    }else if(!on && document.fullscreenElement && document.exitFullscreen){
+      document.exitFullscreen().catch(()=>{});
+    }
+  }catch(_){}
+};
+const toggleFullscreen=()=>setFullscreen(!document.body.classList.contains('fs-stage'));
+$('fsBtn').onclick=toggleFullscreen;
+$('fsBtnBar').onclick=toggleFullscreen;
+$('fsExit').onclick=()=>setFullscreen(false);
+$('fsExitTop').onclick=()=>setFullscreen(false);
+$('fsBackdrop').onclick=()=>setFullscreen(false);
+$('fsPlay').onclick=()=>{$('play').click();setTimeout(syncFsPlay,0)};
+$('fsReset').onclick=()=>{$('reset').click();setTimeout(syncFsPlay,0)};
+$('fsReplay').onclick=()=>$('replay').click();
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('fs-stage'))setFullscreen(false)});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('fs-stage'))syncFsPlay()});
+const _playObs=new MutationObserver(syncFsPlay);_playObs.observe($('play'),{childList:true,characterData:true,subtree:true});
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');['textTab','videoTab'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.tab))});
 document.querySelectorAll('.bg-btn').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.bg-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');
@@ -2016,5 +2104,6 @@ $('installPwa').onclick=async()=>{
 $('transcript').value=PRESETS.tips;load(PRESETS.tips);requestAnimationFrame(loop);
 })();
 </script>
+
 </body>
 </html>
