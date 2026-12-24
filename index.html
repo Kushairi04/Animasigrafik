@@ -24,6 +24,11 @@ body{margin:0;font-family:Inter,system-ui,sans-serif;color:#e2e8f0;min-height:10
 .stage-dark{background:radial-gradient(ellipse at 50% 20%,rgba(51,65,85,.55),#060913 78%)}
 .stage-checker{background:#0f172a linear-gradient(45deg,#1e293b 25%,transparent 25%,transparent 75%,#1e293b 75%) 0 0/20px 20px,linear-gradient(45deg,#1e293b 25%,transparent 25%,transparent 75%,#1e293b 75%) 10px 10px/20px 20px}
 .stage-green{background:#00ff00!important}.stage-blue{background:#0000ff!important}
+body.hf-render-mode{margin:0!important;padding:0!important;width:1080px!important;height:1920px!important;overflow:hidden!important;background:#000!important}
+body.hf-render-mode.hf-green{background:#00ff00!important}
+body.hf-render-mode.hf-blue{background:#0000ff!important}
+body.hf-render-mode #hfHideRoot,body.hf-render-mode header,body.hf-render-mode main,body.hf-render-mode #chromaHint,body.hf-render-mode .panel,body.hf-render-mode #fsBackdrop,body.hf-render-mode #fsExitTop,body.hf-render-mode #fsControls{display:none!important}
+body.hf-render-mode #phone{position:fixed!important;top:0!important;left:0!important;width:360px!important;height:640px!important;max-width:none!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform:scale(3)!important;transform-origin:top left!important;z-index:99999!important}
 body.is-recording #fsControls,body.is-recording #fsExitTop{opacity:0!important;pointer-events:none!important}
 body.is-recording #fsBackdrop{background:#000!important}
 #recMp4Btn.recording{background:#dc2626!important;border-color:#f87171!important;color:#fff!important;animation:recPulse 1.1s ease-in-out infinite}
@@ -64,11 +69,51 @@ body.is-recording #fsBackdrop{background:#000!important}
 #phone.chroma-mode .tr-blur{animation:none!important;filter:none!important}
 #phone.chroma-mode .kin-neon,#phone.chroma-mode .kin-rom{filter:none!important;animation:none!important}
 #phone.chroma-mode [style*="backdrop-filter"]{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#0f172a!important;border:2px solid #e2e8f0!important}
-#phone.chroma-mode [style*="radial-gradient"]{background:#0b1224!important;border:2px solid var(--accent)!important}
+#phone.chroma-mode [style*="radial-gradient"]:not(.portal-ring){background:#0b1224!important;border:2px solid var(--accent)!important}
 /* Protect Viral 20 & Clean Paper themes on chroma key */
 body.viral20 #phone.chroma-mode #pill{background:#0b1224!important;border:2px solid var(--accent)!important;box-shadow:none!important}
 body.viral20 #phone.chroma-mode #captionBox{background:#ffffff!important;border:2px solid #0f172a!important;box-shadow:none!important}
 body.viral20 #phone.chroma-mode #w{background:transparent!important;border:0!important;padding:0!important;color:#0f172a!important}
+body.viral20 #phone.chroma-mode #v20Header>div{background:#ffffff!important;color:#0f172a!important;border:2px solid #f97316!important;box-shadow:none!important}
+body.viral20 #phone.chroma-mode #segRail .seg{background:#0f172a!important;border:1px solid #334155!important}
+body.viral20 #phone.chroma-mode #segRail .seg>i{background:#f97316!important}
+body.viral20 #phone.chroma-mode .portal-ring{border-radius:999px!important;background:#0b1224!important;border:4px solid var(--accent)!important;box-shadow:none!important}
+body.viral20 #phone.chroma-mode .softbox{background:#fbbf24!important;border:2px solid #78350f!important;box-shadow:none!important}
+body.viral20 #phone.chroma-mode .glass-sheen{display:none!important}
+body.viral20 #phone.chroma-mode .v20-card,
+#phone.chroma-mode .v20-card{background:#0b1224!important;border:2px solid #94a3b8!important;box-shadow:none!important}
+/* ===== FREE SPACE 20 EFEK VIRAL (tiada frame kotak luar pada Green/Blue Screen) ===== */
+#phone.chroma-mode #viewport > div.enter,
+#phone.chroma-mode #viewport > .enter.rounded-2xl,
+#phone.chroma-mode #viewport > .enter.w-full.h-full,
+body.viral20 #phone.chroma-mode #viewport > div.enter,
+body.viral20 #phone.chroma-mode #viewport > .enter.rounded-2xl,
+body.viral20 #phone.chroma-mode #viewport > div > div.enter.rounded-2xl{
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+}
+/* Kekalkan ketajaman hanya pada elemen grafik/kad dalaman */
+#phone.chroma-mode #viewport > .enter > div.rounded-2xl:not(.v20-card):not(.click-card):not(.card-anim):not(.cp-card):not(.app-mock),
+#phone.chroma-mode #viewport > .enter > div[class*="bg-slate-950/"]:not(.v20-card):not(.click-card):not(.card-anim){
+  box-shadow:none!important;
+}
+body.viral20 #phone.chroma-mode .v20-card{
+  background:#0b1224!important;
+  border:2px solid var(--accent)!important;
+  border-radius:14px!important;
+  box-shadow:none!important;
+}
+/* Pastikan garisan & lencana berita/skor/graf terapung kemas tanpa kotak luar */
+#phone.chroma-mode #viewport .enter.rounded-2xl > span,
+#phone.chroma-mode #viewport .enter.rounded-2xl > div.relative{
+  opacity:1!important;
+}
+/* Skala lebih padat untuk 20 Efek Viral supaya 100% muat dalam had 33% */
+body.viral20 #stageWrap #viewport>*:not(.sticker){transform:scale(calc(var(--ovscale) * 0.96))}
 body.clean-paper #phone.chroma-mode .cp-card{background:#ffffff!important;border:2px solid #0f172a!important;color:#0f172a!important}
 body.clean-paper #phone.chroma-mode #w{background:#ffffff!important;color:#0f172a!important;border:2px solid #0f172a!important}
 /* Protect green UI elements from disappearing on Green Screen (#00ff00) */
@@ -76,10 +121,74 @@ body.clean-paper #phone.chroma-mode #w{background:#ffffff!important;color:#0f172
 #phone.stage-green [stroke="#34d399"],#phone.stage-green [stroke="#10b981"],#phone.stage-green [stroke="#22c55e"]{stroke:#38bdf8!important}
 #phone.stage-green [fill="#34d399"],#phone.stage-green [fill="#10b981"],#phone.stage-green [fill="#22c55e"]{fill:#0284c7!important}
 #phone.stage-green [style*="#34d399"],#phone.stage-green [style*="#10b981"]{border-color:#38bdf8!important;color:#e0f2fe!important}
+#phone.stage-green [style*="background:#10b981"],#phone.stage-green [style*="background: #10b981"],
+#phone.stage-green [style*="background:#34d399"],#phone.stage-green [style*="background: #34d399"],
+#phone.stage-green [style*="background:#22c55e"],#phone.stage-green [style*="background: #22c55e"]{
+  background:#0284c7!important;color:#ffffff!important;border-color:#38bdf8!important;
+}
+#phone.stage-green [style*="background:#10b981"] svg,#phone.stage-green [style*="background:#34d399"] svg,
+#phone.stage-green [style*="background:#22c55e"] svg,#phone.stage-green .ck-badge svg{
+  stroke:#ffffff!important;color:#ffffff!important;
+}
+#phone.stage-green .ck-badge{background:#0b2239!important;border-color:#38bdf8!important;color:#e0f2fe!important}
+/* Elak lencana nasihat & checkmarks jadi hijau pada Green Screen */
+#phone.stage-green [style*="background:rgba(16,185,129"]{background:#0b2239!important;border-color:#38bdf8!important}
+#phone.stage-green [style*="color:#6ee7b7"]{color:#bae6fd!important}
+/* Perlindungan menyeluruh untuk SEMUA babak (Green Screen) */
+#phone.stage-green [class*="bg-[#00e640]"],#phone.stage-green [class*="bg-teal-"]{background-color:#0b2239!important;border-color:#38bdf8!important;color:#e0f2fe!important}
+#phone.stage-green [class*="border-emerald-"],#phone.stage-green [class*="border-green-"]{border-color:#38bdf8!important}
+#phone.stage-green [class*="text-emerald-"],#phone.stage-green [class*="text-green-"]{color:#bae6fd!important}
+#phone.stage-green [fill="rgba(16,185,129,.16)"],#phone.stage-green [fill="rgba(52,211,153,.18)"]{fill:#0b2239!important}
+#phone.stage-green .dot-ok{background:#0284c7!important}
+/* Perlindungan menyeluruh untuk SEMUA babak (Blue Screen) */
+#phone.stage-blue [class*="border-blue-"],#phone.stage-blue [class*="border-indigo-"],#phone.stage-blue [class*="border-sky-"]{border-color:#fbbf24!important}
+#phone.stage-blue [class*="text-blue-"],#phone.stage-blue [class*="text-indigo-"]{color:#fde68a!important}
+#phone.stage-blue [style*="background:#2563eb"],#phone.stage-blue [style*="background: #2563eb"],
+#phone.stage-blue [style*="background:#3b82f6"],#phone.stage-blue [style*="background: #3b82f6"]{background:#d97706!important;color:#ffffff!important;border-color:#fbbf24!important}
+#phone.stage-blue [style*="color:#2563eb"],#phone.stage-blue [style*="color: #2563eb"],
+#phone.stage-blue [style*="color:#3b82f6"],#phone.stage-blue [style*="color: #3b82f6"]{color:#fbbf24!important}
+/* Pastikan semua babak terapung bersih dengan latar kad legap padu & tiada shadow bocor */
+#phone.chroma-mode .click-card,#phone.chroma-mode .card-anim,#phone.chroma-mode .sticky-paper,#phone.chroma-mode .app-mock{opacity:1!important;box-shadow:none!important}
+#phone.chroma-mode #stageWrap,#phone.chroma-mode #stageWrap #viewport{overflow:visible!important}
+
 /* Protect blue UI elements from disappearing on Blue Screen (#0000ff) */
 #phone.stage-blue [class*="bg-blue-"],#phone.stage-blue [class*="bg-indigo-"]{background-color:#1e293b!important;border-color:#fbbf24!important;color:#fef3c7!important}
 #phone.stage-blue [stroke="#2563eb"],#phone.stage-blue [stroke="#3b82f6"]{stroke:#fbbf24!important}
 #phone.stage-blue [fill="#2563eb"],#phone.stage-blue [fill="#3b82f6"]{fill:#f59e0b!important}
+/* ===== ANTI-EROSION CHROMA SHIELD (halang imej/ikon/SVG terhakis) ===== */
+/* Free space: TIADA frame luar pada #viewport — setiap animasi terapung bebas atas chroma key */
+#phone.chroma-mode #viewport{
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  padding:0!important;
+  overflow:visible!important;
+}
+body.clean-paper #phone.chroma-mode #viewport{
+  background:transparent!important;
+  border:0!important;
+}
+/* Pelindung lencana legap untuk semua ikon jenama/sticker supaya logo hijau/biru tidak terhakis */
+#phone.chroma-mode .sticker .ipop{
+  background:#0b1224!important;
+  border:2px solid #f8fafc!important;
+  border-radius:12px!important;
+  padding:4px!important;
+  box-shadow:none!important;
+}
+#phone.chroma-mode img,#phone.chroma-mode svg,#phone.chroma-mode .appico{
+  opacity:1!important;
+  filter:none!important;
+  shape-rendering:geometricPrecision!important;
+}
+/* Elak warna hijau/biru hampir sama dengan key background menghakis garisan SVG luar */
+#phone.stage-green svg [stroke="#4ade80"],#phone.stage-green svg [stroke="#16a34a"],#phone.stage-green svg [stroke="#15803d"],#phone.stage-green svg [stroke="#00ff00"]{stroke:#38bdf8!important}
+#phone.stage-green svg [fill="#4ade80"],#phone.stage-green svg [fill="#16a34a"],#phone.stage-green svg [fill="#15803d"],#phone.stage-green svg [fill="#00ff00"]{fill:#0284c7!important}
+#phone.stage-blue svg [stroke="#1d4ed8"],#phone.stage-blue svg [stroke="#60a5fa"],#phone.stage-blue svg [stroke="#0ea5e9"],#phone.stage-blue svg [stroke="#0000ff"]{stroke:#fbbf24!important}
+#phone.stage-blue svg [fill="#1d4ed8"],#phone.stage-blue svg [fill="#60a5fa"],#phone.stage-blue svg [fill="#0ea5e9"],#phone.stage-blue svg [fill="#0000ff"]{fill:#f59e0b!important}
+/* Pasti tiada tepi lutsinar pada border kad/kapsul dalam mod chroma */
+#phone.chroma-mode [class*="border-slate-"],#phone.chroma-mode [class*="border-white/"]{border-color:#94a3b8!important}
+#phone.chroma-mode #pill,#phone.chroma-mode .chip,#phone.chroma-mode .bp,#phone.chroma-mode #w{opacity:1!important}
 #phone.chroma-mode #hud,#phone.chroma-mode #guide,#phone.chroma-mode #actor,#phone.chroma-mode #vRail{opacity:0!important;pointer-events:none!important}
 
 button{cursor:pointer}
@@ -142,7 +251,7 @@ input[type=range]{accent-color:var(--accent);width:100%}
 @keyframes ifl{50%{transform:translateY(-6px) rotate(3deg)}}.ifl{animation:ifl 2.6s ease-in-out infinite}
 .ipop,.ifl{transform-box:fill-box;transform-origin:center}
 @keyframes dash{to{stroke-dashoffset:-18}}.dash{animation:dash .8s linear infinite}
-.sticker{position:absolute;right:2px;top:2px;display:flex;flex-direction:column;gap:6px;pointer-events:none;z-index:5}
+.sticker{position:absolute!important;right:4px!important;top:4px!important;width:auto!important;height:auto!important;display:flex!important;flex-direction:column!important;gap:4px!important;pointer-events:none!important;z-index:25!important;transform:scale(.82)!important;transform-origin:top right!important}
 /* Corak kad & animasi klik bersepadu (2.6s satu pusingan) */
 .click-card{position:relative;border-radius:16px;overflow:hidden;border:1.5px solid rgba(148,163,184,.35);
   background:radial-gradient(rgba(255,255,255,.085) 1px,transparent 1px) 0 0/12px 12px,
@@ -227,11 +336,73 @@ input[type=range]{accent-color:var(--accent);width:100%}
 @keyframes progRun{0%{width:18%}60%,85%{width:82%}100%{width:18%}}
 .prog-run{animation:progRun 3.4s ease-in-out infinite}
 .dico{display:inline-block;vertical-align:middle;flex-shrink:0}
-#stageWrap{height:41.5%;transition:height .25s ease}
-body.no-actor #stageWrap{height:auto;flex:1 1 auto}
+:root{--ovh:33%;--ovscale:0.88}
+#stageWrap{gap:2px;overflow:visible}
+#stageWrap #viewport{display:flex;align-items:center;justify-content:center;overflow:visible}
+#stageWrap #viewport>*:not(.sticker){width:100%;height:100%;display:flex;align-items:center;justify-content:center;transform:scale(var(--ovscale));transform-origin:center center;transition:transform .25s ease}
+
+#stageWrap #v20Header{margin-bottom:2px}
+#stageWrap #hud{margin-bottom:2px}
+#stageWrap #brands .bp{font-size:8px;padding:1px 6px}
+#stageWrap{height:var(--ovh);transition:height .25s ease}
+#guide{top:var(--ovh)!important;transition:top .25s ease}
+#confettiLayer{height:var(--ovh)!important;transition:height .25s ease}
+.ov-btn.active{border-color:var(--accent)!important;background:var(--soft)!important;color:#fff!important}
+/* ===== MOD TANPA AKTOR (skrin penuh 9:16 kemas & seimbang) ===== */
+body.no-actor #stageWrap{
+  height:auto!important;
+  flex:1 1 auto!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  padding:4px 2px 6px!important;
+  gap:6px!important;
+}
+body.no-actor #stageWrap #viewport{
+  flex:1 1 auto!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:visible!important;
+  padding:4px 0!important;
+}
+body.no-actor #stageWrap #viewport>*:not(.sticker),
+body.no-actor.viral20 #stageWrap #viewport>*:not(.sticker),
+body.no-actor.clean-paper #stageWrap #viewport>*:not(.sticker){
+  width:100%!important;
+  height:auto!important;
+  min-height:220px!important;
+  max-height:100%!important;
+  transform:scale(1)!important;
+  transform-origin:center center!important;
+}
 body.no-actor #actor,body.no-actor #guide{display:none!important}
-body.no-actor #confettiLayer{height:100%}
-body.no-actor #viewport .app-mock,body.no-actor #viewport .click-card,body.no-actor #viewport .card-anim,body.no-actor #viewport .card-tilt{transform:scale(1.06);transform-origin:center}
+body.no-actor #confettiLayer{height:100%!important}
+/* Besarkan elemen utama sedikit secara seimbang tanpa double-scale / overflow */
+body.no-actor #viewport .click-card,
+body.no-actor #viewport .card-anim,
+body.no-actor #viewport .card-tilt,
+body.no-actor #viewport .app-mock,
+body.no-actor #viewport .v20-card,
+body.no-actor #viewport .sticky-paper{
+  width:100%!important;
+  max-width:304px!important;
+  transform:none!important;
+}
+body.no-actor #viewport .portal-ring{width:116px!important;height:116px!important}
+body.no-actor #viewport .phone-3d{width:128px!important;height:178px!important}
+body.no-actor #viewport svg[viewBox="0 0 300 180"]{width:100%!important;height:auto!important;max-height:260px!important}
+body.no-actor #viewport svg[viewBox="0 0 300 94"]{height:112px!important}
+body.no-actor #brands{padding-top:6px!important;min-height:26px!important}
+/* Kekalkan free space dalam mod chroma key walaupun Tanpa Aktor aktif */
+body.no-actor #phone.chroma-mode #viewport>div.enter,
+body.no-actor.viral20 #phone.chroma-mode #viewport>div.enter{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+}
+body.no-actor .ov-btn{opacity:.45;pointer-events:none}
 #noActorBtn.active,#fsBtn.active,#fsBtnBar.active{border-color:var(--accent)!important;background:var(--soft)!important;color:#fff!important}
 /* Agent AI 3D (Sapaan) */
 @keyframes aiFloat{0%,100%{transform:translateY(0) rotateY(-8deg)}50%{transform:translateY(-6px) rotateY(8deg)}}
@@ -249,9 +420,9 @@ body.no-actor #viewport .app-mock,body.no-actor #viewport .click-card,body.no-ac
 /* Tema 20 Efek Studio (Sama seperti video contoh) */
 body.viral20{--accent:#f97316;--soft:rgba(249,115,22,.18);--glow:rgba(249,115,22,.45);--a2:#fdba74}
 #v20Header,#segRail{display:none}
-body.viral20 #v20Header{display:flex;align-items:center;justify-content:center;margin-bottom:5px}
-body.viral20 #segRail{display:flex;gap:3px;width:100%;margin-bottom:6px;padding:0 2px}
-#segRail .seg{flex:1;height:3px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}
+body.viral20 #v20Header{display:flex;align-items:center;justify-content:center;margin-bottom:2px}
+body.viral20 #segRail{display:flex;gap:3px;width:100%;margin-bottom:3px;padding:0 2px}
+#segRail .seg{flex:1;height:3px;border-radius:99px;background:#334155;overflow:hidden}
 #segRail .seg > i{display:block;height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#f97316,#fbbf24);transition:width .18s linear}
 #segRail .seg.done > i{width:100%}
 body.viral20 #pill{background:#ffffff;border-color:#fed7aa;color:#0f172a;font-weight:900;box-shadow:0 6px 18px rgba(0,0,0,.35)}
@@ -488,21 +659,179 @@ body.clean-paper #stageWrap{padding-left:18px}
 .meter-fill{animation:meterGrow 1.4s cubic-bezier(.22,1,.36,1) both}
 @keyframes cdNum{0%{opacity:0;transform:scale(1.7)}8%{opacity:1;transform:scale(1)}30%{opacity:1;transform:scale(.96)}34%,100%{opacity:0;transform:scale(.6)}}
 .cd-num{transform-box:fill-box;transform-origin:center;opacity:0;animation:cdNum 3s ease-out infinite}
+
+/* ===== 12 ILUSTRASI OBJEK 3D REALISTIK (chroma-safe, bebas emoji) ===== */
+.r3d-stage{width:100%;height:100%;display:flex;align-items:center;justify-content:center;perspective:880px;overflow:visible}
+.r3d-stage svg{max-width:100%;max-height:100%;shape-rendering:geometricPrecision;overflow:visible}
+@keyframes r3dFloatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes r3dFloatX{0%,15%{transform:translateX(0)}50%,65%{transform:translateX(84px)}100%{transform:translateX(0)}}
+@keyframes r3dGentle{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-4px) rotate(-1.2deg)}}
+@keyframes r3dTilt{0%,100%{transform:rotateY(-16deg) rotateX(6deg)}50%{transform:rotateY(16deg) rotateX(-3deg)}}
+@keyframes r3dSpinY{0%{transform:rotateY(0deg)}100%{transform:rotateY(360deg)}}
+@keyframes r3dFlap{0%,18%{transform:rotateX(0deg)}48%,82%{transform:rotateX(-34deg)}100%{transform:rotateX(0deg)}}
+@keyframes r3dDoc{0%,20%{transform:translateY(14px)}50%,80%{transform:translateY(-18px)}100%{transform:translateY(14px)}}
+@keyframes r3dBar{0%,15%{transform:scaleY(.35)}55%,100%{transform:scaleY(1)}}
+@keyframes r3dBld{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes r3dBtn{0%,58%,100%{transform:translateY(0)}70%,84%{transform:translateY(7px)}}
+@keyframes r3dLed{0%,62%{fill:#ef4444}63%,90%{fill:#38bdf8}91%,100%{fill:#ef4444}}
+@keyframes r3dPin{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+@keyframes r3dOpt1{0%,30%{fill:#1d4ed8;stroke:#93c5fd}34%,100%{fill:#1e293b;stroke:#475569}}
+@keyframes r3dOpt2{0%,33%{fill:#1e293b;stroke:#475569}34%,63%{fill:#ea580c;stroke:#fdba74}67%,100%{fill:#1e293b;stroke:#475569}}
+@keyframes r3dOpt3{0%,66%{fill:#1e293b;stroke:#475569}67%,96%{fill:#6d28d9;stroke:#c4b5fd}100%{fill:#1e293b;stroke:#475569}}
+@keyframes r3dCube{0%{transform:rotateX(-16deg) rotateY(0deg)}100%{transform:rotateX(-16deg) rotateY(360deg)}}
+@keyframes r3dTopSep{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes r3dMidSep{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.r3d-float{animation:r3dFloatY 3s ease-in-out infinite}
+.r3d-gentle{animation:r3dGentle 3.4s ease-in-out infinite}
+.r3d-tilt{transform-style:preserve-3d;animation:r3dTilt 4.2s ease-in-out infinite}
+.r3d-pin{animation:r3dPin 1.9s ease-in-out infinite}
+.r3d-btn{animation:r3dBtn 2s ease-in-out infinite}
+.r3d-led{animation:r3dLed 2s steps(1) infinite}
+.r3d-bar{transform-origin:center 150px;animation:r3dBar 2.4s cubic-bezier(.22,1,.36,1) infinite alternate}
+.r3d-bld{animation:r3dBld 3.2s ease-in-out infinite}
+.r3d-cube{width:92px;height:92px;position:relative;transform-style:preserve-3d;animation:r3dCube 7s linear infinite}
+.r3d-cf{position:absolute;inset:0;border-radius:14px;border:3px solid #f8fafc;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;font-weight:900;font-size:13px;color:#fff;letter-spacing:.05em}
+.r3d-cf1{background:linear-gradient(145deg,#fb923c,#c2410c);transform:translateZ(46px)}
+.r3d-cf2{background:linear-gradient(145deg,#38bdf8,#0369a1);transform:rotateY(90deg) translateZ(46px)}
+.r3d-cf3{background:linear-gradient(145deg,#a78bfa,#5b21b6);transform:rotateY(180deg) translateZ(46px)}
+.r3d-cf4{background:linear-gradient(145deg,#fb7185,#be123c);transform:rotateY(-90deg) translateZ(46px)}
+.r3d-cf5{background:linear-gradient(145deg,#334155,#0f172a);transform:rotateX(90deg) translateZ(46px)}
+.r3d-cf6{background:linear-gradient(145deg,#334155,#0f172a);transform:rotateX(-90deg) translateZ(46px)}
+.r3d-coin{width:110px;height:110px;position:relative;transform-style:preserve-3d;animation:r3dSpinY 3.6s linear infinite}
+.r3d-cs{position:absolute;inset:0;border-radius:999px;backface-visibility:hidden;display:flex;align-items:center;justify-content:center}
+.r3d-cb{transform:rotateY(180deg)}
+/* Free space: pastikan 12 objek 3D kekal tanpa bingkai luar dalam mod chroma key */
+#phone.chroma-mode .r3d-stage{background:transparent!important;border:0!important;box-shadow:none!important}
+
+/* ===== 16 TEKS KINETIK 3D REALISTIK (material logam/titanium/kaca, kalibrasi transkrip, chroma-safe) ===== */
+.kt3-stage{width:100%;height:100%;display:flex;align-items:center;justify-content:center;perspective:900px;overflow:visible;padding:6px 10px;--dur:2.6s}
+.kt3-stage *{box-sizing:border-box}
+#phone.chroma-mode .kt3-stage{background:transparent!important;border:0!important;box-shadow:none!important}
+
+/* 1. Brushed Champagne Gold Extrude (Logam Emas Berus) */
+.kt3-ext{font-family:Anton,Impact,system-ui,sans-serif;font-size:clamp(30px,9.6vw,44px);font-weight:900;letter-spacing:.02em;line-height:1;text-align:center;color:#f4e3bc;-webkit-text-stroke:1.4px #2a2010;text-shadow:1px 1px 0 #c9a252,2px 2px 0 #a78137,3px 3px 0 #8a6829,4px 4px 0 #6e521e,5px 5px 0 #533d15,6px 6px 0 #36260b,8px 9px 0 #0b0f16;animation:kt3Ext var(--dur) cubic-bezier(.22,1.2,.36,1) both}
+.kt3-ext-sub{display:block;font-family:Inter,system-ui,sans-serif;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#e5e7eb;background:linear-gradient(180deg,#262d38 0%,#12161d 100%);border:1.5px solid #9ca3af;border-radius:4px;padding:3px 11px;margin:8px auto 0;width:max-content;max-width:92%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-text-stroke:0;text-shadow:none;box-shadow:0 3px 0 #05070b,inset 0 1px 0 #4b5563}
+@keyframes kt3Ext{0%{transform:scale(.68) rotateX(22deg) rotate(-6deg) translateY(16px);opacity:0}20%,88%{transform:scale(1) rotateX(6deg) rotate(-2deg) translateY(0);opacity:1}100%{transform:scale(.98) rotateX(5deg) rotate(-2.5deg) translateY(1px);opacity:1}}
+
+/* 2. Machined Titanium Flip Stack (Papan Split-Flap Lapangan Terbang) */
+.kt3-flip-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;transform-style:preserve-3d;max-width:96%}
+.kt3-flip{position:relative;font-size:clamp(18px,5.5vw,24px);font-weight:800;letter-spacing:.08em;padding:7px 18px;border-radius:6px;border:1.5px solid #64748b;color:#f1f5f9;text-transform:uppercase;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;transform-origin:center bottom;backface-visibility:hidden;box-shadow:0 5px 0 #0a0d12,0 6px 0 #334155,inset 0 1px 0 #94a3b8}
+.kt3-flip::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;background:#090c10;pointer-events:none}
+.kt3-flip.f1{background:linear-gradient(180deg,#2c3440 0%,#1a2029 49%,#141920 51%,#0f1318 100%);animation:kt3Flip var(--dur) cubic-bezier(.22,1,.36,1) both}
+.kt3-flip.f2{background:linear-gradient(180deg,#3b4250 0%,#222732 49%,#1b2029 51%,#12161d 100%);color:#f3d289;border-color:#9e8249;animation:kt3Flip var(--dur) cubic-bezier(.22,1,.36,1) .18s both}
+@keyframes kt3Flip{0%{transform:rotateX(-92deg);opacity:0}22%,92%{transform:rotateX(0deg);opacity:1}100%{transform:rotateX(-4deg);opacity:1}}
+
+/* 3. Brushed Steel Isometric Ribbon (Plat Keluli Berus) */
+.kt3-rib{position:relative;transform:rotateX(16deg) rotateY(-12deg) rotateZ(-3deg);background:linear-gradient(135deg,#e2e8f0 0%,#94a3b8 28%,#cbd5e1 48%,#64748b 78%,#475569 100%);border:2px solid #f8fafc;padding:10px 22px;border-radius:6px;color:#0f172a;font-size:clamp(17px,5vw,22px);font-weight:900;letter-spacing:.08em;text-align:center;max-width:94%;box-shadow:0 7px 0 #334155,0 10px 0 #0b0f17,inset 0 2px 0 #ffffff}
+.kt3-rib::after{content:"";position:absolute;left:10px;right:10px;top:3px;height:2px;border-radius:99px;background:#ffffff;opacity:.85}
+@keyframes kt3Rib{0%{transform:rotateX(24deg) rotateY(-24deg) rotateZ(-6deg) scale(.88);opacity:0}24%,75%{transform:rotateX(14deg) rotateY(-10deg) rotateZ(-3deg) scale(1);opacity:1}100%{transform:rotateX(12deg) rotateY(8deg) rotateZ(-2deg) scale(1);opacity:1}}
+
+/* 4. Architectural Chrome Split-Depth (Teks Krom + Garis Blueprint) */
+.kt3-split{position:relative;font-family:Anton,Impact,system-ui,sans-serif;font-size:clamp(30px,9.6vw,42px);font-weight:900;letter-spacing:.05em;color:#e2e8f0;transform-style:preserve-3d;text-transform:uppercase;text-align:center;max-width:95%}
+.kt3-split span{display:block;position:relative;z-index:2;-webkit-text-stroke:1.2px #0f172a;text-shadow:0 2px 0 #64748b,0 4px 0 #1e293b;animation:kt3SpF var(--dur) ease-in-out both}
+.kt3-split::before,.kt3-split::after{content:attr(data-t);position:absolute;inset:0;color:transparent;-webkit-text-stroke:1.6px #cbd5e1;z-index:1;white-space:nowrap}
+.kt3-split::after{-webkit-text-stroke:1.6px #475569;animation:kt3Sp2 var(--dur) ease-in-out both}
+.kt3-split::before{animation:kt3Sp1 var(--dur) ease-in-out both}
+@keyframes kt3SpF{0%{transform:translateZ(0) scale(.9)}30%,100%{transform:translateZ(20px) scale(1)}}
+@keyframes kt3Sp1{0%{transform:translate(0,0)}50%,100%{transform:translate(-6px,-6px)}}
+@keyframes kt3Sp2{0%{transform:translate(0,0)}50%,100%{transform:translate(6px,6px)}}
+
+/* 5. Brushed Aluminum Cylinder Drum (Silinder Mekanikal) */
+.kt3-cyl{position:relative;width:228px;height:56px;transform-style:preserve-3d;animation:kt3Cyl var(--dur) cubic-bezier(.3,1.1,.4,1) both}
+.kt3-cyl-f{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;letter-spacing:.09em;border-radius:6px;border:1.8px solid #94a3b8;backface-visibility:hidden;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 12px;text-transform:uppercase;box-shadow:inset 0 2px 0 rgba(255,255,255,.32),inset 0 -3px 0 rgba(5,8,13,.65)}
+.kt3-c1{background:linear-gradient(180deg,#475569 0%,#1e293b 50%,#0f172a 100%);color:#f8fafc;transform:rotateX(0deg) translateZ(28px)}
+.kt3-c2{background:linear-gradient(180deg,#e2e8f0 0%,#94a3b8 55%,#64748b 100%);color:#0f172a;border-color:#f8fafc;transform:rotateX(90deg) translateZ(28px)}
+.kt3-c3{background:linear-gradient(180deg,#2c3440 0%,#171c24 55%,#0b0e13 100%);color:#f3d289;border-color:#b38f47;transform:rotateX(180deg) translateZ(28px)}
+.kt3-c4{background:linear-gradient(180deg,#f8fafc 0%,#cbd5e1 60%,#94a3b8 100%);color:#0f172a;border-color:#ffffff;transform:rotateX(270deg) translateZ(28px)}
+@keyframes kt3Cyl{0%,18%{transform:rotateX(0deg)}25%,44%{transform:rotateX(-90deg)}50%,70%{transform:rotateX(-180deg)}76%,100%{transform:rotateX(-270deg)}}
+
+/* 6. Hanging Brass & Obsidian Plaque (Papan Tembaga & Obsidian) */
+.kt3-sw-box{transform-origin:top center;animation:kt3Sw var(--dur) ease-in-out both;max-width:94%}
+.kt3-sw-rods{display:flex;justify-content:space-between;width:72%;margin:0 auto}
+.kt3-sw-rods i{width:4px;height:18px;border-radius:1px;background:linear-gradient(90deg,#64748b,#f8fafc,#334155);border:1px solid #0b0f17;display:block}
+.kt3-sw{background:linear-gradient(180deg,#262c35 0%,#11151b 100%);border:2.2px solid #c9a252;border-radius:6px;padding:10px 22px;color:#f3e0b5;font-size:clamp(17px,5.2vw,22px);font-weight:800;letter-spacing:.09em;text-align:center;box-shadow:0 7px 0 #5b4318,0 10px 0 #090c10,inset 0 1px 0 #64748b;text-transform:uppercase}
+@keyframes kt3Sw{0%{transform:rotateX(-35deg) rotateZ(-9deg)}28%{transform:rotateX(14deg) rotateZ(7deg)}55%{transform:rotateX(-8deg) rotateZ(-4deg)}80%{transform:rotateX(5deg) rotateZ(2deg)}100%{transform:rotateX(0deg) rotateZ(0deg)}}
+
+/* 7. Cast Iron & Crimson Seal Stamp (Cop Besi & Meterai) */
+.kt3-slam{font-family:Anton,Impact,system-ui,sans-serif;font-size:clamp(26px,8vw,38px);font-weight:900;letter-spacing:.06em;color:#f8fafc;background:linear-gradient(180deg,#b91c1c 0%,#7f1d1d 52%,#450a0a 100%);border:2.5px solid #cbd5e1;padding:8px 22px;border-radius:6px;box-shadow:5px 6px 0 #090c10,inset 0 2px 0 #ef4444,inset 0 -2px 0 #450a0a;text-transform:uppercase;text-align:center;max-width:94%;animation:kt3Slam var(--dur) cubic-bezier(.22,1.4,.36,1) both}
+@keyframes kt3Slam{0%{transform:scale(2.1) rotate(8deg);opacity:0}16%,90%{transform:scale(1) rotate(-2deg);opacity:1}100%{transform:scale(.98) rotate(-1.8deg);opacity:1}}
+
+/* 8. Architectural Silver & Graphite Offset (Editorial Monokrom 3D) */
+.kt3-dual{font-family:Anton,Impact,system-ui,sans-serif;font-size:clamp(28px,9vw,40px);font-weight:900;letter-spacing:.03em;color:#f8fafc;-webkit-text-stroke:1.4px #0b0f16;text-shadow:-2px -2px 0 #cbd5e1,2px 2px 0 #64748b,4px 4px 0 #334155,6px 6px 0 #0b0f16;text-align:center;text-transform:uppercase;max-width:95%;animation:kt3Dual var(--dur) ease-in-out both}
+@keyframes kt3Dual{0%{transform:translateY(14px) rotateY(-20deg);opacity:0}25%,75%{transform:translateY(-2px) rotateY(0deg);opacity:1}100%{transform:translateY(-5px) rotateY(10deg);opacity:1}}
+
+/* 9. Machined Keycap / Anodized Domino Wave (Kekunci Mekanikal Aluminium) */
+.kt3-dom{display:flex;gap:5px;transform-style:preserve-3d;justify-content:center;max-width:96%}
+.kt3-dom b{display:inline-flex;align-items:center;justify-content:center;width:36px;height:48px;font-size:21px;font-weight:900;color:#f1f5f9;background:linear-gradient(180deg,#3f4754 0%,#232933 65%,#14181f 100%);border:1.8px solid #94a3b8;border-radius:7px;text-transform:uppercase;box-shadow:0 6px 0 #0b0f16,inset 0 2px 0 #cbd5e1,inset 0 -3px 0 #0f172a;animation:kt3Dom .85s cubic-bezier(.22,1.25,.36,1) both}
+.kt3-dom b:nth-child(1){animation-delay:.05s}
+.kt3-dom b:nth-child(2){animation-delay:.13s}
+.kt3-dom b:nth-child(3){background:linear-gradient(180deg,#f1f5f9 0%,#cbd5e1 65%,#94a3b8 100%);color:#0f172a;border-color:#ffffff;animation-delay:.21s}
+.kt3-dom b:nth-child(4){animation-delay:.29s}
+.kt3-dom b:nth-child(5){animation-delay:.37s}
+.kt3-dom b:nth-child(6){animation-delay:.45s}
+@keyframes kt3Dom{0%{transform:rotateY(-180deg) translateY(16px);opacity:0}65%{transform:rotateY(14deg) translateY(-7px);opacity:1}100%{transform:rotateY(0deg) translateY(0);opacity:1}}
+
+/* 10. Editorial Press Concrete & Parchment Cutout (Keratan Akhbar Sebenar) */
+.kt3-col{display:flex;flex-direction:column;align-items:center;gap:6px;transform-style:preserve-3d;max-width:96%}
+.kt3-col-row{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap}
+.kt3-chip{font-weight:800;font-size:clamp(13px,4vw,17px);padding:5px 12px;border:1.8px solid #1e293b;border-radius:3px;box-shadow:4px 4px 0 #0b0f16,inset 0 1px 0 rgba(255,255,255,.7);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;animation:kt3Pop .45s cubic-bezier(.22,1.2,.36,1) both}
+.kt3-chip.c1{background:linear-gradient(180deg,#f5f0e6 0%,#ded6c5 100%);color:#1c1917;transform:rotate(-3.5deg);animation-delay:.04s}
+.kt3-chip.c2{background:linear-gradient(180deg,#d1d5db 0%,#9ca3af 100%);color:#0f172a;transform:rotate(3deg);animation-delay:.16s}
+.kt3-chip.c3{background:linear-gradient(180deg,#272e3a 0%,#11151c 100%);color:#f3d289;font-size:clamp(16px,4.8vw,21px);border-color:#c9a252;box-shadow:5px 5px 0 #090c10;transform:rotate(-1.5deg);animation-delay:.28s}
+@keyframes kt3Pop{0%{transform:scale(.58) rotate(-10deg);opacity:0}100%{opacity:1}}
+
+/* 11. Cinematic Brass Billboard Perspective Crawl */
+.kt3-crawl-scene{width:96%;height:122px;display:flex;align-items:center;justify-content:center;perspective:290px;overflow:hidden}
+.kt3-crawl{text-align:center;font-weight:900;font-size:clamp(18px,5.6vw,23px);line-height:1.28;letter-spacing:.08em;color:#f3e2bb;-webkit-text-stroke:1.1px #1e160a;text-shadow:0 2px 0 #7c5b1f,0 5px 0 #0b0f16;text-transform:uppercase;transform-origin:center bottom;animation:kt3Crawl var(--dur) linear both}
+.kt3-crawl small{display:block;font-size:12px;color:#cbd5e1;-webkit-text-stroke:.6px #0b0f16;margin-top:4px;letter-spacing:.12em}
+@keyframes kt3Crawl{0%{transform:rotateX(52deg) translateY(58px)}100%{transform:rotateX(48deg) translateY(-14px)}}
+
+/* 12. Hinged Steel & Slate Accordion Fold (Panel Besi Berengsel) */
+.kt3-acc{display:flex;transform-style:preserve-3d;max-width:96%}
+.kt3-acc span{font-size:clamp(14px,4.4vw,18px);font-weight:800;letter-spacing:.07em;padding:12px 15px;border:1.8px solid #94a3b8;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:48vw}
+.kt3-acc .a1{background:linear-gradient(180deg,#e2e8f0 0%,#94a3b8 100%);color:#0f172a;border-radius:6px 0 0 6px;border-right:1.5px solid #334155;transform-origin:right center;animation:kt3AccL var(--dur) cubic-bezier(.22,1.1,.36,1) both;box-shadow:-4px 7px 0 #0b0f16,inset 0 2px 0 #ffffff}
+.kt3-acc .a2{background:linear-gradient(180deg,#2c3440 0%,#12161d 100%);color:#f3d289;border-color:#9e8249;border-radius:0 6px 6px 0;border-left:1.5px solid #090c10;transform-origin:left center;animation:kt3AccR var(--dur) cubic-bezier(.22,1.1,.36,1) both;box-shadow:4px 7px 0 #0b0f16,inset 0 2px 0 #475569}
+@keyframes kt3AccL{0%{transform:rotateY(58deg);opacity:0}26%,100%{transform:rotateY(10deg);opacity:1}}
+@keyframes kt3AccR{0%{transform:rotateY(-58deg);opacity:0}26%,100%{transform:rotateY(-10deg);opacity:1}}
+
+/* 13. Anodized Titanium Orbit Pill Badge (Lencana Titanium + Gelang Loyang) */
+.kt3-orb-wrap{position:relative;display:flex;align-items:center;justify-content:center;width:248px;height:112px;transform-style:preserve-3d}
+.kt3-orb-ring{position:absolute;width:228px;height:70px;border:3px solid #d4a853;border-radius:999px;transform:rotateX(66deg) rotateZ(-9deg);box-shadow:0 3px 0 #5b4318;animation:kt3OrbR var(--dur) linear both}
+.kt3-orb-pill{position:relative;z-index:2;background:linear-gradient(180deg,#333b48 0%,#151921 58%,#0d1015 100%);border:2px solid #cbd5e1;color:#f8fafc;font-size:clamp(14px,4.2vw,18px);font-weight:800;letter-spacing:.09em;padding:10px 22px;border-radius:999px;text-transform:uppercase;max-width:210px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 7px 0 #05070a,inset 0 2px 0 #64748b;animation:kt3OrbP var(--dur) ease-in-out both}
+.kt3-orb-pill b{color:#e5c57e}
+@keyframes kt3OrbR{0%{transform:rotateX(66deg) rotateZ(-10deg) rotate(0deg)}100%{transform:rotateX(60deg) rotateZ(10deg) rotate(240deg)}}
+@keyframes kt3OrbP{0%{transform:scale(.82) translateY(10px);opacity:0}20%,100%{transform:scale(1) translateY(-2px);opacity:1}}
+
+/* 14. Precision Optical Hard Slice (Plat Kaca Gelap + Offset Krom/Loyang) */
+.kt3-gl-box{position:relative;font-size:clamp(18px,5.4vw,24px);font-weight:900;letter-spacing:.08em;color:#f8fafc;background:linear-gradient(180deg,#232934 0%,#0f1319 100%);border:2px solid #cbd5e1;padding:10px 20px;border-radius:6px;box-shadow:6px 6px 0 #090c10,inset 0 2px 0 #475569;text-transform:uppercase;max-width:94%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kt3-gl-box::before,.kt3-gl-box::after{content:attr(data-t);position:absolute;inset:10px 20px;font-weight:900;pointer-events:none;white-space:nowrap;overflow:hidden}
+.kt3-gl-box::before{color:#cbd5e1;clip-path:inset(0 0 54% 0);animation:kt3Gl1 1.4s steps(2,end) infinite}
+.kt3-gl-box::after{color:#d4a853;clip-path:inset(54% 0 0 0);animation:kt3Gl2 1.4s steps(2,end) infinite}
+@keyframes kt3Gl1{0%,66%,100%{transform:translate(0,0)}72%{transform:translate(-5px,-1px)}80%{transform:translate(4px,1px)}88%{transform:translate(-3px,0)}}
+@keyframes kt3Gl2{0%,66%,100%{transform:translate(0,0)}72%{transform:translate(5px,1px)}80%{transform:translate(-4px,-1px)}88%{transform:translate(3px,0)}}
+
+/* 15. Ceramic Matte Pop-Up Plaque (Kad Seramik & Huruf Logam Timbul) */
+.kt3-pop-scene{position:relative;width:220px;height:122px;display:flex;align-items:flex-end;justify-content:center;transform-style:preserve-3d}
+.kt3-pop-base{width:196px;height:78px;background:linear-gradient(180deg,#f5f4f0 0%,#d6d3cb 100%);border:2px solid #44403c;border-radius:10px;transform:rotateX(58deg) rotateZ(-6deg);box-shadow:0 8px 0 #57534e,0 10px 0 #0b0f16,inset 0 2px 0 #ffffff;position:absolute;bottom:14px}
+.kt3-pop-txt{position:relative;z-index:2;margin-bottom:36px;font-family:Anton,Impact,system-ui,sans-serif;font-size:clamp(24px,7vw,32px);font-weight:900;letter-spacing:.05em;color:#1e293b;-webkit-text-stroke:1.2px #0f172a;text-shadow:1px 1px 0 #64748b,2px 2px 0 #475569,4px 4px 0 #334155,6px 6px 0 #0b0f16;text-transform:uppercase;text-align:center;max-width:95%;white-space:nowrap;animation:kt3PopT var(--dur) cubic-bezier(.22,1.25,.36,1) both}
+@keyframes kt3PopT{0%{transform:rotateY(-16deg) translateY(20px) scale(.75);opacity:0}26%,82%{transform:rotateY(-4deg) translateY(-10px) scale(1.04);opacity:1}100%{transform:rotateY(4deg) translateY(-6px) scale(1);opacity:1}}
+
+/* 16. Solid Brushed Brass Counter Stamp (Nombor Loyang / Emas Berus) */
+.kt3-cnt-wrap{display:flex;flex-direction:column;align-items:center;transform-style:preserve-3d;max-width:96%}
+.kt3-cnt{font-family:Anton,Impact,system-ui,sans-serif;font-size:clamp(42px,13vw,56px);font-weight:900;line-height:.95;color:#f3e2bb;-webkit-text-stroke:1.8px #261c0c;text-shadow:1px 1px 0 #d4a853,2px 2px 0 #b38938,4px 4px 0 #806021,6px 6px 0 #4f3a12,8px 8px 0 #090c10;animation:kt3Cnt var(--dur) cubic-bezier(.22,1.3,.36,1) both}
+.kt3-cnt-tag{margin-top:4px;background:linear-gradient(180deg,#28303d 0%,#12161d 100%);color:#e5e7eb;border:1.5px solid #c9a252;font-size:10.5px;font-weight:800;letter-spacing:.14em;padding:4px 14px;border-radius:4px;transform:rotate(-1.5deg);box-shadow:0 4px 0 #070a0f,inset 0 1px 0 #4b5563;text-transform:uppercase;max-width:94%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes kt3Cnt{0%{transform:scale(.6) rotateY(-24deg);opacity:0}24%,100%{transform:scale(1.02) rotateY(0deg);opacity:1}}
 </style>
 </head>
 <body>
 <div class="max-w-7xl mx-auto px-4 py-5 sm:px-6">
   <header class="flex flex-wrap items-center justify-between gap-3 mb-5">
     <div>
-      <div class="text-[10px] uppercase tracking-widest font-bold" style="color:var(--a2)">Kenderaan • Situasi • Objek • Pembuka Kata Pelbagai Gaya</div>
+      <div class="text-[10px] uppercase tracking-widest font-bold" style="color:var(--a2)">Semua Efek Automatik • Chroma Key Tajam • HyperFrames Ready</div>
       <h1 class="text-xl sm:text-2xl font-black text-white">Studio Animasi 9:16 <span style="color:var(--accent)">Visual</span></h1>
     </div>
     <div class="flex flex-wrap gap-1.5 items-center text-[11px]">
-      <button id="themeOrange" class="theme-btn active px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-900 font-bold">Oren Jalan</button>
-      <button id="themeAi" class="theme-btn px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-900 font-bold">Cyan AI</button>
-      <button id="themeClean" class="theme-btn px-2.5 py-1.5 rounded-lg border border-blue-400/50 bg-blue-500/15 text-blue-100 font-bold">Clean Paper</button>
-      <button id="themeViral" class="theme-btn px-2.5 py-1.5 rounded-lg border border-orange-400/60 bg-orange-500/20 text-orange-100 font-bold">20 Efek Studio</button>
-      <span class="h-4 w-px bg-slate-700 mx-0.5"></span>
+
       <button class="bg-btn active px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-900" data-bg="stage-dark">Gelap</button>
       <button class="bg-btn px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-900" data-bg="stage-checker">Grid</button>
       <button class="bg-btn px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-900" data-bg="stage-green">Green</button>
@@ -518,9 +847,9 @@ body.clean-paper #stageWrap{padding-left:18px}
     <section class="lg:col-span-5 xl:col-span-4 flex flex-col items-center">
       <div id="phone" class="stage-dark relative w-full max-w-[340px] aspect-[9/16] rounded-[28px] border border-slate-700 shadow-2xl overflow-hidden flex flex-col p-3">
         <video id="video" class="absolute inset-0 w-full h-full object-cover hidden z-0" playsinline></video>
-        <div id="confettiLayer" class="pointer-events-none absolute inset-x-0 top-0 h-[42%] overflow-hidden z-30"></div>
+        <div id="confettiLayer" class="pointer-events-none absolute inset-x-0 top-0 h-[33%] overflow-hidden z-30"></div>
         <div id="vRail"><div id="vRailFill"></div><div id="vRailDot"></div></div>
-        <div id="guide" class="pointer-events-none absolute left-0 right-0 top-[42%] border-t border-dashed z-20 flex justify-end px-2 pt-1" style="border-color:var(--accent)"><span class="text-[8px] mono bg-slate-950/85 px-1.5 py-0.5 rounded" style="color:var(--a2)">HAD OVERLAY 40%</span></div>
+        <div id="guide" class="pointer-events-none absolute left-0 right-0 top-[33%] border-t border-dashed z-20 flex justify-end px-2 pt-1" style="border-color:var(--accent)"><span id="guideLabel" class="text-[8px] mono bg-slate-950/85 px-1.5 py-0.5 rounded" style="color:var(--a2)">HAD OVERLAY 33%</span></div>
         <div id="stageWrap" class="relative z-10 flex flex-col min-h-0">
           <div id="v20Header" class="shrink-0">
             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-slate-950 text-[10px] font-black shadow-lg border border-orange-200">
@@ -530,14 +859,14 @@ body.clean-paper #stageWrap{padding-left:18px}
           </div>
           <div id="segRail" class="shrink-0" aria-hidden="true"></div>
           <div id="hud" class="flex justify-between items-center text-[9px] mono mb-1 shrink-0"><div id="pill">● <span id="pillText">VISUAL</span></div><span id="clock" class="rounded-full bg-slate-950/80 px-2 py-0.5 border border-slate-700" style="color:var(--a2)">00:00</span></div>
-          <div id="viewport" class="flex-1 min-h-0 w-full overflow-hidden"></div>
-          <div id="brands" class="shrink-0 flex flex-wrap justify-center gap-1 min-h-[22px] pt-1"></div>
+          <div id="viewport" class="flex-1 min-h-0 w-full overflow-visible"></div>
+          <div id="brands" class="shrink-0 flex flex-wrap justify-center gap-1 min-h-[16px] pt-0.5 pb-1.5"></div>
         </div>
-        <div id="actor" class="relative z-10 flex-1 grid place-items-center pointer-events-none"><span class="text-[9px] mono text-slate-500 border border-dashed border-slate-600/80 rounded-full px-3 py-1">RUANG WAJAH / AKTOR 60%</span></div>
+        <div id="actor" class="relative z-10 flex-1 grid place-items-center pointer-events-none"><span class="text-[9px] mono text-slate-500 border border-dashed border-slate-600/80 rounded-full px-3 py-1"><span id="actorLabel">RUANG WAJAH / AKTOR 67%</span></span></div>
         <div id="captionBox" class="relative z-20 bg-slate-950/88 border border-slate-700 rounded-xl px-3 py-2 text-center shrink-0"><p id="w" class="text-xs font-bold leading-relaxed">Tekan Mainkan.</p></div>
       </div>
       <div id="chromaHint" class="hidden w-full max-w-[340px] mt-2 rounded-xl border border-cyan-500/40 bg-slate-900/90 px-3 py-2 text-[10px] leading-relaxed text-cyan-100">
-        <b>Mod Chroma Key Tajam Aktif</b> (<span id="chromaModeLabel" class="font-bold text-white">#00FF00</span>): blur, shadow &amp; glow dimatikan supaya tiada <i>green/blue spill</i>.
+        <b>Mod Chroma Key Tajam Aktif</b> (<span id="chromaModeLabel" class="font-bold text-white">#00FF00</span>): tiada frame luar (<i>free space</i>), semua kad/ikon legap &amp; elemen hijau/biru dilindungi daripada terhakis.
         <span class="text-slate-300">CapCut tip: <b>Intensity 25–35</b>, <b>Shadow 0</b>. Jika ada ikon hijau, pilih <b>Blue</b>.</span>
       </div>
       <div class="w-full max-w-[340px] panel p-3 mt-3 space-y-2">
@@ -552,8 +881,36 @@ body.clean-paper #stageWrap{padding-left:18px}
           <span id="recMp4Label">Rakam &amp; Muat Turun Video (.MP4)</span>
         </button>
         <div id="recStatus" class="hidden text-[10px] text-center leading-relaxed text-slate-300 bg-slate-900/90 border border-slate-700/80 rounded-lg px-2.5 py-1.5"></div>
+        <button id="hfToggleBtn" type="button" class="w-full rounded-xl border border-indigo-400/50 bg-indigo-600/20 hover:bg-indigo-600/35 text-indigo-100 font-bold text-xs py-2 flex items-center justify-center gap-2 transition-colors">
+          <span>⚡</span><span>Setup HyperFrames (Render MP4 Tajam)</span>
+        </button>
+        <div id="hfPanel" class="hidden rounded-xl border border-indigo-400/35 bg-slate-950/90 p-2.5 space-y-2 text-[10px] text-slate-200">
+          <div class="leading-relaxed text-slate-300">
+            <b>HyperFrames</b> (<span class="mono text-indigo-300">heygen-com/hyperframes</span>) render HTML/CSS/SVG anda bingkai demi bingkai terus ke <b>.MP4</b> melalui Chromium + FFmpeg — <b>tiada isu iframe &amp; tepi chroma key 100% tajam</b>.
+          </div>
+          <div class="flex gap-1.5">
+            <button id="hfExportBtn" type="button" class="flex-1 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-white font-bold py-1.5 px-2 text-[10px]">⬇ Muat Turun HTML HyperFrames</button>
+            <button id="hfCopyCmdBtn" type="button" class="rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 font-semibold py-1.5 px-2 text-[10px]">Salin CLI</button>
+          </div>
+          <pre id="hfCmdBox" class="mono text-[9.5px] leading-relaxed bg-slate-900 border border-slate-700/80 rounded-lg p-2 text-cyan-200 overflow-x-auto select-all whitespace-pre-wrap">npm install -g hyperframes
+npx hyperframes doctor
+npx hyperframes preview
+npx hyperframes render studio-hyperframes.html --output animasi-9x16.mp4</pre>
+          <div id="hfStatus" class="hidden text-[9.5px] text-emerald-300"></div>
+          <div class="text-[9px] text-slate-400 leading-snug">
+            Fail eksport kini membawa <b>semua animasi SVG, ikon jenama, Liquid Glass, Agent AI 3D &amp; chroma key penuh</b> pada saiz tepat 1080×1920. Prasyarat: <b>Node.js 22+</b> &amp; <b>FFmpeg</b>.
+          </div>
+        </div>
         <input id="scrub" type="range" min="0" max="40" value="0" step="0.1" aria-label="Garis masa" />
         <div class="flex items-center gap-1.5 text-[10px]"><button id="prevSc" class="rounded-lg bg-slate-800 px-2 py-1" title="Babak sebelum (←)">⏮</button><button id="nextSc" class="rounded-lg bg-slate-800 px-2 py-1" title="Babak seterusnya (→)">⏭</button><select id="trSel" class="field !py-1 flex-1" title="Peralihan babak"><option value="">Peralihan: Asas</option><option value="slide">Slaid</option><option value="zoom">Zum</option><option value="blur">Kabur</option><option value="flip">Flip 3D</option></select><select id="rateSel" class="field !py-1" title="Kelajuan"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></div>
+        <div class="flex items-center justify-between gap-2 text-[10px] pt-0.5">
+          <span class="text-slate-400 font-semibold">Had Overlay:</span>
+          <div class="flex gap-1">
+            <button type="button" class="ov-btn px-2 py-0.5 rounded-md border border-slate-700 bg-slate-900 text-slate-300 font-bold" data-ov="30">30%</button>
+            <button type="button" class="ov-btn active px-2 py-0.5 rounded-md border border-slate-700 bg-slate-900 text-slate-300 font-bold" data-ov="33">33%</button>
+            <button type="button" class="ov-btn px-2 py-0.5 rounded-md border border-slate-700 bg-slate-900 text-slate-300 font-bold" data-ov="35">35%</button>
+          </div>
+        </div>
         <div class="flex justify-between text-[10px] mono text-slate-400"><span id="now">00:00</span><div class="inline-flex items-center gap-3 font-sans"><label class="inline-flex items-center gap-1.5 text-slate-300"><input id="showCaption" type="checkbox" checked /> Kapsyen</label><label class="inline-flex items-center gap-1.5 text-slate-300"><input id="noActor" type="checkbox" /> Tanpa Aktor</label></div><span id="durationLabel">00:00</span></div>
       </div>
     </section>
@@ -563,7 +920,7 @@ body.clean-paper #stageWrap{padding-left:18px}
         <div class="flex flex-wrap gap-2 mb-3 items-center">
           <button class="tab active px-3 py-1.5 rounded-lg border border-slate-700 text-xs" data-tab="textTab">1. Transkrip / SRT</button>
           <button class="tab px-3 py-1.5 rounded-lg border border-slate-700 text-xs" data-tab="videoTab">2. Video &amp; Trace Suara</button>
-          <div class="ml-auto flex gap-1.5 text-[11px]">
+          <div class="ml-auto flex flex-wrap gap-1.5 text-[11px]">
             <button id="pClaude" class="px-2.5 py-1 rounded-lg bg-violet-500/15 border border-violet-400/35 text-violet-200">Claude AI</button>
             <button id="pDrive" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/35 text-emerald-200">Defensive Driving</button>
             <button id="pDel" class="px-2.5 py-1 rounded-lg bg-orange-500/15 border border-orange-400/35 text-orange-200">Kurier &amp; Hujan</button>
@@ -621,7 +978,6 @@ body.clean-paper #stageWrap{padding-left:18px}
           <div class="grid sm:grid-cols-4 grid-cols-2 gap-2">
             <input id="title" class="field sm:col-span-2" placeholder="Tajuk" />
             <select id="type" class="field">
-              <optgroup label="Pembuka kata">
                 <option value="greet">Sapaan (Agent AI 3D)</option>
                 <option value="news">Berita Terkini</option>
                 <option value="q">Soalan (?)</option>
@@ -629,23 +985,13 @@ body.clean-paper #stageWrap{padding-left:18px}
                 <option value="hook">Hook Dramatik (Tumpuan)</option>
                 <option value="countdown">Kiraan Detik 3-2-1</option>
                 <option value="statintro">Fakta / Statistik Pembuka</option>
-              </optgroup>
-              <optgroup label="Isi">
                 <option value="apps">Ikon Aplikasi Rasmi (Pelbagai)</option>
                 <option value="road">Jalan: kenderaan &amp; situasi</option>
                 <option value="objects">Objek &amp; sifat (orbit)</option>
                 <option value="kinetic">Teks Kinetik 3D + Bentuk</option>
                 <option value="radar">Radar Imbasan</option>
                 <option value="card">Kad: Peringatan / Amaran / Nasihat</option>
-                <option value="deploy">Koreografi Klik (Path + Ripple)</option>
-                <option value="confirm">Pengesahan (Ripple + Deploy Check)</option>
-                <option value="setup">Kad Setup (Blueprint / Ringkasan)</option>
-                <option value="apptree">Hierarki Folder (Pokok 3 Folder)</option>
-                <option value="stack3d">Lapisan 3D (Isometric Stack)</option>
-                <option value="timeline">Garis Masa Menegak (Step Check)</option>
-                <option value="hub">Hab Ekosistem (Orbit Sambungan)</option>
-                <option value="ctafollow">CTA Komen + Follow (Keycaps)</option>
-                <option value="toggleui">Suis Segmen (Cloud ↔ Local)</option><option value="click">Klik Objek (folder, fail, butang…)</option>
+                <option value="click">Klik Objek (folder, fail, butang…)</option>
                 <option value="vs">Perbandingan (A vs B)</option>
                 <option value="quote">Petikan / Kata-Kata</option>
                 <option value="checklist">Senarai Semak / Langkah</option>
@@ -653,8 +999,6 @@ body.clean-paper #stageWrap{padding-left:18px}
                 <option value="location">Lokasi / Peta</option>
                 <option value="count">Kiraan Nombor</option>
                 <option value="outro">Penutup + Konfeti</option>
-              </optgroup>
-              <optgroup label="Efek Video Viral (20 Efek)">
                 <option value="headlinestorm">Headline Storm (Banner Berita)</option>
                 <option value="zoomportal">Zoom Portal (Spotlight)</option>
                 <option value="growthcurve">Growth Curve (Graf 7.1x)</option>
@@ -672,7 +1016,43 @@ body.clean-paper #stageWrap{padding-left:18px}
                 <option value="workflow3">Workflow 3 Langkah (Kad)</option>
                 <option value="strikeout">Strike-through (Tak Perlu)</option>
                 <option value="score20">Scoreboard 20/20 Efek</option>
-              </optgroup>
+                <option value="deploy">Koreografi Klik (Path + Ripple)</option>
+                <option value="confirm">Pengesahan (Ripple + Deploy Check)</option>
+                <option value="setup">Kad Setup (Blueprint / Ringkasan)</option>
+                <option value="apptree">Hierarki Folder (Pokok 3 Folder)</option>
+                <option value="stack3d">Lapisan 3D (Isometric Stack)</option>
+                <option value="timeline">Garis Masa Menegak (Step Check)</option>
+                <option value="hub">Hab Ekosistem (Orbit Sambungan)</option>
+                <option value="ctafollow">CTA Komen + Follow (Keycaps)</option>
+                <option value="toggleui">Suis Segmen (Cloud ↔ Local)</option>
+                <option value="city3d">3D Bandar &amp; Bangunan Realistik</option>
+                <option value="menu3d">3D Ruangan Pilihan &amp; Butang</option>
+                <option value="folder3d">3D Folder Terbuka &amp; Dokumen</option>
+                <option value="parcel3d">3D Kotak Parcel Kurier</option>
+                <option value="phone3d">3D Telefon Titanium</option>
+                <option value="button3d">3D Butang Taktil &amp; LED</option>
+                <option value="map3d">3D Peta &amp; Pin Lokasi</option>
+                <option value="bars3d">3D Carta Bar Berkilat</option>
+                <option value="coin3d">3D Syiling Emas Metalik</option>
+                <option value="layers3d">3D Lapisan Isometrik</option>
+                <option value="cube3d">3D Kiub Bevel Gradien</option>
+                <option value="switch3d">3D Suis Realistik</option>
+                <option value="kt_extrude">3D Teks: Extrude Block Pop</option>
+                <option value="kt_flip">3D Teks: Perspective Flip Stack</option>
+                <option value="kt_ribbon">3D Teks: Isometric Ribbon</option>
+                <option value="kt_split">3D Teks: Split-Depth Outline</option>
+                <option value="kt_cylinder">3D Teks: Cylinder Roll</option>
+                <option value="kt_swing">3D Teks: Swing Sign</option>
+                <option value="kt_slam">3D Teks: Zoom Punch Slam</option>
+                <option value="kt_dual">3D Teks: Dual-Tone Offset</option>
+                <option value="kt_domino">3D Teks: Domino Wave</option>
+                <option value="kt_collage">3D Teks: Cutout Collage</option>
+                <option value="kt_crawl">3D Teks: Billboard Crawl</option>
+                <option value="kt_accordion">3D Teks: Accordion Fold</option>
+                <option value="kt_orbit">3D Teks: Orbit Pill Badge</option>
+                <option value="kt_glitch">3D Teks: Hard Glitch Slice</option>
+                <option value="kt_popup">3D Teks: Pop-Up Paper Card</option>
+                <option value="kt_counter">3D Teks: Kinetic Counter Stamp</option>
             </select>
             <input id="emoji" class="field text-center" placeholder="Emoji" />
           </div>
@@ -759,9 +1139,10 @@ viral20:`00:00 - 00:04 20 efek video viral dibuat oleh AI tanpa buka CapCut!
 00:42 - 00:46 Kad liquid glass moden dengan kilauan cahaya lembut.
 00:46 - 00:50 Green screen chroma key tukar latar jadi bandar neon.
 00:50 - 00:54 Frame break kaca retak untuk momen kejutan atau plot twist.
-00:54 - 00:58 Digital zoom kamera 4K dan phone mockup 3D demo Reels.
-00:58 - 01:03 Masukkan video mentah, tulis satu prompt, terus siap edit!
-01:03 - 01:07 20/20 efek semua siap automatik. Simpan dan tekan Follow!`};
+00:54 - 00:57 Digital zoom kamera 4K dengan viewfinder AF LOCK.
+00:57 - 01:00 Phone mockup 3D demo Reels terus dalam skrin.
+01:00 - 01:04 Masukkan video mentah, tulis satu prompt, terus siap edit!
+01:04 - 01:08 20/20 efek semua siap automatik. Simpan dan tekan Follow!`};
 
 /* ---------- Analisis transkrip ---------- */
 const BR=[['Claude AI',/\bclaude\b/i,'#d97757'],['CapCut',/\bcapcut\b/i,'#94a3b8'],['TikTok',/\btik\s?tok\b/i,'#25f4ee'],['Instagram',/\b(instagram|ig)\b/i,'#ec4899'],['YouTube',/\b(youtube|yt)\b/i,'#ef4444'],['ChatGPT',/\b(chatgpt|openai|gpt)\b/i,'#10b981'],['Gemini',/\bgemini\b/i,'#8e75ff'],['WhatsApp',/\b(whatsapp|wasap)\b/i,'#25d366'],['Facebook',/\b(facebook|fb)\b/i,'#3b82f6'],['SPX',/\bspx\b/i,'#ee4d2d'],['Shopee',/\bshopee\b/i,'#ee4d2d'],['Grab',/\bgrab\b/i,'#00b14f'],['foodpanda',/\bfoodpanda\b/i,'#e21b70'],['Lalamove',/\blalamove\b/i,'#f97316'],['Lazada',/\blazada\b/i,'#f57224'],['Telegram',/\btelegram\b/i,'#229ed9'],['Canva',/\bcanva\b/i,'#00c4cc'],['Google',/\bgoogle\b(?!\s*maps)/i,'#4285f4'],['Google Maps',/\b(google maps|gmaps)\b/i,'#34a853'],['Waze',/\bwaze\b/i,'#33ccff'],['Spotify',/\bspotify\b/i,'#1db954'],['Netflix',/\bnetflix\b/i,'#e50914'],['X',/\b(twitter|x\.com)\b/i,'#e2e8f0'],['LinkedIn',/\blinkedin\b/i,'#0a66c2'],['Snapchat',/\bsnapchat\b/i,'#fffc00'],['Pinterest',/\bpinterest\b/i,'#e60023'],['Discord',/\bdiscord\b/i,'#5865f2'],['Zoom',/\bzoom\b/i,'#2d8cff'],['Apple',/\b(apple|iphone)\b/i,'#e2e8f0'],['TnG',/\b(touch ?n ?go|tng)\b/i,'#005abb'],['Maybank',/\bmaybank\b/i,'#ffc72c'],['DeepSeek',/\bdeepseek\b/i,'#4d6bfe'],['Perplexity',/\bperplexity\b/i,'#20b8cd'],['Copilot',/\bcopilot\b/i,'#8b5cf6'],['Notion',/\bnotion\b/i,'#e2e8f0'],['Figma',/\bfigma\b/i,'#a259ff'],['J&T',/\b(j&t|jnt)\b/i,'#d32f2f'],['Pos Laju',/\bpos ?laju\b/i,'#ed1c24'],['Ninja Van',/\bninja ?van\b/i,'#c8102e'],['DHL',/\bdhl\b/i,'#ffcc00'],['GDEX',/\bgdex\b/i,'#0057b8'],['Flash Express',/\bflash express\b/i,'#ffe500']];
@@ -864,7 +1245,7 @@ function icon(name,s){
 }
 const VEH=[['truck',/\b(lori|trak|trailer|spx)\b/],['bus',/\b(bas|bus)\b/],['van',/\b(van|lalamove|kurier|courier|pos_kurier|j&t|jnt|ninja ?van|dhl|gdex|flash express)\b/],['bike',/\b(motor|motosikal|penunggang|rider|skuter|foodpanda)\b/],['car',/\b(kereta|grab|teksi|taxi|suv|sedan)\b/]];
 const VN={truck:'Lori',bus:'Bas',van:'Van',bike:'Motosikal',car:'Kereta'},VE={truck:'🚚',bus:'🚌',van:'🚐',bike:'🏍️',car:'🚗'};
-const SIT=[['crash',/langgar|rempuh|kemalangan|terbabas|bertembung|nahas|accident/,'💥','Perlanggaran'],['speed',/laju|pecut|melulu|bahaya|kelajuan|memandu secara/,'⚡','Laju & Bahaya'],['brake',/brek|berhenti mengejut/,'🛑','Brek Mengejut'],['rain',/hujan|banjir|licin/,'🌧️','Hujan'],['night',/malam|gelap|subuh/,'🌙','Malam'],['day',/pagi|siang|tengah hari|petang/,'☀️','Siang'],['jam',/sesak|jem|trafik/,'🚦','Trafik Sesak'],['light',/lampu (isyarat|merah|trafik)|traffic light/,'🚥','Lampu Isyarat'],['ped',/orang awam|pejalan kaki|kanak|budak|zebra|melintas/,'🚶','Pejalan Kaki'],['parcel',/bungkusan|parcel|order|barang|hantar|penghantaran/,'📦','Penghantaran'],['fired',/pecat|diberhentikan|digantung|saman/,'⛔','Tindakan Tegas']];
+const SIT=[['crash',/langgar|rempuh|kemalangan|terbabas|bertembung|nahas|accident/,'💥','Perlanggaran'],['speed',/pecut|melulu|kelajuan|memandu secara|(?:kereta|lori|bas|motor|moto|van|jalan|trafik|memandu|drive).{0,24}(?:laju|bahaya)|(?:laju|bahaya).{0,24}(?:kereta|lori|bas|motor|moto|van|jalan|trafik|memandu|drive)/,'⚡','Laju & Bahaya'],['brake',/brek|berhenti mengejut/,'🛑','Brek Mengejut'],['rain',/hujan|banjir|licin/,'🌧️','Hujan'],['night',/malam|subuh|(?<!latar )(?<!tema )(?<!mod )gelap/,'🌙','Malam'],['day',/pagi|siang|tengah hari|petang/,'☀️','Siang'],['jam',/sesak|jem|trafik/,'🚦','Trafik Sesak'],['light',/lampu (isyarat|merah|trafik)|traffic light/,'🚥','Lampu Isyarat'],['ped',/orang awam|pejalan kaki|kanak|budak|zebra|melintas/,'🚶','Pejalan Kaki'],['parcel',/bungkusan|parcel|order|barang|penghantaran|\bhantar\b(?!\s+(?:pautan|link|mesej|fail|emel|email|video|gambar|foto))/,'📦','Penghantaran'],['fired',/pecat|diberhentikan|digantung|saman/,'⛔','Tindakan Tegas']];
 const ATTR=[[/laju|pantas|pecut|cepat/,'Laju'],[/bahaya|berisiko|risiko/,'Berbahaya'],[/besar|berat|muatan/,'Besar & Berat'],[/perlahan|sesak/,'Perlahan'],[/licin|hujan/,'Licin'],[/selamat|berhati-hati/,'Berhati-hati'],[/baru|terkini|tular/,'Terkini'],[/membantu|bantu|mudah/,'Membantu'],[/pandai|intelligent|bijak/,'Bijak'],[/murah|jimat/,'Jimat'],[/serta merta|segera|terus/,'Segera']];
 const OBJ=[[/duit|ringgit|gaji|harga|murah|untung|jimat/,'💰','Wang'],[/telefon|phone|fon\b|aplikasi|app\b/,'📱','Telefon'],[/masa|jam\b|segera/,'⏰','Masa'],[/makan|restoran|minum|kopi/,'🍔','Makanan'],[/rumah|kondo|pejabat/,'🏠','Rumah'],[/sayang|cinta|hati\b/,'❤️','Hati'],[/idea|fikir|otak|intelligent|pandai/,'💡','Idea'],[/video|rakam|kamera|edit|konten/,'🎬','Video'],[/komputer|laptop|kod|teknikal|generate|sistem/,'💻','Teknikal'],[/hadiah|menang|juara|giveaway/,'🏆','Hadiah'],[/keselamatan|helmet|selamat/,'🛡️','Keselamatan'],[/latihan|training|belajar|kursus|ajar/,'🎓','Latihan']];
 function analyze(text){
@@ -932,11 +1313,12 @@ function hasClickObj(text){return CLICK_MAP.some(x=>x[1].test(String(text||'').t
 /* ---------- Pengesanan jenis babak ---------- */
 function detect(text,i,n){
   const t=text.toLowerCase(),a=analyze(text);
-  if(/20\/20|semua siap|senarai efek/.test(t))return['score20','✅','20/20 Efek'];
-  if(/komen editor|komen.*follow/.test(t))return['ctafollow','⌨️','Komen & Follow'];
   if(i===0){
     if(/tak buka|tak perlu|tanpa buka/.test(t)&&/capcut/.test(t))return['strikeout','🚫','Tanpa CapCut'];
     if(/empty folder|finished reel|the whole setup|setup percuma/.test(t))return['setup','📋','The Whole Setup'];
+    if(/frame escape|bingkai keluar/.test(t))return['frameescape','🖼️','Frame Escape'];
+    if(/snap zoom|punch zoom|punch in/.test(t))return['snapzoom','⚡','Snap Zoom'];
+    if(/headline storm|breaking news/.test(t))return['headlinestorm','📰','Headline Storm'];
     if(/\?|kenapa|bagaimana|tahu tak|pernah|betul ke/.test(t))return['q','❓',short(text)];
     if(/baru-baru|dikejutkan|insiden|tular|berita|breaking|kecoh/.test(t))return['news','📰','Berita Terkini'];
     if(/hai\b|hello|salam|assalamualaikum/.test(t))return['greet','👋',/assalamualaikum/.test(t)?'Assalamualaikum!':'Hai Geng!'];
@@ -947,23 +1329,23 @@ function detect(text,i,n){
   const strongWarn=/\b(amaran|peringatan|nasihat|jangan sesekali|jangan lupa|pentingnya)\b/i.test(text);
   if(strongWarn){const m=classifyCard(text);return['card',m.emoji,m.label[0]+m.label.slice(1).toLowerCase()+': '+short(text)]}
   if(/empty folder|finished reel|the whole setup|setup percuma/.test(t))return['setup','📋','The Whole Setup'];
-  if(/headline storm|breaking news|banner berita/.test(t))return['headlinestorm','📰','Headline Storm'];
-  if(/zoom portal|spotlight bulat/.test(t))return['zoomportal','🎯','Zoom Portal'];
-  if(/growth curve|pertumbuhan|\b\d+(?:\.\d+)?x\b/.test(t))return['growthcurve','📈','Growth Curve'];
-  if(/studio reveal|on air|softbox/.test(t))return['studioreveal','🎙️','Studio Reveal'];
-  if(/paper cutout|kolaj/.test(t))return['papercutout','✂️','Paper Cutout'];
-  if(/magazine cover|kulit majalah|edisi khas/.test(t))return['magazine','🗞️','Magazine Cover'];
-  if(/liquid glass|kaca cecair/.test(t))return['liquidglass','💎','Liquid Glass'];
-  if(/frame break|kaca retak/.test(t))return['framebreak','💥','Frame Break'];
-  if(/digital zoom|viewfinder|kamera 4k/.test(t))return['digizoom','🎥','Digital Zoom'];
-  if(/phone mockup|mockup telefon|demo reels/.test(t))return['phonemock','📱','Phone Mockup'];
-  if(/frame escape|bingkai keluar/.test(t))return['frameescape','🖼️','Frame Escape'];
-  if(/snap zoom|punch zoom|punch in/.test(t))return['snapzoom','⚡','Snap Zoom'];
-  if(/b-roll|timeline v2|overlay/.test(t))return['broll','🎞️','B-roll Overlay'];
-  if(/green screen|chroma key|tukar latar/.test(t))return['greenscreen','🟩','Green Screen'];
-  if(/video mentah|satu prompt|siap edit|3 langkah/.test(t))return['workflow3','🧩','3 Langkah Kerja'];
-  if(/tak buka|tak perlu|potong/.test(t)&&/capcut/.test(t))return['strikeout','🚫','Tak Perlu CapCut'];
-  if(/20\/20|semua siap|senarai efek/.test(t))return['score20','✅','20/20 Efek'];
+  if(/headline storm|breaking news|banner berita|tajuk berita/.test(t))return['headlinestorm','📰','Headline Storm'];
+  if(/zoom portal|spotlight|portal fokus|bulatan fokus/.test(t))return['zoomportal','🎯','Zoom Portal'];
+  if(/growth curve|pertumbuhan|\bgraf\b|\bcarta\b|melonjak|naik mendadak|\b\d+(?:\.\d+)?x\b/.test(t))return['growthcurve','📈','Growth Curve'];
+  if(/studio reveal|on air|softbox|lampu studio|rakaman studio|podcast/.test(t))return['studioreveal','🎙️','Studio Reveal'];
+  if(/paper cutout|kolaj|kertas koyak|guntingan/.test(t))return['papercutout','✂️','Paper Cutout'];
+  if(/magazine cover|kulit majalah|edisi khas|\bmajalah\b|cover editorial/.test(t))return['magazine','🗞️','Magazine Cover'];
+  if(/liquid glass|kaca cecair|glass card|kaca lutsinar/.test(t))return['liquidglass','💎','Liquid Glass'];
+  if(/frame break|kaca retak|plot twist|pecah skrin|\bretak\b/.test(t))return['framebreak','💥','Frame Break'];
+  if(/digital zoom|viewfinder|kamera 4k|af lock|lensa kamera/.test(t))return['digizoom','🎥','Digital Zoom'];
+  if(/phone mockup|mockup telefon|demo reels|skrin telefon|phone 3d|\breels\b/.test(t))return['phonemock','📱','Phone Mockup'];
+  if(/frame escape|bingkai keluar|keluar bingkai/.test(t))return['frameescape','🖼️','Frame Escape'];
+  if(/snap zoom|punch zoom|punch in|zoom cepat|fokus serta-merta/.test(t))return['snapzoom','⚡','Snap Zoom'];
+  if(/b-roll|broll|b roll|timeline v2|susun klip|overlay/.test(t))return['broll','🎞️','B-roll Overlay'];
+  if(/green screen|greenscreen|blue screen|bluescreen|chroma key|tukar latar|latar hijau|latar biru/.test(t))return['greenscreen','🟩','Green Screen'];
+  if(/video mentah|satu prompt|siap edit|3 langkah|tiga langkah|3 step|workflow/.test(t))return['workflow3','🧩','3 Langkah Kerja'];
+  if(/\b(tak perlu|tak buka|tanpa buka|bukan lagi|tinggalkan|potong terus|tak payah)\b/.test(t))return['strikeout','🚫','Tak Perlu'];
+  if(/20\/20|semua siap|senarai efek|20 efek|efek video viral/.test(t))return['score20','✅','20/20 Efek'];
   if(/raw footage|references|exports|tiga folder/.test(t))return['apptree','📁','Struktur Folder'];
   if(/\blocal\b.*\bcloud\b|\bcloud\b.*\blocal\b|mod local/.test(t))return['toggleui','🔀','Cloud ↔ Local'];
   if(/lima tools|5 tools|hab kerja|ekosistem/.test(t))return['hub','🕸️','5 Tools Hab'];
@@ -975,7 +1357,32 @@ function detect(text,i,n){
     const ck=detectClickTarget(text);return['click',ck.emoji,ck.label+': '+short(text)];
   }
   if(a.road)return['road',VE[a.v[0]],VN[a.v[0]]+(a.s[0]?' • '+a.s[0][3]:'')];
-  if(/lokasi|sampai|kedai|mall|intermark|klcc|bangunan|alamat|hospital|stesen|ke sana/.test(t))return['location','📍',short(text)];
+  if(/\b(bangunan|bandar|pencakar langit|menara|pejabat|hartanah|skyline)\b/.test(t))return['city3d','🏢','Bandar 3D'];
+  if(/\b(ruangan pilihan|pilih pakej|menu pilihan|pilih mod|tiga pilihan)\b/.test(t))return['menu3d','🎛️','Pilihan 3D'];
+  if(/\b(folder 3d|buka folder|susun fail|arkib dokumen)\b/.test(t))return['folder3d','📁','Folder 3D'];
+  if(/\b(parcel 3d|kotak bungkusan|kotak kurier|packing|bungkus order)\b/.test(t))return['parcel3d','📦','Parcel 3D'];
+  if(/\b(telefon 3d|titanium|phone 3d)\b/.test(t))return['phone3d','📱','Telefon 3D'];
+  if(/\b(butang 3d|suis taktil|tekan mula|aktifkan sistem)\b/.test(t))return['button3d','🔘','Butang 3D'];
+  if(/\b(peta 3d|pin lokasi|navigasi 3d)\b/.test(t))return['map3d','📍','Peta 3D'];
+  if(/\b(carta bar|graf bar|statistik jualan|banding hasil)\b/.test(t))return['bars3d','📊','Carta Bar 3D'];
+  if(/\b(syiling|emas|untung|pulangan|profit|roi)\b/.test(t))return['coin3d','🪙','Syiling 3D'];
+  if(/\b(lapisan 3d|isometrik|tiga lapisan)\b/.test(t))return['layers3d','🗂️','Lapisan 3D'];
+  if(/\b(kiub|cube|4 ciri|empat ciri)\b/.test(t))return['cube3d','🧊','Kiub 3D'];
+  if(/\b(suis 3d|auto manual|tukar mod)\b/.test(t))return['switch3d','🔀','Suis 3D'];
+  // --- 16 Teks Kinetik 3D Realistik (auto-kalibrasi daripada transkrip) ---
+  if(/\b(\d+(?:[.,]\d+)?\s*(?:x|%|kali|k|juta|ribu|rb))\b/i.test(text)&&/(laju|cepat|jimat|untung|naik|lebih|kadar|skor|hasil|view|sales|order)/i.test(text))return['kt_counter','🔢',short(text)];
+  if(/\b(jangan skip|berhenti|stop!|tunggu dulu|wajib tengok)\b/i.test(text))return['kt_slam','🛑',short(text)];
+  if(/\b(amaran|hati-hati|bahaya|jangan buat|silap besar|elakkan)\b/i.test(text))return['kt_swing','⚠️',short(text)];
+  if(/\b(tip\s*#?\d+|tips\s*#?\d+|nota\s*#?\d+|petua)\b/i.test(text))return['kt_popup','💡',short(text)];
+  if(/\b(terkini|tergempar|berita|update|pengumuman|viral hari ini)\b/i.test(text))return['kt_collage','📰',short(text)];
+  if(/\b(eksklusif|ekslusif|terhad|sekarang sahaja|hari ini sahaja)\b/i.test(text))return['kt_accordion','✨',short(text)];
+  if(/\b(rahsia|pro tip|strategi|formula|cheat code)\b/i.test(text))return['kt_ribbon','🏷️',short(text)];
+  if(/\b(glitch|ralat|rosak|error|crash|bug|pelik)\b/i.test(text))return['kt_glitch','⚡',short(text)];
+  if(/\b(fokus|penting|ingat|kunci|utama)\b/i.test(text)&&text.split(/\s+/).length<=8)return['kt_flip','🎯',short(text)];
+  if(/\b(naik taraf|upgrade|generasi|masa depan|evolusi)\b/i.test(text))return['kt_crawl','🚀',short(text)];
+  if(/\b(padu|mantap|gempak|power|meletup|boom)\b/i.test(text))return['kt_extrude','🔥',short(text)];
+  if(/\b(ai|automatik|bot|sistem|algoritma)\b/i.test(text)&&text.split(/\s+/).length<=9)return['kt_orbit','🪐',short(text)];
+  if(/\blokasi\b|kedai|mall|intermark|klcc|bangunan|alamat|hospital|stesen|ke sana/.test(t))return['location','📍',short(text)];
   if(/(langkah|tip|cara|sebab|perkara|rahsia)/.test(t)&&cnum(t))return['count','🔢',short(text)];
   if(/fokus|pandangan|kiri|kanan|radar|360|imbas/.test(t))return['radar','👀','Imbasan 360°'];
   if(hasCardCue(text)){const m=classifyCard(text);return['card',m.emoji,m.label[0]+m.label.slice(1).toLowerCase()+': '+short(text)]}
@@ -1002,7 +1409,7 @@ function balanceScenes(list){
       }
       runNonCard=0;
     }else if(!isEdge){
-      const PROTECTED=new Set(['setup','apptree','stack3d','timeline','hub','ctafollow','toggleui','deploy','confirm','headlinestorm','zoomportal','growthcurve','studioreveal','papercutout','magazine','liquidglass','framebreak','digizoom','phonemock','frameescape','snapzoom','broll','greenscreen','workflow3','strikeout','score20']);
+      const PROTECTED=new Set(['city3d','menu3d','folder3d','parcel3d','phone3d','button3d','map3d','bars3d','coin3d','layers3d','cube3d','switch3d','kt_extrude','kt_flip','kt_ribbon','kt_split','kt_cylinder','kt_swing','kt_slam','kt_dual','kt_domino','kt_collage','kt_crawl','kt_accordion','kt_orbit','kt_glitch','kt_popup','kt_counter','road','click','setup','apptree','stack3d','timeline','hub','ctafollow','toggleui','deploy','confirm','headlinestorm','zoomportal','growthcurve','studioreveal','papercutout','magazine','liquidglass','framebreak','digizoom','phonemock','frameescape','snapzoom','broll','greenscreen','workflow3','strikeout','score20']);
       runNonCard++;
       // Jika sudah 3 visual situasi berturut-turut dan ada unsur peringatan/amaran/nasihat, jadikan kad (jangan timpa babak khas)
       if(runNonCard>=3&&hasCardCue(s.caption)&&!PROTECTED.has(s.type)){
@@ -1060,7 +1467,7 @@ function veh(k,c,lb){
 const VC={truck:'#f97316',bus:'#2563eb',van:'#e2e8f0',bike:'#22c55e',car:'#ef4444'};
 function roadSVG(a,P){
   const night=has(a,'night'),rain=has(a,'rain'),main=a.v[0]||'car',sec=a.v[1]||'car',br=a.b[0];
-  const col=k=>br&&VB.includes(br[0])&&k===main?br[2]:(VC[k]||'#ef4444');
+  const col=k=>{let c=br&&VB.includes(br[0])&&k===main?br[2]:(VC[k]||'#ef4444');if(phone.classList.contains('stage-green')&&/#(22c55e|10b981|34d399|00b14f|16a34a)/i.test(c))c='#f59e0b';if(phone.classList.contains('stage-blue')&&/#(2563eb|3b82f6|1d4ed8)/i.test(c))c='#fbbf24';return c;};
   const lb=VB.includes(br&&br[0])?br[0].slice(0,9):(has(a,'parcel')&&(main==='van'||main==='truck')?'KURIER':'');
   const sky=night?['#020617','#1e1b4b']:has(a,'day')?['#38bdf8','#e0f2fe']:['#1e293b','#c2410c'];
   let g=`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient><clipPath id="rc"><rect width="300" height="180" rx="12"/></clipPath></defs><g clip-path="url(#rc)"><rect width="300" height="180" fill="url(#sk)"/>`;
@@ -1087,7 +1494,7 @@ function roadSVG(a,P){
 
 /* ---------- Babak SVG ---------- */
 const S=b=>`<svg viewBox="0 0 300 180" preserveAspectRatio="xMidYMid meet" class="enter w-full h-full">${b}</svg>`;
-const W=(svg,a)=>`<div class="w-full h-full flex flex-col">${a?chips(a):''}<div class="flex-1 min-h-0">${svg}</div></div>`;
+const W=(svg,a)=>`<div class="w-full h-full flex flex-col justify-center gap-0.5">${a?chips(a):''}<div class="flex-1 min-h-0 w-full flex items-center justify-center">${svg}</div></div>`;
 /* ---------- Visual Klik Objek Dinamik (Corak Kad Bersepadu 2.6s) ---------- */
 const CLICK_DONE={folder:'DIBUKA',file:'DISEMAK',download:'DIMUAT TURUN',upload:'DIMUAT NAIK',save:'DISIMPAN',settings:'DIBUKA',search:'DIJUMPAI',share:'DIKONGSI',like:'DISUKAI',subscribe:'DILANGGAN',comment:'DIHANTAR',cart:'DITAMBAH',link:'DISALIN',video:'DIMAINKAN',mail:'DIBUKA',calendar:'DIJADUAL',lock:'DIKUNCI',button:'DIKLIK'};
 function clickVisual(sc,P){
@@ -1148,18 +1555,18 @@ function clickVisual(sc,P){
     <circle class="fhit" cx="${hx}" cy="${hy}" r="6" fill="none" stroke="#34d399" stroke-width="2" style="animation-delay:.08s"/>
     <g transform="translate(${hx},${hy})"><g class="fcur"><path d="M0 0L0 21 5.6 15.8 10.2 24 13.6 22.2 9 14.2 16.2 13.6Z" fill="#fff" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round"/></g></g>`;
 
-  return`<div class="w-full h-full flex items-center justify-center p-2">
-    <div class="click-card w-full max-w-[282px] px-3 py-2.5 flex flex-col gap-1.5">
+  return`<div class="w-full h-full flex items-center justify-center px-1 py-0.5">
+    <div class="click-card w-full max-w-[292px] px-3 py-2 flex flex-col gap-1">
       <div class="relative z-10 flex items-center justify-between gap-2">
         <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[8.5px] font-black tracking-wider uppercase" style="background:${P.bg};border:1px solid ${P.a};color:${P.b}">${dIcon(CLICK_DI[ck.kind]||'cursor',11,P.b,2.4)} ${ck.label}</span>
         <span class="ck-badge inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[8.5px] font-black tracking-wider uppercase bg-emerald-500/20 border border-emerald-400 text-emerald-300">${dIcon('check',10,'#6ee7b7',3)} ${done}</span>
       </div>
-      <div class="relative z-10 h-[92px] w-full flex items-center justify-center">
-        <svg viewBox="0 0 300 94" class="w-full h-full overflow-visible">${art}${cursorLayer}</svg>
+      <div class="relative z-10 h-[76px] w-full flex items-center justify-center">
+        <svg viewBox="0 0 300 94" preserveAspectRatio="xMidYMid meet" class="w-full h-full overflow-visible">${art}${cursorLayer}</svg>
       </div>
-      <div class="relative z-10 border-t border-slate-700/80 pt-1.5 text-center">
-        <div class="text-[11px] font-black text-white leading-tight truncate">${T}</div>
-        <div class="text-[9.5px] text-slate-300 leading-tight truncate mt-0.5">${sub}</div>
+      <div class="relative z-10 border-t border-slate-700/80 pt-1 text-center">
+        <div class="text-[10.5px] font-black text-white leading-tight truncate">${T}</div>
+        <div class="text-[9px] text-slate-300 leading-tight truncate mt-0.5">${sub}</div>
       </div>
     </div>
   </div>`;
@@ -1296,12 +1703,12 @@ function appMockupHTML(sc,a,P){
   if(lay==='compare'){
     const b2=bs[1]||['Pilihan Lain',null,'#64748b'];
     return`<div class="enter w-full h-full flex items-center justify-center p-2 gap-2">
-      <div class="flex-1 h-full max-h-[126px] rounded-2xl border p-2 flex flex-col items-center justify-center gap-1.5" style="background:linear-gradient(160deg,${col}26,#0f172a);border-color:${col}">
+      <div class="flex-1 h-full max-h-[108px] rounded-2xl border p-1.5 flex flex-col items-center justify-center gap-1" style="background:linear-gradient(160deg,${col}26,#0f172a);border-color:${col}">
         <div class="ifl">${icon(main[0],42)}</div>
         <span class="text-[10px] font-black text-white text-center leading-tight">${esc(main[0])}</span>
       </div>
       <div class="shrink-0 w-9 h-9 rounded-full flex items-center justify-center font-anton text-[14px] text-slate-950 shadow-xl pop" style="background:${P.b}">VS</div>
-      <div class="flex-1 h-full max-h-[126px] rounded-2xl border p-2 flex flex-col items-center justify-center gap-1.5" style="background:linear-gradient(160deg,${b2[2]}26,#0f172a);border-color:${b2[2]}">
+      <div class="flex-1 h-full max-h-[108px] rounded-2xl border p-1.5 flex flex-col items-center justify-center gap-1" style="background:linear-gradient(160deg,${b2[2]}26,#0f172a);border-color:${b2[2]}">
         <div class="ifl" style="animation-delay:.3s">${bs[1]?icon(b2[0],42):dIcon('sparkles',34,b2[2],2)}</div>
         <span class="text-[10px] font-black text-white text-center leading-tight">${esc(b2[0])}</span>
       </div>
@@ -1644,7 +2051,7 @@ function apptreeHTML(sc,P){
 }
 function stack3dHTML(sc,P){
   return`<div class="enter w-full h-full flex flex-col items-center justify-center p-1 gap-1">
-    <svg viewBox="0 0 300 142" class="w-full h-[126px] overflow-visible">
+    <svg viewBox="0 0 300 142" preserveAspectRatio="xMidYMid meet" class="w-full h-[106px] overflow-visible">
       <g transform="translate(150,92)">
         <g class="pop" style="animation-delay:.05s"><polygon points="-78,10 0,-18 78,10 0,38" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><text y="14" text-anchor="middle" font-size="8.5" font-weight="800" fill="#475569">Cut &amp; Timeline</text></g>
         <g transform="translate(0,-22)"><g class="pop" style="animation-delay:.22s"><polygon points="-78,10 0,-18 78,10 0,38" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/><path d="M-40 10h8l4-8 6 16 6-12 5 8 5-4h26" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/></g></g>
@@ -1740,7 +2147,7 @@ function headlineStormHTML(sc,P){
   const T=esc((sc.title||parts[0]||'TERKINI').slice(0,24)).toUpperCase();
   const L2=esc((parts[1]||sc.caption||T).slice(0,38)).toUpperCase();
   const L3=esc((parts[2]||vKeyword(sc)).slice(0,34)).toUpperCase();
-  return`<div class="enter relative w-full h-full flex flex-col items-center justify-center gap-2 overflow-hidden p-2 rounded-2xl bg-slate-950/75 border border-slate-700/60">
+  return`<div class="enter relative w-full h-full flex flex-col items-center justify-center gap-1 overflow-hidden p-1.5 rounded-2xl bg-slate-950/75 border border-slate-700/60">
     <div class="hs-l w-[112%] flex items-center bg-slate-900 border border-slate-700 py-1 px-3 shadow-lg">
       <span class="px-1.5 py-0.5 rounded bg-red-600 text-white text-[8px] font-black tracking-wider mr-2 shrink-0 blink">LIVE</span>
       <span class="text-[10px] font-black text-white truncate">${T}</span>
@@ -1760,11 +2167,11 @@ function zoomPortalHTML(sc,P){
   const sub=esc(vKeyword(sc).toUpperCase().slice(0,16));
   const z=esc(vStat(sc,'1.8X'));
   return`<div class="enter relative w-full h-full flex flex-col items-center justify-center overflow-hidden rounded-2xl" style="background:radial-gradient(circle at 50% 48%,rgba(15,23,42,.2) 0%,rgba(2,6,23,.94) 62%)">
-    <div class="portal-ring relative w-28 h-28 rounded-full border-[4px] flex flex-col items-center justify-center text-center p-2" style="border-color:${P.a};background:radial-gradient(circle,rgba(251,191,36,.18),rgba(15,23,42,.82) 72%)">
+    <div class="portal-ring relative w-20 h-20 rounded-full border-[3px] flex flex-col items-center justify-center text-center p-1.5" style="border-color:${P.a};background:radial-gradient(circle,rgba(251,191,36,.18),rgba(15,23,42,.82) 72%)">
       <span class="text-[7.5px] mono uppercase tracking-widest truncate max-w-[84px]" style="color:${P.b}">${sub}</span>
       <span class="text-xs font-black text-white leading-tight mt-0.5 line-clamp-2">${T}</span>
     </div>
-    <span class="mt-3 px-2.5 py-0.5 rounded-full text-[8.5px] font-bold bg-slate-950/90 border border-slate-700 text-slate-200 mono">${esc(sub)} &bull; ${z}</span>
+    <span class="mt-1.5 px-2 py-0.5 rounded-full text-[8px] font-bold bg-slate-950/90 border border-slate-700 text-slate-200 mono">${esc(sub)} &bull; ${z}</span>
   </div>`;
 }
 function growthCurveHTML(sc,P){
@@ -1791,8 +2198,8 @@ function studioRevealHTML(sc,P){
   const sub=esc((sc.caption||'').slice(0,36));
   const badge=esc((vKeyword(sc)||'LIVE').toUpperCase().slice(0,12));
   return`<div class="enter relative w-full h-full flex flex-col items-center justify-center overflow-hidden rounded-2xl border border-slate-700/80 px-3" style="background:radial-gradient(circle at 50% 45%,rgba(251,191,36,.16),#090d16 74%)">
-    <div class="softbox absolute left-3 top-6 bottom-6 w-10 rounded-lg border-2 border-amber-200/80" style="background:linear-gradient(180deg,#fef3c7,#fde68a 55%,#f59e0b);box-shadow:0 0 32px rgba(251,191,36,.55)"></div>
-    <div class="softbox absolute right-3 top-6 bottom-6 w-10 rounded-lg border-2 border-amber-200/80" style="background:linear-gradient(180deg,#fef3c7,#fde68a 55%,#f59e0b);box-shadow:0 0 32px rgba(251,191,36,.55);animation-delay:.6s"></div>
+    <div class="softbox absolute left-2 top-3 bottom-3 w-7 rounded-lg border-2 border-amber-200/80" style="background:linear-gradient(180deg,#fef3c7,#fde68a 55%,#f59e0b);box-shadow:0 0 32px rgba(251,191,36,.55)"></div>
+    <div class="softbox absolute right-2 top-3 bottom-3 w-7 rounded-lg border-2 border-amber-200/80" style="background:linear-gradient(180deg,#fef3c7,#fde68a 55%,#f59e0b);box-shadow:0 0 32px rgba(251,191,36,.55);animation-delay:.6s"></div>
     <div class="relative z-10 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600/95 border border-red-300 text-white text-[9.5px] font-black tracking-widest shadow-lg mb-2"><span class="w-2 h-2 rounded-full bg-white rec-dot"></span>ON AIR &bull; ${badge}</div>
     <div class="relative z-10 px-3 py-1.5 rounded-lg bg-slate-950/88 border border-slate-700 text-center max-w-[180px]">
       <div class="text-xs font-extrabold text-white truncate">${T}</div>
@@ -1848,7 +2255,7 @@ function liquidGlassHTML(sc,P){
   const C=esc((sc.caption||'').slice(0,58));
   const tag=esc(vKeyword(sc).toUpperCase().slice(0,16));
   return`<div class="enter relative w-full h-full flex items-center justify-center overflow-hidden rounded-2xl p-3" style="background:radial-gradient(circle at 20% 25%,${P.a}55,transparent 48%),radial-gradient(circle at 82% 78%,${P.c}55,transparent 48%),#0b1224">
-    <div class="relative w-full max-w-[260px] rounded-2xl p-3.5 overflow-hidden text-center" style="background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.42);backdrop-filter:blur(14px);box-shadow:0 16px 38px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.55)">
+    <div class="v20-card relative w-full max-w-[252px] rounded-2xl p-2.5 overflow-hidden text-center" style="background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.42);backdrop-filter:blur(14px);box-shadow:0 16px 38px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.55)">
       <div class="glass-sheen pointer-events-none absolute inset-y-0 w-16 bg-gradient-to-r from-transparent via-white/40 to-transparent"></div>
       <div class="relative z-10 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/15 border border-white/35 text-[8px] font-black text-white uppercase tracking-widest mb-1">${tag}</div>
       <div class="relative z-10 text-base font-black text-white drop-shadow leading-tight">${T}</div>
@@ -1907,7 +2314,7 @@ function phoneMockHTML(sc,P){
   const C=esc((sc.caption||'').slice(0,48));
   const hdr=esc(vKeyword(sc).toUpperCase().slice(0,12));
   return`<div class="enter kin-stage w-full h-full flex items-center justify-center overflow-hidden p-1.5">
-    <div class="phone-3d w-[112px] h-[158px] rounded-[20px] bg-slate-950 border-[3px] border-slate-500 shadow-2xl p-1.5 flex flex-col justify-between relative">
+    <div class="phone-3d w-[98px] h-[132px] rounded-[18px] bg-slate-950 border-[3px] border-slate-500 shadow-2xl p-1 flex flex-col justify-between relative">
       <div class="mx-auto w-10 h-2 rounded-full bg-slate-800"></div>
       <div class="flex-1 my-1 rounded-[12px] p-2 flex flex-col justify-between text-white" style="background:linear-gradient(155deg,${P.a}cc,${P.c}66,#0f172a)">
         <div class="text-[7px] font-black uppercase tracking-wider opacity-90 truncate">${hdr}</div>
@@ -1927,7 +2334,7 @@ function frameEscapeHTML(sc,P){
     <svg viewBox="0 0 300 180" preserveAspectRatio="xMidYMid meet" class="absolute inset-0 w-full h-full pointer-events-none">
       ${[[32,26],[262,36],[48,142],[248,146],[120,22],[196,158],[28,84],[274,94]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%2?2.2:1.4}" fill="#fff" opacity="${i%2?.85:.45}" class="blink" style="animation-delay:${i*.25}s"/>`).join('')}
     </svg>
-    <div class="relative z-10 w-[86%] h-[78%] rounded-2xl border-[3px] border-white/95 flex flex-col items-center justify-end pb-3 px-2 shadow-2xl" style="background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(15,23,42,.55))">
+    <div class="v20-card relative z-10 w-[86%] h-[82%] rounded-2xl border-[3px] border-white flex flex-col items-center justify-end pb-2 px-2 shadow-2xl" style="background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(15,23,42,.55))">
       <span class="text-[7.5px] font-black uppercase tracking-widest mb-1" style="color:${P.b}">${tag}</span>
       <div class="px-3 py-1 rounded-full bg-white text-slate-950 text-[10px] font-black shadow-lg -mb-1 text-center max-w-[95%] truncate">${T}</div>
     </div>
@@ -1973,7 +2380,7 @@ function greenScreenHTML(sc,P){
   const tag=esc(vKeyword(sc).toUpperCase().slice(0,16));
   return`<div class="enter relative w-full h-full overflow-hidden rounded-2xl border border-emerald-400/50 bg-[#00e640]">
     <div class="gs-reveal absolute inset-0 flex items-end justify-center" style="background:linear-gradient(180deg,#1e1b4b 0%,#7e22ce 45%,#fb7185 78%,#fbbf24 100%)">
-      <svg viewBox="0 0 300 90" preserveAspectRatio="xMidYMax slice" class="w-full h-24">
+      <svg viewBox="0 0 300 90" preserveAspectRatio="xMidYMid meet" class="w-full h-20">
         <path d="M0 90V52H22V32H44V58H62V20H88V52H112V38H142V60H168V14H196V48H222V28H252V56H278V34H300V90Z" fill="#0f172a"/>
       </svg>
     </div>
@@ -1985,7 +2392,7 @@ function greenScreenHTML(sc,P){
 }
 function workflow3HTML(sc,P){
   const parts=vSplit(sc.caption||sc.title,3);
-  const cols=['#f97316','#3b82f6','#10b981'];
+  const cols=phone.classList.contains('stage-green')?['#f97316','#38bdf8','#a855f7']:phone.classList.contains('stage-blue')?['#f97316','#fbbf24','#10b981']:['#f97316','#3b82f6','#10b981'];
   const badges=['MULA','PROSES','✓ SIAP'];
   return`<div class="enter w-full h-full flex items-center justify-center px-1.5">
     <div class="grid grid-cols-3 gap-1.5 w-full">
@@ -2003,7 +2410,7 @@ function strikeOutHTML(sc,P){
   const a=analyze(sc.caption||'');
   const mainWord=esc((a.b.length?a.b[0][0]:vKeyword(sc)||sc.title||'LAMA').slice(0,18));
   const C=esc((sc.caption||'').slice(0,52));
-  return`<div class="enter relative w-full h-full flex flex-col items-center justify-center p-3 text-center rounded-2xl bg-slate-950/80 border border-slate-700/70">
+  return`<div class="enter relative w-full h-full flex flex-col items-center justify-center px-2.5 py-1.5 text-center rounded-2xl bg-slate-950/80 border border-slate-700/70">
     <span class="text-[8.5px] font-bold uppercase tracking-widest text-slate-400 mb-1.5">TIDAK LAGI PERLU</span>
     <div class="relative inline-block px-3 py-1">
       <span class="text-3xl font-black text-white tracking-tight">${mainWord}</span>
@@ -2026,6 +2433,163 @@ function score20HTML(sc,P){
     </div>
     ${tot>12?`<div class="text-[6.5px] mono text-slate-400 text-right mt-0.5">+${tot-12} babak lagi disemak</div>`:''}
   </div>`;
+}
+/* ---------- 12 Ilustrasi Objek 3D Realistik (zero-emoji, chroma-safe) ---------- */
+function real3DHTML(kind,sc,P){
+  const T=esc((sc.title||short(sc.caption||'STUDIO')).slice(0,22)).toUpperCase();
+  const num=(sc.caption||'').match(/\b\d+(?:\.\d+)?\s*(?:x|%|k|juta|rb|ribu|ringgit|rm)\b/i);
+  const statVal=esc((num?num[0]:'7.1x').toUpperCase().slice(0,8));
+  const rawPts=(sc.caption||'').split(/[,.;:]+/).map(s=>s.trim()).filter(s=>s.length>2);
+  const p1=esc((rawPts[0]||'Pakej Pantas').slice(0,22));
+  const p2=esc((rawPts[1]||'Pakej Jimat').slice(0,22));
+  const p3=esc((rawPts[2]||'Pakej Pro HD').slice(0,22));
+  const wrap=b=>`<div class="enter r3d-stage">${b}</div>`;
+  switch(kind){
+  case'city3d':return wrap(`<svg viewBox="0 0 260 180" class="r3d-bld" style="width:94%;height:94%">
+    <defs>
+      <linearGradient id="r3bT" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#475569"/><stop offset="100%" stop-color="#1e293b"/></linearGradient>
+      <linearGradient id="r3bBF" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="45%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0c4a6e"/></linearGradient>
+      <linearGradient id="r3bBS" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0369a1"/><stop offset="100%" stop-color="#082f49"/></linearGradient>
+      <linearGradient id="r3bOF" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fdba74"/><stop offset="45%" stop-color="#f97316"/><stop offset="100%" stop-color="#9a3412"/></linearGradient>
+      <linearGradient id="r3bOS" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c2410c"/><stop offset="100%" stop-color="#431407"/></linearGradient>
+      <linearGradient id="r3bSF" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#64748b"/><stop offset="100%" stop-color="#1e293b"/></linearGradient>
+      <linearGradient id="r3wG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient>
+    </defs>
+    <polygon points="18,144 130,112 242,144 130,174" fill="url(#r3bT)" stroke="#f8fafc" stroke-width="2.6" stroke-linejoin="round"/>
+    <polygon points="18,144 130,174 130,164 18,136" fill="#0f172a" stroke="#f8fafc" stroke-width="2" stroke-linejoin="round"/>
+    <g stroke="#f8fafc" stroke-width="2" stroke-linejoin="round"><polygon points="52,72 88,62 88,134 52,142" fill="url(#r3bSF)"/><polygon points="88,62 110,70 110,140 88,134" fill="#0f172a"/><polygon points="52,72 74,56 110,70 88,62" fill="#94a3b8"/></g>
+    <g fill="url(#r3wG)"><rect x="60" y="82" width="7" height="10" rx="1.5"/><rect x="73" y="79" width="7" height="10" rx="1.5"/><rect x="60" y="99" width="7" height="10" rx="1.5"/><rect x="73" y="96" width="7" height="10" rx="1.5"/><rect x="60" y="116" width="7" height="10" rx="1.5"/></g>
+    <g stroke="#f8fafc" stroke-width="2.4" stroke-linejoin="round"><polygon points="94,30 144,16 144,132 94,146" fill="url(#r3bBF)"/><polygon points="144,16 178,28 178,140 144,132" fill="url(#r3bBS)"/><polygon points="94,30 128,12 178,28 144,16" fill="#bae6fd"/><line x1="136" y1="22" x2="136" y2="6" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round"/><circle cx="136" cy="5" r="3" fill="#ef4444" stroke="#fff" stroke-width="1.2"/></g>
+    <polygon points="98,38 140,26 140,42 98,54" fill="#e0f2fe" opacity=".32"/>
+    <g fill="#fef9c3"><rect x="103" y="42" width="10" height="10" rx="1.5"/><rect x="120" y="37" width="10" height="10" rx="1.5"/><rect x="103" y="60" width="10" height="10" rx="1.5"/><rect x="120" y="55" width="10" height="10" rx="1.5"/><rect x="103" y="78" width="10" height="10" rx="1.5"/><rect x="120" y="73" width="10" height="10" rx="1.5"/><rect x="103" y="96" width="10" height="10" rx="1.5"/><rect x="120" y="91" width="10" height="10" rx="1.5"/></g>
+    <g stroke="#f8fafc" stroke-width="2.3" stroke-linejoin="round"><polygon points="154,68 198,58 198,140 154,150" fill="url(#r3bOF)"/><polygon points="198,58 222,68 222,146 198,140" fill="url(#r3bOS)"/><polygon points="154,68 178,50 222,68 198,58" fill="#fed7aa"/></g>
+    <g fill="#fff7ed"><rect x="163" y="76" width="10" height="12" rx="1.5"/><rect x="180" y="72" width="10" height="12" rx="1.5"/><rect x="163" y="96" width="10" height="12" rx="1.5"/><rect x="180" y="92" width="10" height="12" rx="1.5"/><rect x="163" y="116" width="10" height="12" rx="1.5"/><rect x="180" y="112" width="10" height="12" rx="1.5"/></g>
+    <polygon points="112,146 146,136 146,154 112,164" fill="#1e293b" stroke="#f8fafc" stroke-width="2" stroke-linejoin="round"/><polygon points="118,149 140,143 140,152 118,158" fill="#fbbf24"/>
+  </svg>`);
+  case'menu3d':return wrap(`<svg viewBox="0 0 260 180" class="r3d-tilt" style="width:94%;height:94%">
+    <defs><linearGradient id="r3pBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#0b1224"/></linearGradient><linearGradient id="r3cG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fb923c"/><stop offset="100%" stop-color="#c2410c"/></linearGradient></defs>
+    <rect x="26" y="16" width="212" height="154" rx="20" fill="#020617" stroke="#64748b" stroke-width="2"/>
+    <rect x="20" y="10" width="212" height="154" rx="20" fill="url(#r3pBg)" stroke="#f8fafc" stroke-width="2.6"/>
+    <rect x="34" y="20" width="120" height="7" rx="3.5" fill="#94a3b8"/><circle cx="204" cy="23.5" r="4" fill="#ef4444"/><circle cx="216" cy="23.5" r="4" fill="#fbbf24"/>
+    <rect x="34" y="36" width="184" height="28" rx="10" stroke-width="2" style="animation:r3dOpt1 3.6s ease infinite"/><circle cx="50" cy="50" r="6" fill="#38bdf8" stroke="#fff" stroke-width="1.5"/><text x="64" y="54" fill="#fff" font-size="10.5" font-weight="800">${p1}</text>
+    <rect x="34" y="70" width="184" height="28" rx="10" stroke-width="2" style="animation:r3dOpt2 3.6s ease infinite"/><circle cx="50" cy="84" r="6" fill="#fb923c" stroke="#fff" stroke-width="1.5"/><text x="64" y="88" fill="#fff" font-size="10.5" font-weight="800">${p2}</text>
+    <rect x="34" y="104" width="184" height="28" rx="10" stroke-width="2" style="animation:r3dOpt3 3.6s ease infinite"/><circle cx="50" cy="118" r="6" fill="#a78bfa" stroke="#fff" stroke-width="1.5"/><text x="64" y="122" fill="#fff" font-size="10.5" font-weight="800">${p3}</text>
+    <g class="r3d-btn"><rect x="34" y="140" width="184" height="19" rx="9.5" fill="#7c2d12"/><rect x="34" y="136" width="184" height="19" rx="9.5" fill="url(#r3cG)" stroke="#fff" stroke-width="2"/><text x="126" y="149.5" text-anchor="middle" fill="#fff" font-size="10" font-weight="900" letter-spacing=".06em">TERUSKAN →</text></g>
+  </svg>`);
+  case'folder3d':return wrap(`<svg viewBox="0 0 240 180" class="r3d-gentle" style="width:92%;height:94%">
+    <defs><linearGradient id="r3fB" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/></linearGradient><linearGradient id="r3fF" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fde047"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#d97706"/></linearGradient><linearGradient id="r3dP" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#e2e8f0"/></linearGradient></defs>
+    <path d="M36 46 Q36 34 48 34 H96 Q104 34 109 42 L116 52 H194 Q206 52 206 64 V142 Q206 154 194 154 H48 Q36 154 36 142 Z" fill="url(#r3fB)" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+    <g style="animation:r3dDoc 2.8s ease-in-out infinite"><rect x="64" y="42" width="118" height="92" rx="8" fill="#cbd5e1" stroke="#0f172a" stroke-width="2" transform="rotate(-4 123 88)"/><rect x="58" y="36" width="122" height="96" rx="8" fill="url(#r3dP)" stroke="#0f172a" stroke-width="2.4"/><rect x="72" y="50" width="44" height="8" rx="4" fill="#0284c7"/><rect x="72" y="66" width="90" height="5" rx="2.5" fill="#94a3b8"/><rect x="72" y="77" width="76" height="5" rx="2.5" fill="#94a3b8"/><rect x="72" y="88" width="84" height="5" rx="2.5" fill="#cbd5e1"/><rect x="134" y="48" width="32" height="12" rx="6" fill="#f97316"/></g>
+    <g style="transform-origin:120px 154px;animation:r3dFlap 2.8s ease-in-out infinite"><path d="M28 76 Q30 66 42 66 H200 Q212 66 210 76 L200 144 Q198 154 186 154 H54 Q42 154 40 144 Z" fill="url(#r3fF)" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M40 76 H198" stroke="#fef9c3" stroke-width="3.5" stroke-linecap="round" opacity=".75"/><rect x="82" y="102" width="76" height="18" rx="9" fill="#92400e" stroke="#fef3c7" stroke-width="1.5"/><text x="120" y="114.5" text-anchor="middle" fill="#fef9c3" font-size="8.5" font-weight="900">PROJEK</text></g>
+  </svg>`);
+  case'parcel3d':return wrap(`<svg viewBox="0 0 240 180" class="r3d-float" style="width:92%;height:94%">
+    <defs><linearGradient id="r3xT" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fde68a"/><stop offset="100%" stop-color="#d97706"/></linearGradient><linearGradient id="r3xL" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/></linearGradient><linearGradient id="r3xR" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#b45309"/><stop offset="100%" stop-color="#78350f"/></linearGradient></defs>
+    <polygon points="120,20 202,58 120,96 38,58" fill="url(#r3xT)" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="38,58 120,96 120,160 38,122" fill="url(#r3xL)" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="120,96 202,58 202,122 120,160" fill="url(#r3xR)" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="78,39 98,30 176,68 158,78" fill="#fef3c7" stroke="#92400e" stroke-width="1.4" stroke-linejoin="round"/>
+    <polygon points="158,78 176,68 176,94 158,103" fill="#fde68a" stroke="#92400e" stroke-width="1.4" stroke-linejoin="round"/>
+    <polygon points="56,88 102,109 102,135 56,114" fill="#ffffff" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
+    <line x1="63" y1="98" x2="94" y2="112" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/><line x1="63" y1="106" x2="88" y2="117" stroke="#f97316" stroke-width="3" stroke-linecap="round"/><line x1="63" y1="113" x2="82" y2="122" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
+    <polygon points="146,118 168,108 168,128 146,138" fill="#dc2626" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M157 128 V116 M152 120 L157 115 L162 120" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`);
+  case'phone3d':return wrap(`<svg viewBox="0 0 220 180" class="r3d-tilt" style="width:92%;height:94%">
+    <defs><linearGradient id="r3phF" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#94a3b8"/><stop offset="50%" stop-color="#475569"/><stop offset="100%" stop-color="#1e293b"/></linearGradient><linearGradient id="r3phS" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fb923c"/><stop offset="55%" stop-color="#ec4899"/><stop offset="100%" stop-color="#4f46e5"/></linearGradient></defs>
+    <rect x="66" y="14" width="96" height="156" rx="22" fill="#0f172a" stroke="#cbd5e1" stroke-width="2.5"/>
+    <rect x="60" y="10" width="96" height="156" rx="22" fill="url(#r3phF)" stroke="#f8fafc" stroke-width="2.8"/>
+    <rect x="67" y="17" width="82" height="142" rx="16" fill="url(#r3phS)" stroke="#0f172a" stroke-width="2"/>
+    <polygon points="71,22 128,22 71,92" fill="#ffffff" opacity=".2"/>
+    <rect x="92" y="22" width="32" height="8" rx="4" fill="#020617"/>
+    <circle cx="108" cy="86" r="20" fill="#0b1224" stroke="#fff" stroke-width="2.6"/><path d="M103 77 L119 86 L103 95 Z" fill="#fff"/>
+    <rect x="78" y="120" width="60" height="7" rx="3.5" fill="#fff"/><rect x="86" y="132" width="44" height="5" rx="2.5" fill="#fde68a"/>
+  </svg>`);
+  case'button3d':return wrap(`<svg viewBox="0 0 240 180" style="width:92%;height:94%">
+    <defs><linearGradient id="r3padT" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#334155"/><stop offset="100%" stop-color="#0f172a"/></linearGradient><linearGradient id="r3capG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fb923c"/><stop offset="50%" stop-color="#f97316"/><stop offset="100%" stop-color="#c2410c"/></linearGradient></defs>
+    <rect x="34" y="42" width="172" height="114" rx="24" fill="#020617" stroke="#64748b" stroke-width="2.5"/>
+    <rect x="34" y="30" width="172" height="112" rx="24" fill="url(#r3padT)" stroke="#f8fafc" stroke-width="3"/>
+    <rect x="46" y="42" width="148" height="88" rx="16" fill="#0b1224" stroke="#475569" stroke-width="2"/>
+    <rect x="92" y="51" width="56" height="10" rx="5" class="r3d-led" stroke="#fff" stroke-width="2"/>
+    <rect x="64" y="84" width="112" height="34" rx="14" fill="#7c2d12" stroke="#020617" stroke-width="2"/>
+    <g class="r3d-btn"><rect x="64" y="72" width="112" height="36" rx="14" fill="url(#r3capG)" stroke="#fff" stroke-width="2.8"/><line x1="78" y1="79" x2="162" y2="79" stroke="#fed7aa" stroke-width="3" stroke-linecap="round" opacity=".75"/><text x="120" y="95" text-anchor="middle" fill="#fff" font-size="13" font-weight="900" letter-spacing=".08em">MULA</text></g>
+  </svg>`);
+  case'map3d':return wrap(`<svg viewBox="0 0 260 180" style="width:94%;height:94%">
+    <defs><linearGradient id="r3mG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#334155"/><stop offset="100%" stop-color="#0f172a"/></linearGradient><linearGradient id="r3pR" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fb7185"/><stop offset="48%" stop-color="#ef4444"/><stop offset="100%" stop-color="#991b1b"/></linearGradient></defs>
+    <polygon points="24,118 130,78 236,118 130,158" fill="#020617" stroke="#64748b" stroke-width="2"/>
+    <polygon points="24,108 130,68 236,108 130,148" fill="url(#r3mG)" stroke="#f8fafc" stroke-width="2.8" stroke-linejoin="round"/>
+    <polygon points="62,94 176,136 160,142 46,100" fill="#1e293b" stroke="#fbbf24" stroke-width="1.6"/>
+    <polygon points="184,90 74,132 90,138 200,96" fill="#1e293b" stroke="#fbbf24" stroke-width="1.6"/>
+    <ellipse cx="130" cy="108" rx="18" ry="8" fill="#0f172a" stroke="#f8fafc" stroke-width="2"/>
+    <g class="r3d-pin"><path d="M130 22 C108 22 92 38 92 59 C92 84 130 108 130 108 C130 108 168 84 168 59 C168 38 152 22 130 22 Z" fill="url(#r3pR)" stroke="#fff" stroke-width="3.2" stroke-linejoin="round"/><ellipse cx="117" cy="46" rx="7" ry="12" fill="#fecdd3" opacity=".45" transform="rotate(-20 117 46)"/><circle cx="130" cy="58" r="15" fill="#fff" stroke="#991b1b" stroke-width="2"/><circle cx="130" cy="58" r="7" fill="#ef4444"/></g>
+  </svg>`);
+  case'bars3d':return wrap(`<svg viewBox="0 0 260 180" style="width:94%;height:94%">
+    <defs><linearGradient id="r3c1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0369a1"/></linearGradient><linearGradient id="r3c2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fdba74"/><stop offset="100%" stop-color="#c2410c"/></linearGradient><linearGradient id="r3c3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c4b5fd"/><stop offset="100%" stop-color="#5b21b6"/></linearGradient></defs>
+    <polygon points="22,150 238,150 220,164 40,164" fill="#1e293b" stroke="#f8fafc" stroke-width="2.4" stroke-linejoin="round"/>
+    <g class="r3d-bar"><rect x="52" y="102" width="38" height="48" rx="4" fill="url(#r3c1)" stroke="#fff" stroke-width="2.4"/><polygon points="90,102 102,94 102,142 90,150" fill="#0c4a6e" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><polygon points="52,102 64,94 102,94 90,102" fill="#bae6fd" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></g>
+    <g class="r3d-bar" style="animation-delay:.22s"><rect x="112" y="70" width="38" height="80" rx="4" fill="url(#r3c2)" stroke="#fff" stroke-width="2.4"/><polygon points="150,70 162,62 162,142 150,150" fill="#7c2d12" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><polygon points="112,70 124,62 162,62 150,70" fill="#fed7aa" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></g>
+    <g class="r3d-bar" style="animation-delay:.44s"><rect x="172" y="34" width="38" height="116" rx="4" fill="url(#r3c3)" stroke="#fff" stroke-width="2.4"/><polygon points="210,34 222,26 222,142 210,150" fill="#4c1d95" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><polygon points="172,34 184,26 222,26 210,34" fill="#ede9fe" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></g>
+  </svg>`);
+  case'coin3d':return wrap(`<div class="r3d-coin">
+    <div class="r3d-cs"><svg viewBox="0 0 120 120" width="110" height="110"><defs><linearGradient id="r3gR" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#92400e"/></linearGradient><radialGradient id="r3gI" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#fef9c3"/><stop offset="55%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#d97706"/></radialGradient></defs><circle cx="60" cy="60" r="54" fill="url(#r3gR)" stroke="#fff" stroke-width="4"/><circle cx="60" cy="60" r="42" fill="url(#r3gI)" stroke="#92400e" stroke-width="2.5"/><text x="60" y="62" text-anchor="middle" fill="#78350f" font-size="24" font-weight="900">${statVal}</text><text x="60" y="80" text-anchor="middle" fill="#92400e" font-size="9.5" font-weight="900" letter-spacing=".08em">NILAI</text></svg></div>
+    <div class="r3d-cs r3d-cb"><svg viewBox="0 0 120 120" width="110" height="110"><circle cx="60" cy="60" r="54" fill="#0f172a" stroke="#fbbf24" stroke-width="4"/><circle cx="60" cy="60" r="42" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5"/><text x="60" y="62" text-anchor="middle" fill="#fde047" font-size="24" font-weight="900">100%</text><text x="60" y="80" text-anchor="middle" fill="#fbbf24" font-size="9.5" font-weight="900" letter-spacing=".08em">PADU</text></svg></div>
+  </div>`);
+  case'layers3d':return wrap(`<svg viewBox="0 0 260 180" style="width:94%;height:94%">
+    <defs><linearGradient id="r3lT" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fdba74"/><stop offset="100%" stop-color="#ea580c"/></linearGradient><linearGradient id="r3lM" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#0284c7"/></linearGradient><linearGradient id="r3lB" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#475569"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs>
+    <g stroke="#fff" stroke-width="2.5" stroke-linejoin="round"><polygon points="44,128 130,96 216,128 130,160" fill="url(#r3lB)"/><text x="130" y="132" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="900" stroke="none">AUDIO</text></g>
+    <g stroke="#fff" stroke-width="2.5" stroke-linejoin="round" style="animation:r3dMidSep 3s ease-in-out infinite"><polygon points="44,96 130,64 216,96 130,128" fill="url(#r3lM)"/><text x="130" y="100" text-anchor="middle" fill="#fff" font-size="11" font-weight="900" stroke="none">OVERLAY</text></g>
+    <g stroke="#fff" stroke-width="2.5" stroke-linejoin="round" style="animation:r3dTopSep 3s ease-in-out infinite"><polygon points="44,64 130,32 216,64 130,96" fill="url(#r3lT)"/><text x="130" y="68" text-anchor="middle" fill="#fff" font-size="11" font-weight="900" stroke="none">VIDEO 4K</text></g>
+  </svg>`);
+  case'cube3d':return wrap(`<div class="r3d-cube"><div class="r3d-cf r3d-cf1">AI</div><div class="r3d-cf r3d-cf2">EDIT</div><div class="r3d-cf r3d-cf3">9:16</div><div class="r3d-cf r3d-cf4">MP4</div><div class="r3d-cf r3d-cf5">PRO</div><div class="r3d-cf r3d-cf6">HD</div></div>`);
+  case'switch3d':return wrap(`<svg viewBox="0 0 260 180" class="r3d-gentle" style="width:94%;height:94%">
+    <defs><linearGradient id="r3sB" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f8fafc"/><stop offset="100%" stop-color="#cbd5e1"/></linearGradient><linearGradient id="r3sK" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fb923c"/><stop offset="100%" stop-color="#ea580c"/></linearGradient></defs>
+    <rect x="28" y="42" width="204" height="96" rx="48" fill="#0f172a" stroke="#f8fafc" stroke-width="3.2"/>
+    <rect x="38" y="52" width="184" height="76" rx="38" fill="url(#r3sB)" stroke="#475569" stroke-width="2"/>
+    <g style="animation:r3dFloatX 2.6s ease-in-out infinite"><rect x="44" y="58" width="90" height="64" rx="32" fill="#9a3412"/><rect x="44" y="54" width="90" height="64" rx="32" fill="url(#r3sK)" stroke="#fff" stroke-width="2.6"/><line x1="66" y1="63" x2="112" y2="63" stroke="#fed7aa" stroke-width="3" stroke-linecap="round" opacity=".8"/></g>
+    <text x="89" y="92" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="900">AUTO</text>
+    <text x="174" y="92" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="900">MANUAL</text>
+  </svg>`);
+  default:return '';
+  }
+}
+function kinetic3DHTML(kind,sc,P){
+  const raw=(sc.caption||'').replace(/\s+/g,' ').trim();
+  const dur=Math.max(1.2,Math.min(6,(sc.end||2.8)-(sc.start||0))).toFixed(2)+'s';
+  const stop=new Set(['dan','yang','ini','itu','untuk','dengan','dari','pada','di','ke','atau','juga','adalah','ialah','akan','tak','tidak','nak','boleh','kita','kami','anda','aku','saya','dia','nya','lah','pun','dah','sudah','jadi','kalau','bila','macam','seperti','sangat','lagi','je','jer']);
+  const words=raw.split(/[\s,.;:!?()]+/).map(x=>x.trim()).filter(Boolean);
+  const keyWords=words.filter(w=>w.length>1&&!stop.has(w.toLowerCase()));
+  const pool=keyWords.length?keyWords:words;
+  const pick=(i,d)=>esc((pool[i]||d).toUpperCase().slice(0,14));
+  const hero1=pick(0,'PADU!');
+  const hero2=esc((pool.slice(0,2).join(' ')||'TEKS 3D').toUpperCase().slice(0,18));
+  const rest=esc((pool.slice(1,4).join(' ')||sc.title||'STUDIO 9:16').toUpperCase().slice(0,24));
+  const half=Math.max(1,Math.ceil(words.length/2));
+  const l1=esc((words.slice(0,half).join(' ')||'FOKUS').toUpperCase().slice(0,16));
+  const l2=esc((words.slice(half).join(' ')||'SEKARANG').toUpperCase().slice(0,16));
+  const numM=raw.match(/\b\d+(?:[.,]\d+)?\s*(?:x|%|kali|k|juta|ribu|rb|rm|\+)?/i);
+  const stat=esc((numM?numM[0]:'10X').toUpperCase().slice(0,8));
+  const domWord=(pool[0]||'KUASA').replace(/[^a-zA-Z0-9]/g,'').toUpperCase().slice(0,6)||'KUASA';
+  const domLetters=domWord.split('').map(ch=>`<b>${esc(ch)}</b>`).join('');
+  const c1=pick(0,'TERKINI'),c2=esc((numM?numM[0]:(pool[1]||'2026')).toUpperCase().slice(0,10)),c3=esc((pool.slice(pool[1]?2:1,4).join(' ')||'WAJIB TAHU').toUpperCase().slice(0,18));
+  const cw1=pick(0,'PANTAS'),cw2=pick(1,'TAJAM'),cw3=pick(2,'KEMAS'),cw4=pick(3,'AUTO');
+  const wrap=b=>`<div class="enter kt3-stage" style="--dur:${dur}">${b}</div>`;
+  switch(kind){
+  case'kt_extrude':return wrap(`<div><div class="kt3-ext">${hero1}</div><div class="kt3-ext-sub">${rest}</div></div>`);
+  case'kt_flip':return wrap(`<div class="kt3-flip-wrap"><div class="kt3-flip f1">${l1}</div><div class="kt3-flip f2">${l2}</div></div>`);
+  case'kt_ribbon':return wrap(`<div class="kt3-rib">${hero2}</div>`);
+  case'kt_split':return wrap(`<div class="kt3-split" data-t="${hero1}"><span>${hero1}</span></div>`);
+  case'kt_cylinder':return wrap(`<div class="kt3-cyl"><div class="kt3-cyl-f kt3-c1">${cw1}</div><div class="kt3-cyl-f kt3-c2">${cw2}</div><div class="kt3-cyl-f kt3-c3">${cw3}</div><div class="kt3-cyl-f kt3-c4">${cw4}</div></div>`);
+  case'kt_swing':return wrap(`<div class="kt3-sw-box"><div class="kt3-sw-rods"><i></i><i></i></div><div class="kt3-sw">${hero2}</div></div>`);
+  case'kt_slam':return wrap(`<div class="kt3-slam">${hero2}</div>`);
+  case'kt_dual':return wrap(`<div class="kt3-dual">${hero1}</div>`);
+  case'kt_domino':return wrap(`<div class="kt3-dom">${domLetters}</div>`);
+  case'kt_collage':return wrap(`<div class="kt3-col"><div class="kt3-col-row"><span class="kt3-chip c1">${c1}</span><span class="kt3-chip c2">${c2}</span></div><span class="kt3-chip c3">${c3}</span></div>`);
+  case'kt_crawl':return wrap(`<div class="kt3-crawl-scene"><div class="kt3-crawl">${l1}<small>${l2}</small></div></div>`);
+  case'kt_accordion':return wrap(`<div class="kt3-acc"><span class="a1">${l1}</span><span class="a2">${l2}</span></div>`);
+  case'kt_orbit':return wrap(`<div class="kt3-orb-wrap"><div class="kt3-orb-ring"></div><div class="kt3-orb-pill">${pick(0,'AI')} <b>• ${pick(1,'AUTO')}</b></div></div>`);
+  case'kt_glitch':return wrap(`<div class="kt3-gl-box" data-t="${hero2}">${hero2}</div>`);
+  case'kt_popup':return wrap(`<div class="kt3-pop-scene"><div class="kt3-pop-base"></div><div class="kt3-pop-txt">${hero1}</div></div>`);
+  case'kt_counter':return wrap(`<div class="kt3-cnt-wrap"><div class="kt3-cnt">${stat}</div><div class="kt3-cnt-tag">${rest}</div></div>`);
+  default:return '';
+  }
 }
 function sceneHTML(sc){
   const P=document.body.classList.contains('ai')?{a:'#22d3ee',b:'#a78bfa',c:'#fbbf24',bg:'#0f172a'}:{a:'#f97316',b:'#fbbf24',c:'#22d3ee',bg:'#0f172a'};
@@ -2072,9 +2636,9 @@ function sceneHTML(sc){
     return S(`<rect x="50" y="76" width="200" height="86" rx="6" fill="${P.bg}" stroke="#e2e8f0" stroke-width="3"/><rect x="50" y="56" width="200" height="20" fill="#e2e8f0"/>${st(56)}
     <g class="clap"><rect x="50" y="34" width="200" height="20" fill="#e2e8f0"/>${st(34)}</g>
     <text x="64" y="100" font-size="9" font-weight="700" fill="${P.a}">PRODUKSI</text><text x="64" y="124" font-size="19" font-weight="900" fill="#fff">${T}</text><text x="64" y="148" font-size="10" font-weight="700" fill="${P.c}">BABAK 1 • TAKE 1 🎬</text>`);}
-  case'road':return W(`<svg viewBox="0 0 300 180" class="enter w-full h-full" preserveAspectRatio="xMidYMid slice">${roadSVG(a,P)}</svg>`,a);
+  case'road':return W(`<svg viewBox="0 0 300 180" class="enter w-full h-full" preserveAspectRatio="xMidYMid meet">${roadSVG(a,P)}</svg>`,a);
   case'apps':return W(appMockupHTML(sc,a,P)||`<div class="enter w-full h-full flex items-center justify-center text-xs text-slate-300 font-bold">Sebut nama aplikasi dalam transkrip</div>`,a);
-  case'objects':{
+  case'objects':{ /* centered orbit */
     const it=[...a.o.map(x=>`<text font-size="26" text-anchor="middle" y="9">${x[1]}</text>`),...a.b.map(b=>`<rect x="-14" y="-14" width="28" height="28" rx="8" fill="${b[2]}"/><text y="6" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">${esc(b[0][0])}</text>`),...a.v.map(k=>`<text font-size="26" text-anchor="middle" y="9">${VE[k]}</text>`)].slice(1,6);
     const n=it.length||1;
     return W(S(`<circle cx="150" cy="90" r="62" fill="none" stroke="${P.a}" stroke-opacity=".35" stroke-dasharray="4 6"/><circle class="ring" cx="150" cy="90" r="32" fill="none" stroke="${P.b}" stroke-width="2"/><circle cx="150" cy="90" r="32" fill="${P.bg}" stroke="${P.b}" stroke-width="3"/><text x="150" y="104" text-anchor="middle" font-size="38" class="bob">${E}</text>
@@ -2116,7 +2680,7 @@ function sceneHTML(sc){
     <rect x="30" y="20" width="150" height="24" rx="12" fill="${P.bg}" stroke="${P.a}"/>${dSym('map-pin',46,32,12,P.a,2.4)}<text x="111" y="36" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">${T.slice(0,18)}</text>`);
   case'count':{const n=String(cnum(sc.caption.toLowerCase())||1).padStart(2,'0');return S(`<circle cx="100" cy="90" r="44" fill="none" stroke="#1e293b" stroke-width="10"/><circle class="draw" style="--l:277" cx="100" cy="90" r="44" fill="none" stroke="${P.a}" stroke-width="10" stroke-linecap="round" transform="rotate(-90 100 90)"/><text class="bob" x="100" y="106" text-anchor="middle" font-size="46" font-weight="900" fill="#fff">${n}</text>
     <text x="168" y="80" font-size="9" font-weight="800" fill="${P.c}">${E} PERKARA</text><text x="168" y="104" font-size="15" font-weight="900" fill="#fff">${T}</text>`);}
-  case'hook':return`<div class="enter w-full h-full relative flex flex-col items-center justify-center p-3 text-center overflow-hidden rounded-2xl border-2" style="background:radial-gradient(circle,rgba(239,68,68,.26),#060913 78%);border-color:#ef4444">
+  case'hook':return`<div class="enter w-full h-full relative flex flex-col items-center justify-center px-3 py-2 text-center overflow-hidden rounded-2xl border-2" style="background:radial-gradient(circle,rgba(239,68,68,.26),#060913 78%);border-color:#ef4444">
     <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-red-600 text-white text-[9px] font-black tracking-widest uppercase mb-2 blink">${dIcon('warning',11,'#fff',2.5)} PERHATIAN</span>
     <div class="font-anton uppercase text-white leading-[1.02] kin-slam" style="font-size:${Math.max(20,Math.min(32,Math.floor(240/Math.max(6,T.length*0.55))))}px;text-shadow:0 4px 16px rgba(239,68,68,.55)">${T}</div>
     <p class="text-[10px] text-slate-200 font-semibold mt-1.5 line-clamp-2">${esc(sc.caption.slice(0,70))}</p>
@@ -2169,6 +2733,8 @@ function sceneHTML(sc){
       </div>
     </div>`;
   }
+  case'city3d':case'menu3d':case'folder3d':case'parcel3d':case'phone3d':case'button3d':case'map3d':case'bars3d':case'coin3d':case'layers3d':case'cube3d':case'switch3d':return real3DHTML(sc.type,sc,P);
+  case'kt_extrude':case'kt_flip':case'kt_ribbon':case'kt_split':case'kt_cylinder':case'kt_swing':case'kt_slam':case'kt_dual':case'kt_domino':case'kt_collage':case'kt_crawl':case'kt_accordion':case'kt_orbit':case'kt_glitch':case'kt_popup':case'kt_counter':return kinetic3DHTML(sc.type,sc,P);
   case'outro':return S(`<circle class="ring" cx="150" cy="70" r="34" fill="none" stroke="#34d399" stroke-width="2"/><circle cx="150" cy="70" r="34" fill="rgba(52,211,153,.18)" stroke="#34d399" stroke-width="3"/><path class="draw" style="--l:60" d="M133 71L146 84L169 58" fill="none" stroke="#34d399" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
     <text x="150" y="132" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">${T}</text>${[['thumb-up','LIKE'],['comment','KOMEN'],['arrow-up-right','KONGSI']].map(([ic,l],i)=>`<g transform="translate(${70+i*80},156)"><g class="pop" style="animation-delay:${.3+i*.15}s">${dSym(ic,0,-8,18,P.c,2.2)}<text y="14" text-anchor="middle" font-size="8" font-weight="800" fill="${P.c}">${l}</text></g></g>`).join('')}`);
   default:return kineticHTML(sc,a,P);
@@ -2220,8 +2786,7 @@ let prev=performance.now();
 function loop(n){const dt=Math.min(.05,(n-prev)/1000);prev=n;if(playing){time=hasVid()&&!video.paused?video.currentTime:time+dt*rate;if(time>=total){time=total;setPlaying(false);if(window._studioRecActive)setTimeout(()=>{if(window._studioRecStop)window._studioRecStop()},250)}frame()}requestAnimationFrame(loop)}
 
 /* ---------- Acara ---------- */
-const themeSet=mode=>{const isAi=mode==='ai'||mode===true,isClean=mode==='clean',isV20=mode==='viral20';document.body.classList.toggle('ai',isAi);document.body.classList.toggle('clean-paper',isClean);document.body.classList.toggle('viral20',isV20);$('themeAi').classList.toggle('active',isAi);$('themeClean').classList.toggle('active',isClean);$('themeViral').classList.toggle('active',isV20);$('themeOrange').classList.toggle('active',!isAi&&!isClean&&!isV20);last=-1;frame()};
-$('themeOrange').onclick=()=>themeSet('orange');$('themeAi').onclick=()=>themeSet('ai');$('themeClean').onclick=()=>themeSet('clean');$('themeViral').onclick=()=>themeSet('viral20');
+const themeSet=mode=>{const isAi=mode==='ai'||mode===true,isClean=mode==='clean',isV20=mode==='viral20';document.body.classList.toggle('ai',isAi);document.body.classList.toggle('clean-paper',isClean);document.body.classList.toggle('viral20',isV20);['themeAi','themeClean','themeViral','themeOrange'].forEach(id=>{const el=$(id);if(!el)return;el.classList.toggle('active',id==='themeAi'?isAi:id==='themeClean'?isClean:id==='themeViral'?isV20:(!isAi&&!isClean&&!isV20))});last=-1;frame()};
 $('generate').onclick=()=>load($('transcript').value);
 [['pClaude','claude'],['pDrive','drive'],['pDel','del'],['pTips','tips'],['pClean','clean'],['pViral20','viral20']].forEach(([b,k])=>$(b).onclick=()=>{$('transcript').value=PRESETS[k];if(k==='clean')themeSet('clean');else if(k==='viral20')themeSet('viral20');load(PRESETS[k])});
 $('testConfetti').onclick=fireConfetti;
@@ -2274,6 +2839,7 @@ document.querySelectorAll('.bg-btn').forEach(b=>b.onclick=()=>{
   const hint=$('chromaHint'),lbl=$('chromaModeLabel');
   if(hint)hint.classList.toggle('hidden',!ch);
   if(lbl&&ch)lbl.textContent=c==='stage-green'?'Green Screen #00FF00':'Blue Screen #0000FF';
+  last=-1;capKey='';frame();
   $('guide').style.opacity=$('actor').style.opacity=(ch||vv)?0:1;$('hud').style.opacity=(ch||vv)?0:1;
 });
 /* ---------- Rakam & Muat Turun Video (.MP4 / .WebM) ---------- */
@@ -2402,6 +2968,134 @@ document.querySelectorAll('.bg-btn').forEach(b=>b.onclick=()=>{
   };
   btn.onclick=startRec;
 })();
+/* ---------- HyperFrames Setup & Deterministic Composition Export ---------- */
+window.__timelines=window.__timelines||{};
+window.studioSeek=function(t){
+  if(!scenes.length)return;
+  playing=false;
+  time=Math.max(0,Math.min(total,Number(t)||0));
+  if(hasVid())video.currentTime=time;
+  last=-1;capKey='';frame();
+};
+window.__timelines['studio-916']={
+  paused:true,
+  totalDuration:()=>total,
+  duration:()=>total,
+  seek:t=>window.studioSeek(t),
+  progress:p=>window.studioSeek((Number(p)||0)*total)
+};
+(()=>{
+  const tog=$('hfToggleBtn'),panel=$('hfPanel'),exp=$('hfExportBtn'),cpy=$('hfCopyCmdBtn'),cmd=$('hfCmdBox'),st=$('hfStatus');
+  if(!tog||!panel)return;
+  const setHfSt=(msg,cls='text-emerald-300')=>{if(!st)return;st.classList.remove('hidden');st.className=`text-[9.5px] ${cls}`;st.innerHTML=msg};
+  tog.onclick=()=>panel.classList.toggle('hidden');
+  if(cpy&&cmd){
+    cpy.onclick=async()=>{
+      const txt=cmd.textContent.trim();
+      try{await navigator.clipboard.writeText(txt);setHfSt('✓ Arahan CLI HyperFrames disalin!')}
+      catch(_){
+        const r=document.createRange();r.selectNodeContents(cmd);
+        const s=window.getSelection();s.removeAllRanges();s.addRange(r);
+        setHfSt('Sila tekan Ctrl+C / Cmd+C untuk menyalin.','text-amber-200');
+      }
+    };
+  }
+  if(exp){
+    exp.onclick=()=>{
+      if(!scenes.length){setHfSt('Jana babak terlebih dahulu sebelum eksport.','text-amber-200');return}
+      const mode=phone.classList.contains('stage-green')?'green':phone.classList.contains('stage-blue')?'blue':'dark';
+      const bgHex=mode==='green'?'#00ff00':mode==='blue'?'#0000ff':'#060913';
+      const theme=document.body.classList.contains('viral20')?'viral20':document.body.classList.contains('clean-paper')?'clean':document.body.classList.contains('ai')?'ai':'orange';
+      const dur=Math.max(1,Math.ceil(total));
+      const noAct=document.body.classList.contains('no-actor');
+      const showCap=$('showCaption')?$('showCaption').checked:true;
+      const trVal=$('trSel')?$('trSel').value:'';
+      const stateObj={
+        duration:dur,
+        mode,
+        bgClass:mode==='green'?'stage-green':mode==='blue'?'stage-blue':'stage-dark',
+        theme,
+        noActor:noAct,
+        showCaption:showCap,
+        trVal,
+        overlayHeight:parseInt(getComputedStyle(document.documentElement).getPropertyValue('--ovh'),10)||33,
+        scenes:scenes.map(s=>Object.assign({},s))
+      };
+      const safeState=JSON.stringify(stateObj).replace(/<\/script/gi,'<\\/script');
+      const bootScript=`<script id="hf-autoboot">
+window.HF_EXPORT_STATE=${safeState};
+(function(){
+  const S=window.HF_EXPORT_STATE;if(!S)return;
+  const run=()=>{
+    document.body.classList.add('hf-render-mode');
+    if(S.mode==='green')document.body.classList.add('hf-green');
+    if(S.mode==='blue')document.body.classList.add('hf-blue');
+    if(typeof themeSet==='function')themeSet(S.theme);
+    if(typeof setNoActor==='function')setNoActor(!!S.noActor);
+    if($('showCaption')){$('showCaption').checked=!!S.showCaption;$('captionBox').style.visibility=S.showCaption?'visible':'hidden'}
+    if($('trSel')){$('trSel').value=S.trVal||''}
+    if(S.overlayHeight&&typeof setOverlayHeight==='function')setOverlayHeight(S.overlayHeight);
+    const ph=$('phone');
+    if(ph){
+      ['stage-dark','stage-checker','stage-green','stage-blue','chroma-mode'].forEach(k=>ph.classList.remove(k));
+      ph.classList.add(S.bgClass);
+      const isCh=S.mode==='green'||S.mode==='blue';
+      ph.classList.toggle('chroma-mode',isCh);
+      if(isCh){['guide','actor','hud'].forEach(id=>{const el=$(id);if(el)el.style.opacity=0})}
+      ph.setAttribute('data-composition-id','studio-916');
+      ph.setAttribute('data-width','1080');
+      ph.setAttribute('data-height','1920');
+      ph.setAttribute('data-fps','30');
+      ph.setAttribute('data-duration',String(S.duration));
+      if(ph.parentElement&&ph.parentElement!==document.body){document.body.appendChild(ph)}
+    }
+    if(Array.isArray(S.scenes)&&S.scenes.length){
+      setPlaying(false);
+      scenes=S.scenes;idx=0;time=scenes[0].start||0;last=-1;capKey='';
+      recalc();
+      total=Math.max(S.duration,total);
+      frame();
+    }
+    window.__timelines=window.__timelines||{};
+    window.__timelines['studio-916']={
+      paused:true,
+      totalDuration:()=>S.duration,
+      duration:()=>S.duration,
+      seek:t=>window.studioSeek(t),
+      progress:p=>window.studioSeek((Number(p)||0)*S.duration)
+    };
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(run,80));
+  else setTimeout(run,80);
+})();
+<\/script>`;
+      const docEl=document.documentElement.cloneNode(true);
+      const oldBoot=docEl.querySelector('#hf-autoboot');if(oldBoot)oldBoot.remove();
+      docEl.setAttribute('data-composition-id','studio-916');
+      docEl.setAttribute('data-duration',String(dur));
+      const bodyEl=docEl.querySelector('body');
+      if(bodyEl)bodyEl.insertAdjacentHTML('beforeend',bootScript);
+      const outDoc='<!DOCTYPE html>\n'+docEl.outerHTML;
+      const blob=new Blob([outDoc],{type:'text/html;charset=utf-8'});
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement('a');a.href=url;a.download='studio-hyperframes.html';
+      document.body.appendChild(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),4000);
+      setHfSt(`✓ Fail <b>studio-hyperframes.html</b> (${dur}s, 1080×1920, ${mode.toUpperCase()}) dimuat turun!`);
+    };
+  }
+})();
+/* ---------- Laras Had Overlay (30%–35%) ---------- */
+const setOverlayHeight=pct=>{
+  const v=Math.max(30,Math.min(35,Number(pct)||33));
+  const sc=v<=30?0.84:v<=33?0.88:0.92;
+  document.documentElement.style.setProperty('--ovh',v+'%');
+  document.documentElement.style.setProperty('--ovscale',String(sc));
+  if($('guideLabel'))$('guideLabel').textContent=`HAD OVERLAY ${v}%`;
+  if($('actorLabel'))$('actorLabel').textContent=`RUANG WAJAH / AKTOR ${100-v}%`;
+  document.querySelectorAll('.ov-btn').forEach(b=>b.classList.toggle('active',Number(b.dataset.ov)===v));
+};
+document.querySelectorAll('.ov-btn').forEach(b=>b.onclick=()=>setOverlayHeight(b.dataset.ov));
 $('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('transcript').value=String(r.result||'');load($('transcript').value)};r.readAsText(f)};
 let manualStopTrace=false,phraseStart=0,uploadedVideoFile=null,whisperWorker=null,whisperWorkerUrl='',whisperCancelled=false;
 
