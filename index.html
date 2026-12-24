@@ -1439,14 +1439,23 @@ function cnum(t){const m={satu:1,dua:2,tiga:3,empat:4,lima:5,enam:6,tujuh:7};con
 
 /* ---------- Parse ---------- */
 function parse(raw){
-  const out=[],text=raw.replace(/\r/g,'').trim();if(!text)return out;
+  const out=[];
+  let text=String(raw||'')
+    .replace(/[\u200B-\u200D\uFEFF]/g,'')
+    .replace(/\u00A0/g,' ')
+    .replace(/\r\n|[\r\u2028\u2029\v\f]/g,'\n')
+    .trim();
+  if(!text)return out;
   if(text.includes('-->')){
     text.split(/\n\s*\n/).forEach(b=>{const L=b.split('\n').map(x=>x.trim()).filter(Boolean),k=L.findIndex(x=>x.includes('-->'));if(k<0)return;
       const[s,e]=L[k].split('-->'),cap=L.slice(k+1).join(' ').replace(/<[^>]*>/g,'').trim();if(cap)out.push({start:parseT(s),end:Math.max(parseT(s)+.8,parseT(e)),caption:cap})});
   }else{
-    let cur=0;const re=/^(\d{1,2}:\d{2}(?::\d{2})?(?:[.,]\d{1,3})?)\s*[-–—]\s*(\d{1,2}:\d{2}(?::\d{2})?(?:[.,]\d{1,3})?)\s*(?:[—–\-:|]+\s*)?(.+)$/;
+    // Pecahkan juga timestamp yang melekat di tengah baris (contoh: "kita...00:13 - 00:16 Dibolehkan")
+    const tsPair=/(\d{1,2}:\d{2}(?::\d{2})?(?:[.,]\d{1,3})?\s*[-–—−]\s*\d{1,2}:\d{2}(?::\d{2})?(?:[.,]\d{1,3})?)/g;
+    text=text.replace(tsPair,'\n$1').replace(/^\n+/,'');
+    let cur=0;const re=/^(\d{1,2}:\d{2}(?::\d{2})?(?:[.,]\d{1,3})?)\s*[-–—−]\s*(\d{1,2}:\d{2}(?::\d{2})?(?:[.,]\d{1,3})?)\s*(?:[—–−\-:|]+\s*)?([\s\S]+)$/;
     text.split('\n').map(x=>x.trim()).filter(Boolean).forEach(l=>{const m=l.match(re);
-      if(m){const s=parseT(m[1]),e=parseT(m[2]);out.push({start:s,end:Math.max(s+.8,e),caption:m[3].trim()});cur=Math.max(cur,e)}
+      if(m){const s=parseT(m[1]),e=parseT(m[2]),cap=m[3].replace(/\s+/g,' ').trim();if(cap){out.push({start:s,end:Math.max(s+.8,e),caption:cap});cur=Math.max(cur,e)}}
       else{const d=Math.max(2.5,Math.round(l.split(/\s+/).length/2.2));out.push({start:cur,end:cur+d,caption:l});cur+=d}});
   }
   out.sort((x,y)=>x.start-y.start);
